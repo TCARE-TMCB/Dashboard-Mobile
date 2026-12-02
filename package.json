@@ -1,0 +1,8 @@
+{
+  "name": "scorecard-lombok",
+  "private": true,
+  "description": "Scorecard Lombok: dashboard monitoring SF & DS dengan login Admin di Vercel",
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
+}

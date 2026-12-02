@@ -125,7 +125,7 @@ ul.src{margin:8px 0 0;padding-left:18px;font-size:14px}
 .role ul{margin:0;padding-left:18px;color:#c3c8ce;font-size:14px}
 .role button{margin-top:6px;min-height:46px;font-size:15px}
 .role button:disabled{opacity:.45;cursor:not-allowed}
-.lgf{display:grid;gap:10px}.lgf label{display:grid;gap:4px;font-size:13px;color:#c3c8ce}.lgf input{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid #ffffff33;background:#ffffff14;color:#fff}.lgf input:focus{outline:2px solid var(--red);outline-offset:1px}
+.lgf{display:grid;gap:10px}.lgf label[hidden],.who[hidden]{display:none}.lgf label{display:grid;gap:4px;font-size:13px;color:#c3c8ce}.lgf input{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid #ffffff33;background:#ffffff14;color:#fff}.lgf input:focus{outline:2px solid var(--red);outline-offset:1px}
 .role .why{font-size:13px;color:#f3a3b1;margin:0}
 .rolechip{margin-top:18px;padding:12px 10px;border-top:1px solid #ffffff1f;font-size:13px;color:#b9bec5;display:grid;gap:8px}
 .rolechip b{color:#fff}
@@ -162,7 +162,7 @@ body:not(.is-admin) .adm{display:none!important}
   <div class="lg">
     <div class="brand"><i>LBK</i><div>Scorecard Lombok<small>Monitoring SF & DS · IDSR</small></div></div>
     <h1>Masuk ke dashboard</h1>
-    <p>Pilih peran Anda. Admin masuk dengan username dan password, dan akun claude.ai-nya harus punya akses Editor pada halaman ini.</p>
+    <p id="lgIntro">Pilih peran Anda. Admin masuk dengan username dan password.</p>
     <div class="who" id="who">Memeriksa akun…</div>
     <div class="roles">
       <div class="role"><h2>Admin</h2><ul><li>Lihat semua dashboard</li><li>Upload file scorecard terbaru</li><li>Ubah angka KPI SF, KPI DS dan fundamental</li></ul><form id="admForm" class="lgf" autocomplete="on"><label>Username<input id="admUser" name="username" autocomplete="username" required></label><label>Password<input id="admPass" name="password" type="password" autocomplete="current-password" required></label><p class="why" id="whyAdmin" hidden></p><button class="pri" id="goAdmin" type="submit">Masuk sebagai Admin</button></form></div>
@@ -378,8 +378,9 @@ function calcSF(r){SFP.forEach(([k])=>r[k].p=Math.round(cap1(r[k].a,r[k].t)*1e4)
 function calcDS(r){let t=0;DSP.forEach(([k])=>{r[k].p=Math.round(cap1(r[k].a,r[k].t)*1e4)/1e4;t+=(DB.ds_bobot[k]||0)*r[k].p});r.total=Math.round(t*1e4)/1e4;return r}
 function calcFund(f){const ks=f.data.slice(1);const c=f.data[0];c.target=ks.reduce((a,x)=>a+(x.target||0),0);c.actual=ks.reduce((a,x)=>a+(x.actual||0),0);f.data.forEach(x=>{const ratio=x.pct?x.rr/x.pct:daysInMonth()/mtd();x.pct=x.target?Math.round(x.actual/x.target*1e4)/1e4:null;x.rr=x.pct==null?null:Math.round(x.pct*(isFinite(ratio)?ratio:1)*1e4)/1e4});return f}
 async function save(data,aksi){
-  if(!DBX)throw new Error('Penyimpanan bersama tidak tersedia di tampilan ini. Buka halaman ini dari claude.ai.');
-  const s=JSON.stringify(data);if(s.length>240000)throw new Error('Data terlalu besar untuk disimpan ('+Math.round(s.length/1024)+' KB).');
+  const sz=JSON.stringify(data).length;if(sz>240000)throw new Error('Data terlalu besar untuk disimpan ('+Math.round(sz/1024)+' KB).');
+  if(MODE==='api'){const r=await api('/api/data',{method:'POST',body:JSON.stringify({data,aksi})});if(!r.ok)throw new Error(r.status===401?'Sesi Admin habis. Keluar lalu masuk lagi.':(r.j&&r.j.error)||'Gagal menyimpan ke server.');LOG=r.j.riwayat||LOG;META=r.j.meta||META;return}
+  if(!DBX)throw new Error('Penyimpanan bersama tidak tersedia di tampilan ini.');
   const by=USER?await USER.id():null,at=new Date().toISOString();
   await DBX.doc('scorecard/current').set({data,by,at,aksi});
   try{const lg=DBX.doc('scorecard/riwayat'),g=await lg.get(),items=g.exists?(g.data().items||[]):[];await lg.set({items:[{at,by,aksi},...items].slice(0,30)})}catch(e){}
@@ -538,7 +539,7 @@ data(){
     drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');load(e.dataTransfer.files[0])};
     const rb=document.getElementById('reset');let armed=false;
     rb.onclick=async()=>{if(!armed){armed=true;rb.textContent='Klik sekali lagi untuk konfirmasi';rb.classList.add('pri');return}
-      try{rb.disabled=true;await DBX.doc('scorecard/current').delete();try{const lg=DBX.doc('scorecard/riwayat'),g=await lg.get(),items=g.exists?(g.data().items||[]):[];await lg.set({items:[{at:new Date().toISOString(),by:USER?await USER.id():null,aksi:'Kembali ke data bawaan'},...items].slice(0,30)})}catch(e){}msg.className='ok-msg';msg.textContent='Data dikembalikan ke bawaan.'}catch(e){msg.className='err-msg';msg.textContent=errMsg(e)}rb.disabled=false;armed=false;rb.textContent='Kembalikan ke data bawaan';rb.classList.remove('pri')};
+      try{rb.disabled=true;await resetData();msg.className='ok-msg';msg.textContent='Data dikembalikan ke bawaan.'}catch(e){msg.className='err-msg';msg.textContent=errMsg(e)}rb.disabled=false;armed=false;rb.textContent='Kembalikan ke data bawaan';rb.classList.remove('pri')};
   }};
 },
 edit(){
@@ -580,7 +581,7 @@ edit(){
   }};
 }};
 function confirmLeave(){const m=document.getElementById('edMsg');if(m){m.className='err-msg';m.textContent='Simpan atau batalkan perubahan dulu.'}return false}
-function logCard(){return`<div class="card"><h2>Riwayat perubahan</h2><div class="log" id="logList">${LOG.length?LOG.map((l,i)=>`<div><span>${esc(l.aksi)}<br><span class="note" data-by="${esc(l.by||'')}">${esc(BYN[l.by]||'')}</span></span><span class="note" style="margin:0;white-space:nowrap">${esc(when(l.at))}</span></div>`).join(''):'<div class="empty">Belum ada perubahan. Dashboard memakai data bawaan.</div>'}</div></div>`}
+function logCard(){return`<div class="card"><h2>Riwayat perubahan</h2><div class="log" id="logList">${LOG.length?LOG.map((l,i)=>`<div><span>${esc(l.aksi)}<br><span class="note" data-by="${esc(l.by||'')}">${esc(BYN[l.by]||l.byName||'')}</span></span><span class="note" style="margin:0;white-space:nowrap">${esc(when(l.at))}</span></div>`).join(''):'<div class="empty">Belum ada perubahan. Dashboard memakai data bawaan.</div>'}</div></div>`}
 const BYN={};
 async function resolveNames(ids){if(!USER||!ids.length)return;try{const ps=await USER.profiles(ids);ids.forEach(i=>BYN[i]=ps[i]?.name||'Admin');document.querySelectorAll('[data-by]').forEach(s=>s.textContent=BYN[s.dataset.by]||'');setUpd()}catch(e){}}
 
@@ -588,7 +589,7 @@ const LBL={fundamental:'Ringkasan · Fundamental','kpi-sf':'Sales Force · KPI S
 const ADMIN_VIEWS=['data','edit'];
 function setUpd(){
   let t=`Data iDSR s.d. ${DB.tanggal||'-'} (hari ke-${mtd()})`;
-  if(META){t+=` · diperbarui ${when(META.at)}`+(META.by&&BYN[META.by]?' oleh '+BYN[META.by]:'')}else if(LIVE==='ok'||LIVE==='none')t+=' · data bawaan file 30 November 2026';
+  if(META){t+=` · diperbarui ${when(META.at)}`+(META.byName?' oleh '+META.byName:META.by&&BYN[META.by]?' oleh '+BYN[META.by]:'')}else if(LIVE==='ok'||LIVE==='none')t+=' · data bawaan file 30 November 2026';
   if(LIVE==='loading')t+=' · memuat data terbaru…';if(LIVE==='slow')t+=' · data terbaru belum bisa dimuat, menampilkan data bawaan';
   document.getElementById('upd').textContent=t;
 }
@@ -618,6 +619,24 @@ paintTheme();thL.onclick=()=>setTheme('light');thD.onclick=()=>setTheme('dark');
 mq&&mq.addEventListener&&mq.addEventListener('change',paintTheme);
 new MutationObserver(()=>{const t=curTheme();thL.classList.toggle('on',t==='light');thD.classList.toggle('on',t==='dark')}).observe(R,{attributes:true,attributeFilter:['data-theme']});
 
+// ---- mode: claude.ai (artifact) atau api (Vercel)
+const MODE=(window.claude&&typeof window.claude.use==='function')?'claude':'api';
+async function api(path,opt={}){
+  let r;try{r=await fetch(path,{credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},...opt})}catch(e){return{ok:false,status:0,j:null}}
+  let j=null;try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,j};
+}
+function applyRemote(j){
+  if(j&&j.data&&j.data.sf){DB=j.data;META=j.meta||null}else{DB=SEED;META=null}
+  LOG=(j&&j.riwayat)||[];
+  if(st.view==='edit'&&DIRTY){const m=document.getElementById('edMsg');if(m){m.className='err-msg';m.textContent='Data baru saja diubah admin lain. Batalkan untuk memuat versi terbaru.'}setUpd();return}
+  render();
+}
+async function resetData(){
+  if(MODE==='api'){const r=await api('/api/data',{method:'DELETE'});if(!r.ok)throw new Error(r.status===401?'Sesi Admin habis. Keluar lalu masuk lagi.':(r.j&&r.j.error)||'Gagal menghapus data.');applyRemote(r.j);return}
+  await DBX.doc('scorecard/current').delete();
+  try{const lg=DBX.doc('scorecard/riwayat'),g=await lg.get(),items=g.exists?(g.data().items||[]):[];await lg.set({items:[{at:new Date().toISOString(),by:USER?await USER.id():null,aksi:'Kembali ke data bawaan'},...items].slice(0,30)})}catch(e){}
+}
+
 // ---- login & peran
 const LG=document.getElementById('login'),goA=document.getElementById('goAdmin'),goG=document.getElementById('goGuest'),whyA=document.getElementById('whyAdmin');
 function enter(role){
@@ -627,35 +646,48 @@ function enter(role){
   LG.hidden=true;route();
 }
 goG.onclick=()=>enter('guest');
-const ADM_HASH='efc9f4b60837f4daa51af5238a2911e3bc77a097699aea9e5d42734141b05521',ADM_SALT='lbk-monitoring-v1';
 let fails=0,lockUntil=0,readyRes;const USERREADY=new Promise(r=>readyRes=r);
-async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const showWhy=t=>{whyA.hidden=!t;whyA.textContent=t||''};
+if(MODE==='claude'){document.querySelectorAll('#admForm label').forEach(l=>l.hidden=true);document.querySelectorAll('#admForm input').forEach(i=>i.required=false);document.getElementById('lgIntro').textContent='Pilih peran Anda. Di claude.ai, akun yang diberi akses Editor pada dashboard ini bisa masuk sebagai Admin.'}
 document.getElementById('admForm').onsubmit=async e=>{e.preventDefault();
   if(Date.now()<lockUntil){showWhy('Terlalu banyak percobaan. Coba lagi dalam '+Math.ceil((lockUntil-Date.now())/1000)+' detik.');return}
-  goA.disabled=true;goA.textContent='Memeriksa…';await USERREADY;goA.disabled=false;goA.textContent='Masuk sebagai Admin';
-  const u=document.getElementById('admUser').value.trim(),pw=document.getElementById('admPass').value;
-  let ok=false;try{ok=(await sha256(u+':'+pw+':'+ADM_SALT))===ADM_HASH}catch(er){showWhy('Browser ini tidak mendukung login aman. Buka dari claude.ai.');return}
-  if(!ok){fails++;if(fails>=5){lockUntil=Date.now()+60000;fails=0}showWhy('Username atau password salah.');return}
-  fails=0;document.getElementById('admPass').value='';
-  if(!CANADMIN){showWhy(USER?'Username dan password benar, tetapi akun claude.ai Anda belum punya akses Editor di dashboard ini, jadi perubahan tidak bisa disimpan. Minta pemilik dashboard menambahkan Anda sebagai Editor.':'Buka dashboard ini dari claude.ai untuk masuk sebagai Admin.');return}
-  showWhy('');enter('admin')};
-document.getElementById('logout').onclick=()=>{try{sessionStorage.removeItem('mon-role')}catch(e){}ROLE=null;document.body.classList.remove('is-admin');LG.hidden=false;if(ADMIN_VIEWS.includes(st.view))location.hash='fundamental'};
+  goA.disabled=true;goA.textContent='Memeriksa…';
+  try{
+    if(MODE==='claude'){await USERREADY;if(!CANADMIN){showWhy(USER?'Akun claude.ai Anda belum punya akses Editor di dashboard ini. Minta pemilik dashboard menambahkan Anda sebagai Editor.':'Akun tidak terdeteksi.');return}showWhy('');enter('admin');return}
+    const u=document.getElementById('admUser').value.trim(),pw=document.getElementById('admPass').value;
+    if(!u||!pw){showWhy('Isi username dan password.');return}
+    const r=await api('/api/login',{method:'POST',body:JSON.stringify({username:u,password:pw})});
+    if(r.ok){fails=0;document.getElementById('admPass').value='';CANADMIN=true;document.getElementById('roleWho').textContent=u;showWhy('');enter('admin');return}
+    if(r.status===0||r.status===404){showWhy('Server login tidak tersedia. Pastikan dashboard dibuka dari alamat Vercel-nya.');return}
+    fails++;if(fails>=5){lockUntil=Date.now()+60000;fails=0}showWhy('Username atau password salah.');
+  }finally{goA.disabled=false;goA.textContent='Masuk sebagai Admin'}};
+document.getElementById('logout').onclick=async()=>{try{sessionStorage.removeItem('mon-role')}catch(e){}
+  if(MODE==='api'&&ROLE==='admin'){api('/api/logout',{method:'POST'});CANADMIN=false}
+  ROLE=null;document.body.classList.remove('is-admin');LG.hidden=false;if(ADMIN_VIEWS.includes(st.view))location.hash='fundamental'};
 let remembered=null;try{remembered=sessionStorage.getItem('mon-role')}catch(e){}
 if(remembered==='guest')enter('guest');else render();
 
-async function boot(){
+async function bootApi(){
+  const who=document.getElementById('who');who.hidden=true;readyRes();
+  const me=await api('/api/me');
+  if(me.ok&&me.j&&me.j.admin){CANADMIN=true;document.getElementById('roleWho').textContent=me.j.user||'';if(remembered==='admin')enter('admin')}
+  else if(remembered==='admin'){try{sessionStorage.removeItem('mon-role')}catch(e){}}
+  const load=async()=>{const r=await api('/api/data');if(r.ok){LIVE='ok';applyRemote(r.j)}else{LIVE=r.status===0||r.status===404?'none':'slow';setUpd()}};
+  await load();
+  setInterval(()=>{if(document.visibilityState==='visible'&&!DIRTY)load()},120000);
+}
+async function bootClaude(){
   const C=window.claude;
-  try{USER=C&&C.use?await C.use('user'):null}catch(e){USER=null}
+  try{USER=await C.use('user')}catch(e){USER=null}
   const who=document.getElementById('who');
   if(USER){
     const me=await USER.me();CANADMIN=!!(await USER.canEdit());
     who.textContent='';const img=document.createElement('img');img.src=me.avatarUrl;img.alt='';const sp=document.createElement('span');sp.textContent='Akun: '+(me.name||'akun claude.ai Anda');who.append(img,sp);
     document.getElementById('roleWho').textContent=me.name||'';
-  }else{who.textContent='Akun tidak terdeteksi. Buka halaman ini dari claude.ai untuk masuk sebagai Admin.'}
+  }else{who.textContent='Akun claude.ai tidak terdeteksi.'}
   readyRes();
   if(remembered==='admin'){if(CANADMIN)enter('admin');else{try{sessionStorage.removeItem('mon-role')}catch(e){}}}
-  try{DBX=C&&C.use?await C.use('db'):null}catch(e){DBX=null}
+  try{DBX=await C.use('db')}catch(e){DBX=null}
   if(!DBX){LIVE='none';setUpd();return}
   let timer=setTimeout(()=>{if(LIVE==='loading'){LIVE='slow';setUpd()}},10000);
   DBX.doc('scorecard/current').onSnapshot(snap=>{
@@ -672,7 +704,7 @@ async function boot(){
     const el=document.getElementById('logList');if(el&&!DIRTY){const tmp=document.createElement('div');tmp.innerHTML=logCard();el.replaceWith(tmp.querySelector('#logList'))}
   },()=>{});
 }
-boot();
+(MODE==='claude'?bootClaude:bootApi)();
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
