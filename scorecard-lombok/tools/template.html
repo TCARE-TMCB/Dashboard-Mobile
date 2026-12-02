@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scorecard Lombok</title>
+<link rel="icon" type="image/png" href="__FAV__">
+<link rel="apple-touch-icon" href="__LOGO__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
@@ -13,19 +15,23 @@
    COLOUR white ground, near-black ink, Telkomsel red accent, charcoal sidebar; green/amber/red only for status
    TYPE Plus Jakarta Sans, weight contrast for figures
    LAYOUT sidebar + main; phone: top bar with scrolling menu, stacked panels, wide tables scroll */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#15171b,#eceef1);--mut:light-dark(#5d636d,#a1a7b0);--line:light-dark(#e3e5e9,#2a2d33);--panel:light-dark(#f6f7f9,#1a1c20);--side:light-dark(#1b1d22,#0b0c0e);--red:#e4002b;--redsoft:light-dark(#fde8ec,#3a1219);--ok:light-dark(#127a43,#4cc787);--warn:light-dark(#a35d00,#f0a73a);--bad:light-dark(#c4001f,#ff6b81)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#15171b,#eceef1);--mut:light-dark(#5d636d,#a1a7b0);--line:light-dark(#e3e5e9,#2a2d33);--panel:light-dark(#f6f7f9,#1a1c20);--side:light-dark(#ffffff,#0f1013);--side-ink:light-dark(#1f2328,#e9ebee);--side-mut:light-dark(#6b7078,#8d939b);--side-hover:light-dark(#f1f2f4,#ffffff14);--side-line:light-dark(#e3e5e9,#ffffff1f);--red:#e4002b;--redsoft:light-dark(#fde8ec,#3a1219);--ok:light-dark(#127a43,#4cc787);--warn:light-dark(#a35d00,#f0a73a);--bad:light-dark(#c4001f,#ff6b81)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%}
-aside{background:var(--side);color:#e9ebee;padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;font-weight:800;font-size:17px;line-height:1.2}
-.brand i{width:32px;height:32px;flex:none;border-radius:8px;background:var(--red);display:grid;place-items:center;font-style:normal;font-size:13px}
-.brand small{display:block;font-weight:500;font-size:12px;color:#9aa0a8}
-nav .grp{font-size:12px;color:#8d939b;padding:14px 10px 6px}
-nav a{display:flex;align-items:center;gap:10px;color:#d8dbe0;text-decoration:none;padding:9px 10px;border-radius:8px;font-size:14px;min-height:40px}
-nav a:hover{background:#ffffff12}
+aside{background:var(--side);color:var(--side-ink);border-right:1px solid var(--side-line);padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;overflow-x:hidden;transition:padding .2s}
+.brand{display:flex;align-items:center;gap:10px;padding:0 4px 14px;font-weight:800;font-size:17px;line-height:1.2}
+.logo{display:block;width:46px;height:46px;flex:none;background:url(__LOGO__) center/contain no-repeat}
+.brand .bt{flex:1;min-width:0}
+.colbtn{flex:none;width:36px;height:36px;min-height:0;padding:0;display:grid;place-items:center;border-radius:8px;border:1px solid var(--side-line);background:transparent;color:var(--side-mut)}
+.colbtn:hover{background:var(--side-hover);color:var(--side-ink)}
+.colbtn .ic{width:18px;height:18px;transition:transform .2s}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--side-mut)}
+nav .grp{font-size:12px;color:var(--side-mut);padding:14px 10px 6px;white-space:nowrap}
+nav a{display:flex;align-items:center;gap:12px;color:var(--side-ink);white-space:nowrap;text-decoration:none;padding:9px 10px;border-radius:8px;font-size:14px;min-height:40px}
+nav a:hover{background:var(--side-hover)}
 nav a.on{background:var(--red);color:#fff;font-weight:600}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 nav a.on .ic{opacity:1}
@@ -111,10 +117,10 @@ label.drop.over{border-color:var(--red)}
 label.drop input{position:absolute;opacity:0;width:1px;height:1px}
 .ok-msg{color:var(--ok);font-weight:600}.err-msg{color:var(--bad);font-weight:600}
 ul.src{margin:8px 0 0;padding-left:18px;font-size:14px}
-#login{position:fixed;inset:0;z-index:20;background:var(--side);color:#eef0f2;display:grid;place-items:center;padding:24px 16px;overflow-y:auto}
+#login{position:fixed;inset:0;z-index:20;background:#121418;color:#eef0f2;display:grid;place-items:center;padding:24px 16px;overflow-y:auto}
 #login[hidden]{display:none}
 .lg{width:min(760px,100%)}
-.lg .brand{padding:0 0 22px}
+.lg .brand{padding:0 0 22px;color:#fff}.lg .brand small{color:#9aa0a8}.lg .logo{width:72px;height:72px}
 .lg h1{color:#fff;max-width:none;font-size:clamp(26px,4vw,40px)}
 .lg p{color:#aab0b8;margin:10px 0 24px;max-width:60ch}
 .who{display:flex;align-items:center;gap:10px;font-size:14px;color:#cfd3d8;margin-bottom:18px;min-height:36px}
@@ -127,9 +133,9 @@ ul.src{margin:8px 0 0;padding-left:18px;font-size:14px}
 .role button:disabled{opacity:.45;cursor:not-allowed}
 .lgf{display:grid;gap:10px}.lgf label[hidden],.who[hidden]{display:none}.lgf label{display:grid;gap:4px;font-size:13px;color:#c3c8ce}.lgf input{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid #ffffff33;background:#ffffff14;color:#fff}.lgf input:focus{outline:2px solid var(--red);outline-offset:1px}
 .role .why{font-size:13px;color:#f3a3b1;margin:0}
-.rolechip{margin-top:18px;padding:12px 10px;border-top:1px solid #ffffff1f;font-size:13px;color:#b9bec5;display:grid;gap:8px}
-.rolechip b{color:#fff}
-.rolechip button{background:transparent;color:#e9ebee;border-color:#ffffff33;min-height:36px;padding:4px 10px;font-size:13px;justify-self:start}
+.rolechip{margin-top:18px;padding:12px 10px;border-top:1px solid var(--side-line);font-size:13px;color:var(--side-mut);display:grid;gap:8px}
+.rolechip b{color:var(--side-ink)}
+.rolechip button{background:transparent;color:var(--side-ink);border-color:var(--side-line);white-space:nowrap;min-height:36px;padding:4px 10px;font-size:13px;justify-self:start}
 body:not(.is-admin) .adm{display:none!important}
 .form{display:grid;gap:10px}
 .fr{display:grid;grid-template-columns:9em repeat(2,minmax(0,1fr)) 4.5em;gap:8px;align-items:center;font-size:14px}
@@ -140,7 +146,20 @@ body:not(.is-admin) .adm{display:none!important}
 .bar-save{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .log div{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
 @media(max-width:600px){.roles{grid-template-columns:minmax(0,1fr)}.fr{grid-template-columns:6.5em repeat(2,minmax(0,1fr)) 3.6em;gap:6px}}
-@media(max-width:900px){.rolechip{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:8px 4px 0}#roleWho{display:none}.app{grid-template-columns:minmax(0,1fr)}aside{position:sticky;top:0;height:auto;z-index:5;padding:10px 12px}.brand{padding:0 4px 8px}nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}nav .grp{display:none}nav a{flex:none;white-space:nowrap}.grid2,.g32{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){
+body.mini .app{grid-template-columns:72px minmax(0,1fr)}
+body.mini aside{padding:16px 10px}
+body.mini .brand{flex-direction:column;gap:10px;padding:0 0 12px}
+body.mini .brand .bt,body.mini nav .lb,body.mini .rolechip>span,body.mini .rolechip .lb{display:none}
+body.mini .logo{width:42px;height:42px}
+body.mini .colbtn .ic{transform:scaleX(-1)}
+body.mini nav .grp{font-size:0;padding:8px 0;margin:6px 8px;border-top:1px solid var(--side-line)}
+body.mini nav a{justify-content:center;padding:10px 0}
+body.mini .rolechip{padding:12px 0;justify-items:center}
+body.mini .rolechip button{padding:4px 8px}
+.app{transition:grid-template-columns .2s}}
+@media(max-width:900px){aside{border-right:0;border-bottom:1px solid var(--side-line)}body.mini nav,body.mini .rolechip{display:none!important}.brand{padding-bottom:8px}.logo{width:40px;height:40px}
+.rolechip{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:8px 4px 0}#roleWho{display:none}.app{grid-template-columns:minmax(0,1fr)}aside{position:sticky;top:0;height:auto;z-index:5;padding:10px 12px}.brand{padding:0 4px 8px}nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}nav .grp{display:none}nav a{flex:none;white-space:nowrap}.grid2,.g32{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.row{grid-template-columns:7.2em minmax(0,1fr) 3.4em}.fig{min-height:240px}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
 </style>
@@ -156,11 +175,12 @@ body:not(.is-admin) .adm{display:none!important}
 <symbol id="i-pensil" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15.5 10 13.5 12l2 2"/></symbol>
 <symbol id="i-keluar" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></symbol>
 </defs></svg>
 <div id="login">
   <div class="lg">
-    <div class="brand"><i>LBK</i><div>Scorecard Lombok<small>Monitoring SF & DS · IDSR</small></div></div>
+    <div class="brand"><span class="logo" role="img" aria-label="Logo Telkomsel Lombok"></span><div class="bt">Scorecard Lombok<small>Monitoring SF & DS · IDSR</small></div></div>
     <h1>Masuk ke dashboard</h1>
     <p id="lgIntro">Pilih peran Anda. Admin masuk dengan username dan password.</p>
     <div class="who" id="who">Memeriksa akun…</div>
@@ -172,24 +192,24 @@ body:not(.is-admin) .adm{display:none!important}
 </div>
 <div class="app">
 <aside>
-  <div class="brand"><i>LBK</i><div>Scorecard Lombok<small>Monitoring SF & DS · IDSR</small></div></div>
+  <div class="brand"><span class="logo" role="img" aria-label="Logo Telkomsel Lombok"></span><div class="bt">Scorecard Lombok<small>Monitoring SF & DS · IDSR</small></div><button class="colbtn" id="colBtn" aria-label="Perkecil sidebar" title="Perkecil sidebar" aria-expanded="true"><svg class="ic" aria-hidden="true"><use href="#i-panel"/></svg></button></div>
   <nav id="nav">
     <div class="grp">Ringkasan</div>
-    <a href="#fundamental" data-v="fundamental"><svg class="ic" aria-hidden="true"><use href="#i-pilar"/></svg>Fundamental</a>
+    <a href="#fundamental" data-v="fundamental" title="Fundamental"><svg class="ic" aria-hidden="true"><use href="#i-pilar"/></svg><span class="lb">Fundamental</span></a>
     <div class="grp">Sales Force</div>
-    <a href="#kpi-sf" data-v="kpi-sf"><svg class="ic" aria-hidden="true"><use href="#i-kunci"/></svg>KPI SF</a>
-    <a href="#harian-sf" data-v="harian-sf"><svg class="ic" aria-hidden="true"><use href="#i-kalender"/></svg>Harian SF</a>
-    <a href="#pjp" data-v="pjp"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Outlet PJP SF</a>
+    <a href="#kpi-sf" data-v="kpi-sf" title="KPI SF"><svg class="ic" aria-hidden="true"><use href="#i-kunci"/></svg><span class="lb">KPI SF</span></a>
+    <a href="#harian-sf" data-v="harian-sf" title="Harian SF"><svg class="ic" aria-hidden="true"><use href="#i-kalender"/></svg><span class="lb">Harian SF</span></a>
+    <a href="#pjp" data-v="pjp" title="Outlet PJP SF"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="lb">Outlet PJP SF</span></a>
     <div class="grp">Direct Sales</div>
-    <a href="#kpi-ds" data-v="kpi-ds"><svg class="ic" aria-hidden="true"><use href="#i-kunci"/></svg>KPI DS</a>
-    <a href="#harian-ds" data-v="harian-ds"><svg class="ic" aria-hidden="true"><use href="#i-kalender"/></svg>Harian DS</a>
+    <a href="#kpi-ds" data-v="kpi-ds" title="KPI DS"><svg class="ic" aria-hidden="true"><use href="#i-kunci"/></svg><span class="lb">KPI DS</span></a>
+    <a href="#harian-ds" data-v="harian-ds" title="Harian DS"><svg class="ic" aria-hidden="true"><use href="#i-kalender"/></svg><span class="lb">Harian DS</span></a>
     <div class="grp">Lainnya</div>
-    <a href="#peringkat" data-v="peringkat"><svg class="ic" aria-hidden="true"><use href="#i-podium"/></svg>Peringkat</a>
+    <a href="#peringkat" data-v="peringkat" title="Peringkat"><svg class="ic" aria-hidden="true"><use href="#i-podium"/></svg><span class="lb">Peringkat</span></a>
     <div class="grp adm">Admin</div>
-    <a href="#data" data-v="data" class="adm"><svg class="ic" aria-hidden="true"><use href="#i-unggah"/></svg>Update data</a>
-    <a href="#edit" data-v="edit" class="adm"><svg class="ic" aria-hidden="true"><use href="#i-pensil"/></svg>Edit data</a>
+    <a href="#data" data-v="data" class="adm" title="Update data"><svg class="ic" aria-hidden="true"><use href="#i-unggah"/></svg><span class="lb">Update data</span></a>
+    <a href="#edit" data-v="edit" class="adm" title="Edit data"><svg class="ic" aria-hidden="true"><use href="#i-pensil"/></svg><span class="lb">Edit data</span></a>
   </nav>
-  <div class="rolechip"><span>Masuk sebagai <b id="roleName">–</b></span><span id="roleWho"></span><button id="logout"><svg class="ic" aria-hidden="true"><use href="#i-keluar"/></svg>Keluar / ganti peran</button></div>
+  <div class="rolechip"><span>Masuk sebagai <b id="roleName">–</b></span><span id="roleWho"></span><button id="logout" title="Keluar / ganti peran"><svg class="ic" aria-hidden="true"><use href="#i-keluar"/></svg><span class="lb">Keluar / ganti peran</span></button></div>
 </aside>
 <main>
   <div class="themes" role="group" aria-label="Tema"><button id="thLight" aria-label="Tema cerah" title="Tema cerah"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button id="thDark" aria-label="Tema gelap" title="Tema gelap"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button></div>
@@ -460,6 +480,12 @@ fQ.oninput=()=>{st.q=fQ.value.trim().toLowerCase();if(!DIRTY)render()};
 V.addEventListener('click',e=>{
   const h=e.target.closest('th[data-k]');if(h){const key=h.dataset.sk,k=h.dataset.k,s=st.sort[key];st.sort[key]={k,d:s&&s.k===k?-s.d:(k==='nama'||k==='tim'?1:-1)};render();return}
   const t=e.target.closest('[data-t]');if(t){if(DIRTY){confirmLeave();return}const[a,b]=t.dataset.t.split(':');st.tab[a]=b;render()}});
+
+// ---- sidebar mini
+const colBtn=document.getElementById('colBtn');
+function setMini(on,save){document.body.classList.toggle('mini',on);colBtn.setAttribute('aria-expanded',String(!on));const t=on?'Perbesar sidebar':'Perkecil sidebar';colBtn.title=t;colBtn.setAttribute('aria-label',t);if(save){try{localStorage.setItem('mon-mini',on?'1':'0')}catch(e){}}}
+try{setMini(localStorage.getItem('mon-mini')==='1',false)}catch(e){}
+colBtn.onclick=()=>setMini(!document.body.classList.contains('mini'),true);
 
 // ---- tema
 const R=document.documentElement,thL=document.getElementById('thLight'),thD=document.getElementById('thDark');
