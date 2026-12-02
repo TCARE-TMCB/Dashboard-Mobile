@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scorecard Lombok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE work: daily IDSR scorecard for the Lombok cluster sales lead, dense and exact
+   IDEA the cluster scorecard workbook, turned into a board read before morning briefing
+   PICTURE cumulative ST vs target pace, plus SF x day heat grid like the sheet's colour legend
+   COLOUR white ground, near-black ink, Telkomsel red accent, charcoal sidebar; green/amber/red only for status
+   TYPE Plus Jakarta Sans, weight contrast for figures
+   LAYOUT sidebar + main; phone: top bar with scrolling menu, stacked panels, wide tables scroll */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#15171b,#eceef1);--mut:light-dark(#5d636d,#a1a7b0);--line:light-dark(#e3e5e9,#2a2d33);--panel:light-dark(#f6f7f9,#1a1c20);--side:light-dark(#1b1d22,#0b0c0e);--red:#e4002b;--redsoft:light-dark(#fde8ec,#3a1219);--ok:light-dark(#127a43,#4cc787);--warn:light-dark(#a35d00,#f0a73a);--bad:light-dark(#c4001f,#ff6b81)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);color:#e9ebee;padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;font-weight:800;font-size:17px;line-height:1.2}
+.brand i{width:32px;height:32px;flex:none;border-radius:8px;background:var(--red);display:grid;place-items:center;font-style:normal;font-size:13px}
+.brand small{display:block;font-weight:500;font-size:12px;color:#9aa0a8}
+nav .grp{font-size:12px;color:#8d939b;padding:14px 10px 6px}
+nav a{display:flex;align-items:center;gap:10px;color:#d8dbe0;text-decoration:none;padding:9px 10px;border-radius:8px;font-size:14px;min-height:40px}
+nav a:hover{background:#ffffff12}
+nav a.on{background:var(--red);color:#fff;font-weight:600}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+nav a.on .ic{opacity:1}
+.rolechip button{display:inline-flex;align-items:center;gap:8px}.rolechip .ic{width:16px;height:16px}
+main{padding:22px clamp(16px,3vw,36px) 48px;max-width:1320px;width:100%;position:relative}
+.themes{position:absolute;top:16px;right:clamp(16px,3vw,36px);display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:24px;background:var(--panel);z-index:2}
+.themes button{width:40px;height:36px;min-height:0;padding:0;border:0;border-radius:20px;background:transparent;color:var(--mut);display:grid;place-items:center}
+.themes button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0003}
+.themes button.on#thLight{color:#d98a00}
+.top{padding-right:100px}
+@media(max-width:600px){.top{padding-right:0;padding-top:44px}.themes{top:12px}}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;justify-content:space-between;margin-bottom:6px}
+.crumb{font-size:13px;color:var(--mut)}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.1;letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance;font-weight:800;max-width:30ch}
+h2{font-size:17px;margin:0 0 12px;font-weight:700}
+h2 small{font-weight:500;color:var(--mut);font-size:13px;margin-left:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px}
+select:focus,input:focus,button:focus-visible,nav a:focus-visible,label.drop:focus-within{outline:2px solid var(--red);outline-offset:1px}
+button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+.note{font-size:13px;color:var(--mut);margin:6px 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi span{font-size:13px;color:var(--mut);display:block}
+.kpi strong{font-size:clamp(22px,2.3vw,28px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.kpi em{font-style:normal;font-size:13px;display:block;color:var(--mut)}
+.kpi.k-ok strong{color:var(--ok)}.kpi.k-warn strong{color:var(--warn)}.kpi.k-bad strong{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.g32{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);margin-bottom:14px}
+.grid2>.card{margin-bottom:0}
+.fig{position:relative;min-height:290px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Plus Jakarta Sans",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--red)}
+.legend i.ln{height:3px;width:18px;vertical-align:middle;border-radius:0}
+.legend i.t{background:none;border-top:2px dashed var(--mut);height:0;width:18px;border-radius:0}
+.legend i.bd{background:color-mix(in srgb,var(--mut) 30%,transparent)}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.8em;gap:10px;align-items:center;font-size:14px}
+.bar{height:12px;background:var(--panel);border-radius:6px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--bad)}
+.bar i.ok{background:var(--ok)}.bar i.warn{background:var(--warn)}
+.row b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
+th[data-k]{cursor:pointer;user-select:none}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line)}
+tbody tr:hover{background:var(--panel)}
+td.h-ok{background:color-mix(in srgb,var(--ok) 16%,transparent)}
+td.h-warn{background:color-mix(in srgb,var(--warn) 18%,transparent)}
+td.h-bad{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+td small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px;white-space:nowrap}
+.p-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.p-warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.p-bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.p-mut{background:var(--panel);color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.heat{border-collapse:separate;border-spacing:2px;font-size:12px}
+.heat th,.heat td{padding:0;border:0;text-align:center}
+.heat td.d{width:30px;min-width:30px;height:28px;border-radius:4px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.heat td.nm{text-align:left;padding-right:10px;white-space:nowrap;font-size:13px;position:sticky;left:0;background:var(--bg);z-index:1}
+.heat td.tt{padding-left:10px;text-align:right;font-weight:700;white-space:nowrap;font-size:13px}
+.heat th{font-weight:600;color:var(--mut);font-size:11px;padding-bottom:4px}
+.heat th.we{color:var(--red)}
+.c0{background:color-mix(in srgb,var(--mut) 22%,transparent)}
+.c1{background:color-mix(in srgb,var(--bad) 30%,transparent)}
+.c2{background:color-mix(in srgb,var(--warn) 32%,transparent)}
+.c3{background:color-mix(in srgb,var(--ok) 32%,transparent)}
+.cx{background:var(--panel)}
+.alert div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.alert div:last-child{border:0}
+.empty{padding:24px;text-align:center;color:var(--mut)}
+label.drop{display:grid;place-items:center;gap:6px;text-align:center;border:2px dashed var(--line);border-radius:12px;padding:34px 16px;cursor:pointer;background:var(--panel)}
+label.drop b{font-size:17px}
+label.drop.over{border-color:var(--red)}
+label.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.ok-msg{color:var(--ok);font-weight:600}.err-msg{color:var(--bad);font-weight:600}
+ul.src{margin:8px 0 0;padding-left:18px;font-size:14px}
+#login{position:fixed;inset:0;z-index:20;background:var(--side);color:#eef0f2;display:grid;place-items:center;padding:24px 16px;overflow-y:auto}
+#login[hidden]{display:none}
+.lg{width:min(760px,100%)}
+.lg .brand{padding:0 0 22px}
+.lg h1{color:#fff;max-width:none;font-size:clamp(26px,4vw,40px)}
+.lg p{color:#aab0b8;margin:10px 0 24px;max-width:60ch}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:#cfd3d8;margin-bottom:18px;min-height:36px}
+.who img{width:32px;height:32px;border-radius:50%}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.role{background:#ffffff0d;border:1px solid #ffffff24;border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
+.role h2{color:#fff;font-size:20px;margin:0}
+.role ul{margin:0;padding-left:18px;color:#c3c8ce;font-size:14px}
+.role button{margin-top:6px;min-height:46px;font-size:15px}
+.role button:disabled{opacity:.45;cursor:not-allowed}
+.lgf{display:grid;gap:10px}.lgf label{display:grid;gap:4px;font-size:13px;color:#c3c8ce}.lgf input{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid #ffffff33;background:#ffffff14;color:#fff}.lgf input:focus{outline:2px solid var(--red);outline-offset:1px}
+.role .why{font-size:13px;color:#f3a3b1;margin:0}
+.rolechip{margin-top:18px;padding:12px 10px;border-top:1px solid #ffffff1f;font-size:13px;color:#b9bec5;display:grid;gap:8px}
+.rolechip b{color:#fff}
+.rolechip button{background:transparent;color:#e9ebee;border-color:#ffffff33;min-height:36px;padding:4px 10px;font-size:13px;justify-self:start}
+body:not(.is-admin) .adm{display:none!important}
+.form{display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:9em repeat(2,minmax(0,1fr)) 4.5em;gap:8px;align-items:center;font-size:14px}
+.fr.hd{font-size:13px;color:var(--mut);font-weight:600}
+.fr input{font:inherit;font-size:16px;width:100%;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.fr input.chg{border-color:var(--red);background:var(--redsoft)}
+.fr b{text-align:right;font-variant-numeric:tabular-nums}
+.bar-save{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.log div{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.roles{grid-template-columns:minmax(0,1fr)}.fr{grid-template-columns:6.5em repeat(2,minmax(0,1fr)) 3.6em;gap:6px}}
+@media(max-width:900px){.rolechip{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:8px 4px 0}#roleWho{display:none}.app{grid-template-columns:minmax(0,1fr)}aside{position:sticky;top:0;height:auto;z-index:5;padding:10px 12px}.brand{padding:0 4px 8px}nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}nav .grp{display:none}nav a{flex:none;white-space:nowrap}.grid2,.g32{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.row{grid-template-columns:7.2em minmax(0,1fr) 3.4em}.fig{min-height:240px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-pilar" viewBox="0 0 24 24"><path d="M3 9h18M12 3 3 8v1h18V8z"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9"/><path d="M3 18h18v3H3z"/></symbol>
+<symbol id="i-kunci" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
+<symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-podium" viewBox="0 0 24 24"><path d="M9 21V11h6v10M3 21v-6h6M15 21v-8h6v8M2 21h20"/><path d="m12 3 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L8.8 5.3 11 5z"/></symbol>
+<symbol id="i-unggah" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-pensil" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-keluar" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></symbol>
+</defs></svg>
+<div id="login">
+  <div class="lg">
+    <div class="brand"><i>LBK</i><div>Scorecard Lombok<small>Monitoring SF & DS · IDSR</small></div></div>
+    <h1>Masuk ke dashboard</h1>
+    <p>Pilih peran Anda. Admin masuk dengan username dan password, dan akun claude.ai-nya harus punya akses Editor pada halaman ini.</p>
+    <div class="who" id="who">Memeriksa akun…</div>
+    <div class="roles">
+      <div class="role"><h2>Admin</h2><ul><li>Lihat semua dashboard</li><li>Upload file scorecard terbaru</li><li>Ubah angka KPI SF, KPI DS dan fundamental</li></ul><form id="admForm" class="lgf" autocomplete="on"><label>Username<input id="admUser" name="username" autocomplete="username" required></label><label>Password<input id="admPass" name="password" type="password" autocomplete="current-password" required></label><p class="why" id="whyAdmin" hidden></p><button class="pri" id="goAdmin" type="submit">Masuk sebagai Admin</button></form></div>
+      <div class="role"><h2>Guest</h2><ul><li>Lihat semua dashboard</li><li>Tidak bisa upload atau mengubah data</li></ul><button id="goGuest">Masuk sebagai Guest</button></div>
+    </div>
+  </div>
+</div>
+<div class="app">
+<aside>
+  <div class="brand"><i>LBK</i><div>Scorecard Lombok<small>Monitoring SF & DS · IDSR</small></div></div>
+  <nav id="nav">
+    <div class="grp">Ringkasan</div>
+    <a href="#fundamental" data-v="fundamental"><svg class="ic" aria-hidden="true"><use href="#i-pilar"/></svg>Fundamental</a>
+    <div class="grp">Sales Force</div>
+    <a href="#kpi-sf" data-v="kpi-sf"><svg class="ic" aria-hidden="true"><use href="#i-kunci"/></svg>KPI SF</a>
+    <a href="#harian-sf" data-v="harian-sf"><svg class="ic" aria-hidden="true"><use href="#i-kalender"/></svg>Harian SF</a>
+    <a href="#pjp" data-v="pjp"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Outlet PJP SF</a>
+    <div class="grp">Direct Sales</div>
+    <a href="#kpi-ds" data-v="kpi-ds"><svg class="ic" aria-hidden="true"><use href="#i-kunci"/></svg>KPI DS</a>
+    <a href="#harian-ds" data-v="harian-ds"><svg class="ic" aria-hidden="true"><use href="#i-kalender"/></svg>Harian DS</a>
+    <div class="grp">Lainnya</div>
+    <a href="#peringkat" data-v="peringkat"><svg class="ic" aria-hidden="true"><use href="#i-podium"/></svg>Peringkat</a>
+    <div class="grp adm">Admin</div>
+    <a href="#data" data-v="data" class="adm"><svg class="ic" aria-hidden="true"><use href="#i-unggah"/></svg>Update data</a>
+    <a href="#edit" data-v="edit" class="adm"><svg class="ic" aria-hidden="true"><use href="#i-pensil"/></svg>Edit data</a>
+  </nav>
+  <div class="rolechip"><span>Masuk sebagai <b id="roleName">–</b></span><span id="roleWho"></span><button id="logout"><svg class="ic" aria-hidden="true"><use href="#i-keluar"/></svg>Keluar / ganti peran</button></div>
+</aside>
+<main>
+  <div class="themes" role="group" aria-label="Tema"><button id="thLight" aria-label="Tema cerah" title="Tema cerah"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button id="thDark" aria-label="Tema gelap" title="Tema gelap"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button></div>
+  <div class="top">
+    <div><div class="crumb" id="crumb">Fundamental</div><h1 id="title">Memuat data…</h1></div>
+    <div class="filters">
+      <select id="fKab" aria-label="Kabupaten"></select>
+      <input type="search" id="fQ" placeholder="Cari nama" aria-label="Cari nama">
+    </div>
+  </div>
+  <p class="note" id="upd"></p>
+  <section id="view"></section>
+</main>
+</div>
+<script type="application/json" id="seed">{"versi":1,"kabupaten":["Kota Mataram","Lombok Barat","Lombok Tengah","Lombok Timur","Lombok Utara"],"tanggal":"30 November 2026","hari_mtd":30,"fundamental":[{"parameter":"ALL PACKAGE","data":[{"wilayah":"Lombok","target":71634,"actual":62148,"m1":64764,"pct":0.8676,"rr":0.8965,"pjp":2501,"oa":2044,"op":1353},{"wilayah":"Kota Mataram","target":16281,"actual":14145,"m1":14788,"pct":0.8688,"rr":0.8978,"pjp":402,"oa":313,"op":237},{"wilayah":"Lombok Barat","target":15195,"actual":13170,"m1":13742,"pct":0.8667,"rr":0.8956,"pjp":522,"oa":375,"op":264},{"wilayah":"Lombok Tengah","target":18607,"actual":16026,"m1":16849,"pct":0.8613,"rr":0.89,"pjp":581,"oa":500,"op":339},{"wilayah":"Lombok Timur","target":8911,"actual":7593,"m1":7923,"pct":0.8521,"rr":0.8805,"pjp":674,"oa":546,"op":310},{"wilayah":"Lombok Utara","target":12640,"actual":11214,"m1":11462,"pct":0.8872,"rr":0.9168,"pjp":322,"oa":310,"op":203}]},{"parameter":"ST SA","data":[{"wilayah":"Lombok","target":12794,"actual":13400,"m1":11005,"pct":1.0474,"rr":1.0823,"pjp":2501,"oa":2490,"op":850},{"wilayah":"Kota Mataram","target":2484,"actual":3751,"m1":3029,"pct":1.5101,"rr":1.5604,"pjp":402,"oa":400,"op":109},{"wilayah":"Lombok Barat","target":2553,"actual":2205,"m1":1838,"pct":0.8637,"rr":0.8925,"pjp":522,"oa":521,"op":73},{"wilayah":"Lombok Tengah","target":2980,"actual":3279,"m1":2598,"pct":1.1003,"rr":1.137,"pjp":581,"oa":581,"op":302},{"wilayah":"Lombok Timur","target":3044,"actual":2309,"m1":1802,"pct":0.7585,"rr":0.7838,"pjp":674,"oa":666,"op":201},{"wilayah":"Lombok Utara","target":1733,"actual":1856,"m1":1738,"pct":1.071,"rr":1.1067,"pjp":322,"oa":322,"op":165}]},{"parameter":"SO SA","data":[{"wilayah":"Lombok","target":28343,"actual":12288,"m1":12923,"pct":0.4335,"rr":0.448,"pjp":2501,"oa":2254,"op":998},{"wilayah":"Kota Mataram","target":5767,"actual":3574,"m1":3044,"pct":0.6197,"rr":0.6404,"pjp":402,"oa":395,"op":332},{"wilayah":"Lombok Barat","target":4909,"actual":2951,"m1":2047,"pct":0.6011,"rr":0.6212,"pjp":522,"oa":505,"op":261},{"wilayah":"Lombok Tengah","target":6371,"actual":2478,"m1":2757,"pct":0.3889,"rr":0.4019,"pjp":581,"oa":517,"op":200},{"wilayah":"Lombok Timur","target":7515,"actual":1959,"m1":3419,"pct":0.2607,"rr":0.2694,"pjp":674,"oa":550,"op":120},{"wilayah":"Lombok Utara","target":3781,"actual":1326,"m1":1656,"pct":0.3507,"rr":0.3624,"pjp":322,"oa":287,"op":85}]},{"parameter":"ST VF","data":[{"wilayah":"Lombok","target":133180,"actual":118521,"m1":122070,"pct":0.8899,"rr":0.9196,"pjp":2501,"oa":2493,"op":2328},{"wilayah":"Kota Mataram","target":13264,"actual":11097,"m1":12381,"pct":0.8366,"rr":0.8645,"pjp":402,"oa":402,"op":402},{"wilayah":"Lombok Barat","target":28938,"actual":25666,"m1":26600,"pct":0.8869,"rr":0.9165,"pjp":522,"oa":522,"op":522},{"wilayah":"Lombok Tengah","target":31856,"actual":29400,"m1":30083,"pct":0.9229,"rr":0.9537,"pjp":581,"oa":581,"op":581},{"wilayah":"Lombok Timur","target":7560,"actual":5713,"m1":7349,"pct":0.7557,"rr":0.7809,"pjp":674,"oa":666,"op":501},{"wilayah":"Lombok Utara","target":51562,"actual":46645,"m1":45657,"pct":0.9046,"rr":0.9348,"pjp":322,"oa":322,"op":322}]},{"parameter":"ST REDEEM","data":[{"wilayah":"Lombok","target":120090,"actual":44255,"m1":0,"pct":0.3685,"rr":0.3808,"pjp":2501,"oa":1910,"op":1692},{"wilayah":"Kota Mataram","target":11960,"actual":5457,"m1":0,"pct":0.4563,"rr":0.4715,"pjp":402,"oa":346,"op":307},{"wilayah":"Lombok Barat","target":26079,"actual":8102,"m1":0,"pct":0.3107,"rr":0.321,"pjp":522,"oa":454,"op":399},{"wilayah":"Lombok Tengah","target":28717,"actual":10059,"m1":0,"pct":0.3503,"rr":0.362,"pjp":581,"oa":465,"op":404},{"wilayah":"Lombok Timur","target":6906,"actual":2639,"m1":0,"pct":0.3821,"rr":0.3949,"pjp":674,"oa":327,"op":270},{"wilayah":"Lombok Utara","target":46428,"actual":17998,"m1":0,"pct":0.3877,"rr":0.4006,"pjp":322,"oa":318,"op":312}]},{"parameter":"CVM","data":[{"wilayah":"Lombok","target":61841,"actual":52935,"m1":57053,"pct":0.856,"rr":0.8845,"pjp":2501,"oa":1670,"op":1197},{"wilayah":"Kota Mataram","target":14403,"actual":12247,"m1":13347,"pct":0.8503,"rr":0.8787,"pjp":402,"oa":266,"op":221},{"wilayah":"Lombok Barat","target":13727,"actual":11732,"m1":12671,"pct":0.8547,"rr":0.8832,"pjp":522,"oa":321,"op":238},{"wilayah":"Lombok Tengah","target":16772,"actual":14373,"m1":15496,"pct":0.857,"rr":0.8855,"pjp":581,"oa":420,"op":316},{"wilayah":"Lombok Timur","target":7500,"actual":6202,"m1":6800,"pct":0.8269,"rr":0.8545,"pjp":674,"oa":409,"op":258},{"wilayah":"Lombok Utara","target":9439,"actual":8381,"m1":8739,"pct":0.8879,"rr":0.9175,"pjp":322,"oa":254,"op":164}]}],"fundamental_ds":[{"parameter":"ST DS","data":[{"segmen":"All DS","target":13288,"actual":7721,"m1":6669,"pct":0.5811,"dsa":37},{"segmen":"Site SSGJ","target":7000,"actual":5711,"m1":4956,"pct":0.8159,"dsa":28},{"segmen":"Youth","target":2250,"actual":2010,"m1":1713,"pct":0.8933,"dsa":9}]},{"parameter":"SO DS","data":[{"segmen":"All DS","target":13288,"actual":5708,"m1":4627,"pct":0.4296,"dsa":37},{"segmen":"Site SSGJ","target":7000,"actual":4411,"m1":3619,"pct":0.6301,"dsa":28},{"segmen":"Youth","target":2250,"actual":1297,"m1":1008,"pct":0.5764,"dsa":9}]}],"sf":[{"kabupaten":"Kota Mataram","nama":"Ahmad Saeful Anwar","st_sa":{"t":323,"a":838,"p":1},"st_vf":{"t":5311,"a":4199,"p":0.7906},"oa_sa":{"t":64,"a":15,"p":0.2344},"oa_vf":{"t":64,"a":64,"p":1},"omzet":{"t":160704000,"m1":153001312,"a":135856540,"p":0.8454},"oa_growth":{"t":61,"a":31,"p":0.5082},"result":0.4849,"proses":0.2614,"kpi":0.7463,"insentif":100000},{"kabupaten":"Kota Mataram","nama":"Navandi Alief Fareztu","st_sa":{"t":297,"a":263,"p":0.8855},"st_vf":{"t":1419,"a":1183,"p":0.8337},"oa_sa":{"t":68,"a":20,"p":0.2941},"oa_vf":{"t":68,"a":59,"p":0.8676},"omzet":{"t":162185000,"m1":154409681,"a":130625554,"p":0.8054},"oa_growth":{"t":65,"a":31,"p":0.4769},"result":0.4647,"proses":0.2458,"kpi":0.7105,"insentif":100000},{"kabupaten":"Kota Mataram","nama":"I Ketut Budiartha","st_sa":{"t":289,"a":245,"p":0.8478},"st_vf":{"t":1690,"a":1271,"p":0.7521},"oa_sa":{"t":65,"a":15,"p":0.2308},"oa_vf":{"t":65,"a":62,"p":0.9538},"omzet":{"t":139174000,"m1":132515836,"a":112974702,"p":0.8118},"oa_growth":{"t":62,"a":21,"p":0.3387},"result":0.4417,"proses":0.2285,"kpi":0.6702,"insentif":100000},{"kabupaten":"Kota Mataram","nama":"I Ketut Sudiartana","st_sa":{"t":262,"a":241,"p":0.9198},"st_vf":{"t":1671,"a":1467,"p":0.8779},"oa_sa":{"t":65,"a":10,"p":0.1538},"oa_vf":{"t":65,"a":65,"p":1},"omzet":{"t":184145000,"m1":175346253,"a":145370773,"p":0.7894},"oa_growth":{"t":62,"a":37,"p":0.5968},"result":0.478,"proses":0.2626,"kpi":0.7406,"insentif":100000},{"kabupaten":"Kota Mataram","nama":"Marwan Hadi","st_sa":{"t":377,"a":443,"p":1},"st_vf":{"t":1734,"a":1501,"p":0.8656},"oa_sa":{"t":66,"a":41,"p":0.6212},"oa_vf":{"t":66,"a":65,"p":0.9848},"omzet":{"t":152531000,"m1":145233026,"a":123124858,"p":0.8072},"oa_growth":{"t":63,"a":29,"p":0.4603},"result":0.4942,"proses":0.31,"kpi":0.8042,"insentif":200000},{"kabupaten":"Kota Mataram","nama":"Mizan Akbar","st_sa":{"t":386,"a":1721,"p":1},"st_vf":{"t":1439,"a":1476,"p":1},"oa_sa":{"t":74,"a":8,"p":0.1081},"oa_vf":{"t":74,"a":74,"p":1},"omzet":{"t":252625000,"m1":240524924,"a":200310379,"p":0.7929},"oa_growth":{"t":71,"a":31,"p":0.4366},"result":0.5189,"proses":0.2317,"kpi":0.7506,"insentif":100000},{"kabupaten":"Lombok Barat","nama":"Alfian Suryadi","st_sa":{"t":252,"a":568,"p":1},"st_vf":{"t":1610,"a":1703,"p":1},"oa_sa":{"t":63,"a":2,"p":0.0317},"oa_vf":{"t":63,"a":63,"p":1},"omzet":{"t":109591000,"m1":104327073,"a":103311015,"p":0.9427},"oa_growth":{"t":60,"a":52,"p":0.8667},"result":0.5414,"proses":0.2848,"kpi":0.8262,"insentif":200000},{"kabupaten":"Lombok Barat","nama":"Amri Suhud","st_sa":{"t":293,"a":202,"p":0.6894},"st_vf":{"t":1416,"a":1660,"p":1},"oa_sa":{"t":64,"a":8,"p":0.125},"oa_vf":{"t":64,"a":64,"p":1},"omzet":{"t":141535000,"m1":134763149,"a":125126555,"p":0.8841},"oa_growth":{"t":61,"a":41,"p":0.6721},"result":0.4705,"proses":0.2696,"kpi":0.7401,"insentif":100000},{"kabupaten":"Lombok Barat","nama":"I Putu Yogi Aditya Pranata","st_sa":{"t":265,"a":180,"p":0.6792},"st_vf":{"t":2161,"a":2436,"p":1},"oa_sa":{"t":67,"a":5,"p":0.0746},"oa_vf":{"t":67,"a":67,"p":1},"omzet":{"t":100424000,"m1":95608842,"a":91728258,"p":0.9134},"oa_growth":{"t":64,"a":44,"p":0.6875},"result":0.4729,"proses":0.2643,"kpi":0.7372,"insentif":100000},{"kabupaten":"Lombok Barat","nama":"Nur Ilmi","st_sa":{"t":273,"a":235,"p":0.8608},"st_vf":{"t":3580,"a":3819,"p":1},"oa_sa":{"t":66,"a":15,"p":0.2273},"oa_vf":{"t":66,"a":66,"p":1},"omzet":{"t":192221000,"m1":183035999,"a":163561134,"p":0.8509},"oa_growth":{"t":63,"a":47,"p":0.746},"result":0.4998,"proses":0.296,"kpi":0.7958,"insentif":100000},{"kabupaten":"Lombok Barat","nama":"Rangga Fery Ramdi","st_sa":{"t":257,"a":429,"p":1},"st_vf":{"t":12185,"a":8210,"p":0.6738},"oa_sa":{"t":65,"a":12,"p":0.1846},"oa_vf":{"t":65,"a":65,"p":1},"omzet":{"t":267601000,"m1":254829889,"a":225606847,"p":0.8431},"oa_growth":{"t":62,"a":35,"p":0.5645},"result":0.4612,"proses":0.2624,"kpi":0.7236,"insentif":100000},{"kabupaten":"Lombok Barat","nama":"Setion Ripal","st_sa":{"t":250,"a":227,"p":0.908},"st_vf":{"t":3762,"a":3110,"p":0.8267},"oa_sa":{"t":63,"a":20,"p":0.3175},"oa_vf":{"t":63,"a":63,"p":1},"omzet":{"t":119668000,"m1":113939951,"a":111382894,"p":0.9308},"oa_growth":{"t":60,"a":53,"p":0.8833},"result":0.4866,"proses":0.3301,"kpi":0.8167,"insentif":200000},{"kabupaten":"Lombok Barat","nama":"Zam Haril","st_sa":{"t":251,"a":164,"p":0.6534},"st_vf":{"t":1247,"a":1612,"p":1},"oa_sa":{"t":63,"a":3,"p":0.0476},"oa_vf":{"t":63,"a":63,"p":1},"omzet":{"t":86915000,"m1":82731959,"a":82737794,"p":0.9519},"oa_growth":{"t":60,"a":41,"p":0.6833},"result":0.4735,"proses":0.2596,"kpi":0.7331,"insentif":100000},{"kabupaten":"Lombok Barat","nama":"Saopi Efendi","st_sa":{"t":254,"a":200,"p":0.7874},"st_vf":{"t":2977,"a":3116,"p":1},"oa_sa":{"t":71,"a":8,"p":0.1127},"oa_vf":{"t":71,"a":71,"p":1},"omzet":{"t":132830000,"m1":126452340,"a":129873457,"p":0.9777},"oa_growth":{"t":68,"a":63,"p":0.9265},"result":0.5041,"proses":0.3059,"kpi":0.81,"insentif":200000},{"kabupaten":"Lombok Tengah","nama":"Abdul Kadir Jaelani","st_sa":{"t":675,"a":934,"p":1},"st_vf":{"t":7323,"a":6517,"p":0.8899},"oa_sa":{"t":65,"a":64,"p":0.9846},"oa_vf":{"t":65,"a":65,"p":1},"omzet":{"t":408491000,"m1":388988555,"a":379131918,"p":0.9281},"oa_growth":{"t":62,"a":35,"p":0.5645},"result":0.5172,"proses":0.3824,"kpi":0.8996,"insentif":200000},{"kabupaten":"Lombok Tengah","nama":"Ahmad Said","st_sa":{"t":207,"a":272,"p":1},"st_vf":{"t":1490,"a":1191,"p":0.7993},"oa_sa":{"t":68,"a":26,"p":0.3824},"oa_vf":{"t":68,"a":68,"p":1},"omzet":{"t":71844000,"m1":68370621,"a":80666068,"p":1},"oa_growth":{"t":65,"a":53,"p":0.8154},"result":0.5099,"proses":0.3297,"kpi":0.8395,"insentif":200000},{"kabupaten":"Lombok Tengah","nama":"Izwari","st_sa":{"t":194,"a":245,"p":1},"st_vf":{"t":1031,"a":929,"p":0.9011},"oa_sa":{"t":68,"a":19,"p":0.2794},"oa_vf":{"t":68,"a":68,"p":1},"omzet":{"t":73810000,"m1":70224429,"a":79090869,"p":1},"oa_growth":{"t":65,"a":48,"p":0.7385},"result":0.5302,"proses":0.3027,"kpi":0.8329,"insentif":200000},{"kabupaten":"Lombok Tengah","nama":"Khairul Anam","st_sa":{"t":240,"a":384,"p":1},"st_vf":{"t":10562,"a":10182,"p":0.964},"oa_sa":{"t":54,"a":54,"p":1},"oa_vf":{"t":54,"a":54,"p":1},"omzet":{"t":203956000,"m1":194216531,"a":190208065,"p":0.9326},"oa_growth":{"t":52,"a":26,"p":0.5},"result":0.5327,"proses":0.375,"kpi":0.9077,"insentif":200000},{"kabupaten":"Lombok Tengah","nama":"L Fahmi Yasin","st_sa":{"t":246,"a":404,"p":1},"st_vf":{"t":6260,"a":6312,"p":1},"oa_sa":{"t":65,"a":61,"p":0.9385},"oa_vf":{"t":65,"a":65,"p":1},"omzet":{"t":237514000,"m1":226174684,"a":220116421,"p":0.9268},"oa_growth":{"t":62,"a":43,"p":0.6935},"result":0.539,"proses":0.3948,"kpi":0.9338,"insentif":200000},{"kabupaten":"Lombok Tengah","nama":"Lalu Gunawan Jayadi","st_sa":{"t":194,"a":229,"p":1},"st_vf":{"t":1372,"a":939,"p":0.6844},"oa_sa":{"t":64,"a":23,"p":0.3594},"oa_vf":{"t":64,"a":64,"p":1},"omzet":{"t":77785000,"m1":74053461,"a":65719902,"p":0.8449},"oa_growth":{"t":61,"a":34,"p":0.5574},"result":0.4636,"proses":0.2875,"kpi":0.7511,"insentif":100000},{"kabupaten":"Lombok Tengah","nama":"Muhammad Irpan","st_sa":{"t":465,"a":378,"p":0.8129},"st_vf":{"t":1304,"a":1218,"p":0.934},"oa_sa":{"t":68,"a":34,"p":0.5},"oa_vf":{"t":68,"a":68,"p":1},"omzet":{"t":197396000,"m1":187947298,"a":184212959,"p":0.9332},"oa_growth":{"t":65,"a":40,"p":0.6154},"result":0.4894,"proses":0.3173,"kpi":0.8067,"insentif":200000},{"kabupaten":"Lombok Tengah","nama":"Muhram","st_sa":{"t":186,"a":222,"p":1},"st_vf":{"t":1142,"a":899,"p":0.7872},"oa_sa":{"t":63,"a":11,"p":0.1746},"oa_vf":{"t":63,"a":63,"p":1},"omzet":{"t":83439000,"m1":79435017,"a":76495293,"p":0.9168},"oa_growth":{"t":60,"a":37,"p":0.6167},"result":0.495,"proses":0.2687,"kpi":0.7637,"insentif":100000},{"kabupaten":"Lombok Tengah","nama":"Syamsi Hidayat","st_sa":{"t":212,"a":211,"p":0.9953},"st_vf":{"t":1372,"a":1213,"p":0.8841},"oa_sa":{"t":66,"a":10,"p":0.1515},"oa_vf":{"t":66,"a":66,"p":1},"omzet":{"t":105697000,"m1":100631229,"a":103068550,"p":0.9751},"oa_growth":{"t":63,"a":39,"p":0.619},"result":0.5221,"proses":0.2656,"kpi":0.7877,"insentif":100000},{"kabupaten":"Lombok Timur","nama":"Andri Imroni","st_sa":{"t":237,"a":185,"p":0.7806},"st_vf":{"t":552,"a":568,"p":1},"oa_sa":{"t":75,"a":10,"p":0.1333},"oa_vf":{"t":75,"a":45,"p":0.6},"omzet":{"t":57219000,"m1":54463703,"a":55449545,"p":0.9691},"oa_growth":{"t":72,"a":39,"p":0.5417},"result":0.5015,"proses":0.1912,"kpi":0.6927,"insentif":100000},{"kabupaten":"Lombok Timur","nama":"Deo Alit","st_sa":{"t":259,"a":292,"p":1},"st_vf":{"t":715,"a":574,"p":0.8028},"oa_sa":{"t":68,"a":43,"p":0.6324},"oa_vf":{"t":68,"a":50,"p":0.7353},"omzet":{"t":81291000,"m1":77387050,"a":79500417,"p":0.978},"oa_growth":{"t":65,"a":42,"p":0.6462},"result":0.5073,"proses":0.3021,"kpi":0.8093,"insentif":200000},{"kabupaten":"Lombok Timur","nama":"Iwan Budi Setiawan","st_sa":{"t":243,"a":223,"p":0.9177},"st_vf":{"t":951,"a":694,"p":0.7298},"oa_sa":{"t":82,"a":20,"p":0.2439},"oa_vf":{"t":82,"a":38,"p":0.4634},"omzet":{"t":117444000,"m1":111811131,"a":110734486,"p":0.9429},"oa_growth":{"t":78,"a":31,"p":0.3974},"result":0.4709,"proses":0.1657,"kpi":0.6366,"insentif":0},{"kabupaten":"Lombok Timur","nama":"L. Muh Sopian Hadi","st_sa":{"t":239,"a":262,"p":1},"st_vf":{"t":505,"a":416,"p":0.8238},"oa_sa":{"t":81,"a":25,"p":0.3086},"oa_vf":{"t":81,"a":19,"p":0.2346},"omzet":{"t":87953000,"m1":83729711,"a":70041854,"p":0.7964},"oa_growth":{"t":77,"a":17,"p":0.2208},"result":0.4842,"proses":0.1146,"kpi":0.5988,"insentif":0},{"kabupaten":"Lombok Timur","nama":"Reza Pahlewi","st_sa":{"t":241,"a":222,"p":0.9212},"st_vf":{"t":818,"a":580,"p":0.709},"oa_sa":{"t":78,"a":25,"p":0.3205},"oa_vf":{"t":78,"a":50,"p":0.641},"omzet":{"t":94956000,"m1":90338185,"a":96216858,"p":1},"oa_growth":{"t":75,"a":32,"p":0.4267},"result":0.476,"proses":0.2082,"kpi":0.6843,"insentif":100000},{"kabupaten":"Lombok Timur","nama":"Rian Azhari","st_sa":{"t":238,"a":312,"p":1},"st_vf":{"t":682,"a":587,"p":0.8607},"oa_sa":{"t":67,"a":17,"p":0.2537},"oa_vf":{"t":67,"a":43,"p":0.6418},"omzet":{"t":78107000,"m1":74359484,"a":63177476,"p":0.8089},"oa_growth":{"t":64,"a":11,"p":0.1719},"result":0.4935,"proses":0.1601,"kpi":0.6536,"insentif":100000},{"kabupaten":"Lombok Timur","nama":"Suhaidi","st_sa":{"t":337,"a":307,"p":0.911},"st_vf":{"t":742,"a":611,"p":0.8235},"oa_sa":{"t":78,"a":22,"p":0.2821},"oa_vf":{"t":78,"a":54,"p":0.6923},"omzet":{"t":113503000,"m1":107965518,"a":81304818,"p":0.7163},"oa_growth":{"t":75,"a":27,"p":0.36},"result":0.4543,"proses":0.2002,"kpi":0.6545,"insentif":100000},{"kabupaten":"Lombok Timur","nama":"Supriadi","st_sa":{"t":245,"a":276,"p":1},"st_vf":{"t":1358,"a":755,"p":0.556},"oa_sa":{"t":79,"a":12,"p":0.1519},"oa_vf":{"t":79,"a":64,"p":0.8101},"omzet":{"t":108082000,"m1":102896090,"a":91850458,"p":0.8498},"oa_growth":{"t":76,"a":29,"p":0.3816},"result":0.4387,"proses":0.2015,"kpi":0.6402,"insentif":0},{"kabupaten":"Lombok Timur","nama":"Usman","st_sa":{"t":348,"a":230,"p":0.6609},"st_vf":{"t":1237,"a":928,"p":0.7502},"oa_sa":{"t":66,"a":27,"p":0.4091},"oa_vf":{"t":66,"a":56,"p":0.8485},"omzet":{"t":125120000,"m1":119132514,"a":97142755,"p":0.7764},"oa_growth":{"t":63,"a":18,"p":0.2857},"result":0.3987,"proses":0.2315,"kpi":0.6302,"insentif":0},{"kabupaten":"Lombok Utara","nama":"Ahmad Zohri","st_sa":{"t":298,"a":392,"p":1},"st_vf":{"t":17497,"a":14498,"p":0.8286},"oa_sa":{"t":73,"a":29,"p":0.3973},"oa_vf":{"t":73,"a":73,"p":1},"omzet":{"t":369889000,"m1":352240469,"a":425077368,"p":1},"oa_growth":{"t":70,"a":44,"p":0.6286},"result":0.5157,"proses":0.3039,"kpi":0.8196,"insentif":200000},{"kabupaten":"Lombok Utara","nama":"Hasan Bahri","st_sa":{"t":214,"a":380,"p":1},"st_vf":{"t":11169,"a":11355,"p":1},"oa_sa":{"t":67,"a":25,"p":0.3731},"oa_vf":{"t":67,"a":67,"p":1},"omzet":{"t":259130000,"m1":246758861,"a":334788777,"p":1},"oa_growth":{"t":64,"a":50,"p":0.7813},"result":0.55,"proses":0.3232,"kpi":0.8732,"insentif":200000},{"kabupaten":"Lombok Utara","nama":"Krisna Gunawan","st_sa":{"t":179,"a":291,"p":1},"st_vf":{"t":4930,"a":4764,"p":0.9663},"oa_sa":{"t":59,"a":29,"p":0.4915},"oa_vf":{"t":59,"a":59,"p":1},"omzet":{"t":86834000,"m1":82640159,"a":110495903,"p":1},"oa_growth":{"t":57,"a":34,"p":0.5965},"result":0.5433,"proses":0.3132,"kpi":0.8565,"insentif":200000},{"kabupaten":"Lombok Utara","nama":"Ronaldi Ahmad Fatoni","st_sa":{"t":184,"a":302,"p":1},"st_vf":{"t":3358,"a":3035,"p":0.9038},"oa_sa":{"t":55,"a":38,"p":0.6909},"oa_vf":{"t":55,"a":55,"p":1},"omzet":{"t":76424000,"m1":72723959,"a":81959349,"p":1},"oa_growth":{"t":53,"a":35,"p":0.6604},"result":0.5308,"proses":0.3527,"kpi":0.8835,"insentif":200000},{"kabupaten":"Lombok Utara","nama":"Suparzan","st_sa":{"t":651,"a":491,"p":0.7542},"st_vf":{"t":14608,"a":12993,"p":0.8894},"oa_sa":{"t":68,"a":44,"p":0.6471},"oa_vf":{"t":68,"a":68,"p":1},"omzet":{"t":446244000,"m1":424938527,"a":489084955,"p":1},"oa_growth":{"t":65,"a":42,"p":0.6462},"result":0.4787,"proses":0.344,"kpi":0.8227,"insentif":200000}],"ds_bobot":{"visit":0.1,"so_sa":0.4,"so_vf":0.1,"renewal":0.1,"indihome":0.1,"orbit":0.1,"halo":0.05,"soundbox":0.05},"ds":[{"kabupaten":"Kota Mataram","tim":"Community","nama":"I Gede Indrayana","id":"6001118590","simpati":0,"byu":50,"total":0.2865,"insentif":0,"visit":{"t":50,"a":9,"p":0.18},"so_sa":{"t":250,"a":50,"p":0.2},"so_vf":{"t":100,"a":1,"p":0.01},"renewal":{"t":1000000,"a":541844,"p":0.5418},"indihome":{"t":1,"a":1,"p":1},"orbit":{"t":3,"a":1,"p":0.3333},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Barat","tim":"Community","nama":"G.A Nyoman Lia Lestari","id":"6001118027","simpati":0,"byu":66,"total":0.2274,"insentif":0,"visit":{"t":50,"a":16,"p":0.32},"so_sa":{"t":250,"a":66,"p":0.264},"so_vf":{"t":100,"a":6,"p":0.06},"renewal":{"t":1000000,"a":170897,"p":0.1709},"indihome":{"t":1,"a":0,"p":0},"orbit":{"t":3,"a":2,"p":0.6667},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Barat","tim":"Community","nama":"I Putu Linggar Gerry Kusuma","id":"6001116061","simpati":12,"byu":36,"total":0.1121,"insentif":0,"visit":{"t":50,"a":0,"p":0},"so_sa":{"t":250,"a":48,"p":0.192},"so_vf":{"t":100,"a":2,"p":0.02},"renewal":{"t":1000000,"a":0,"p":0},"indihome":{"t":1,"a":0,"p":0},"orbit":{"t":3,"a":1,"p":0.3333},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Tengah","tim":"Community","nama":"Royawati","id":"3300025141","simpati":0,"byu":334,"total":0.6157,"insentif":0,"visit":{"t":50,"a":18,"p":0.36},"so_sa":{"t":250,"a":334,"p":1},"so_vf":{"t":100,"a":13,"p":0.13},"renewal":{"t":1000000,"a":1199493,"p":1},"indihome":{"t":1,"a":0,"p":0},"orbit":{"t":3,"a":2,"p":0.6667},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Timur","tim":"Community","nama":"Farizqi Ramdoni","id":"3301028977","simpati":1,"byu":294,"total":0.6253,"insentif":0,"visit":{"t":50,"a":32,"p":0.64},"so_sa":{"t":250,"a":295,"p":1},"so_vf":{"t":100,"a":28,"p":0.28},"renewal":{"t":1000000,"a":0,"p":0},"indihome":{"t":1,"a":3,"p":1},"orbit":{"t":3,"a":1,"p":0.3333},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Utara","tim":"Community","nama":"Yudi Arman Saputra","id":"3301061028","simpati":0,"byu":119,"total":0.3715,"insentif":0,"visit":{"t":50,"a":23,"p":0.46},"so_sa":{"t":250,"a":119,"p":0.476},"so_vf":{"t":100,"a":11,"p":0.11},"renewal":{"t":1000000,"a":241498,"p":0.2415},"indihome":{"t":1,"a":1,"p":1},"orbit":{"t":3,"a":0,"p":0},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Kota Mataram","tim":"DS Site","nama":"Ni Made Dwi Swastini","id":"6001116074","simpati":0,"byu":163,"total":0.3224,"insentif":0,"visit":{"t":50,"a":15,"p":0.3},"so_sa":{"t":250,"a":163,"p":0.652},"so_vf":{"t":100,"a":5,"p":0.05},"renewal":{"t":1000000,"a":266395,"p":0.2664},"indihome":{"t":1,"a":0,"p":0},"orbit":{"t":3,"a":0,"p":0},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Kota Mataram","tim":"DS Site","nama":"Hendriyani","id":"6001120246","simpati":0,"byu":212,"total":0.3641,"insentif":0,"visit":{"t":50,"a":1,"p":0.02},"so_sa":{"t":250,"a":212,"p":0.848},"so_vf":{"t":100,"a":13,"p":0.13},"renewal":{"t":1000000,"a":99148,"p":0.0991},"indihome":{"t":1,"a":0,"p":0},"orbit":{"t":3,"a":0,"p":0},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Kota Mataram","tim":"DS Site","nama":"Yudi Putra","id":"3300023339","simpati":0,"byu":65,"total":0.2209,"insentif":0,"visit":{"t":50,"a":12,"p":0.24},"so_sa":{"t":250,"a":65,"p":0.26},"so_vf":{"t":100,"a":0,"p":0},"renewal":{"t":1000000,"a":595692,"p":0.5957},"indihome":{"t":1,"a":0,"p":0},"orbit":{"t":3,"a":1,"p":0.3333},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Barat","tim":"DS Site","nama":"Baiq Komala Dewi","id":"3301064181","simpati":2,"byu":200,"total":0.4747,"insentif":0,"visit":{"t":50,"a":5,"p":0.1},"so_sa":{"t":250,"a":202,"p":0.808},"so_vf":{"t":100,"a":0,"p":0},"renewal":{"t":1000000,"a":81298,"p":0.0813},"indihome":{"t":1,"a":1,"p":1},"orbit":{"t":3,"a":1,"p":0.3333},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Barat","tim":"DS Site","nama":"Fatmawati","id":"3301069408","simpati":2,"byu":224,"total":0.4334,"insentif":0,"visit":{"t":50,"a":6,"p":0.12},"so_sa":{"t":250,"a":226,"p":0.904},"so_vf":{"t":100,"a":4,"p":0.04},"renewal":{"t":1000000,"a":224797,"p":0.2248},"indihome":{"t":1,"a":0,"p":0},"orbit":{"t":3,"a":1,"p":0.3333},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Barat","tim":"DS Site","nama":"Satriadi","id":"3301069388","simpati":2,"byu":117,"total":0.246,"insentif":0,"visit":{"t":50,"a":7,"p":0.14},"so_sa":{"t":250,"a":119,"p":0.476},"so_vf":{"t":100,"a":2,"p":0.02},"renewal":{"t":1000000,"a":62398,"p":0.0624},"indihome":{"t":1,"a":0,"p":0},"orbit":{"t":3,"a":1,"p":0.3333},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Tengah","tim":"DS Site","nama":"Moh Gilang Ramadan","id":"3301071793","simpati":0,"byu":271,"total":0.536,"insentif":0,"visit":{"t":50,"a":16,"p":0.32},"so_sa":{"t":250,"a":271,"p":1},"so_vf":{"t":100,"a":4,"p":0.04},"renewal":{"t":1000000,"a":0,"p":0},"indihome":{"t":1,"a":1,"p":1},"orbit":{"t":3,"a":0,"p":0},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Tengah","tim":"DS Site","nama":"Ririn Andriani","id":"3300024019","simpati":0,"byu":187,"total":0.5245,"insentif":0,"visit":{"t":50,"a":14,"p":0.28},"so_sa":{"t":250,"a":187,"p":0.748},"so_vf":{"t":100,"a":8,"p":0.08},"renewal":{"t":1000000,"a":559194,"p":0.5592},"indihome":{"t":1,"a":1,"p":1},"orbit":{"t":3,"a":1,"p":0.3333},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Timur","tim":"DS Site","nama":"Ganesa Putra","id":"3301066917","simpati":0,"byu":116,"total":0.3174,"insentif":0,"visit":{"t":50,"a":47,"p":0.94},"so_sa":{"t":250,"a":116,"p":0.464},"so_vf":{"t":100,"a":3,"p":0.03},"renewal":{"t":1000000,"a":347950,"p":0.348},"indihome":{"t":1,"a":0,"p":0},"orbit":{"t":3,"a":0,"p":0},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Timur","tim":"DS Site","nama":"Rinaldi Ramdhani","id":"6001123352","simpati":0,"byu":102,"total":0.2905,"insentif":0,"visit":{"t":50,"a":46,"p":0.92},"so_sa":{"t":250,"a":102,"p":0.408},"so_vf":{"t":100,"a":2,"p":0.02},"renewal":{"t":1000000,"a":0,"p":0},"indihome":{"t":1,"a":0,"p":0},"orbit":{"t":3,"a":1,"p":0.3333},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Utara","tim":"DS Site","nama":"Epin Surnus","id":"3301064180","simpati":0,"byu":103,"total":0.4748,"insentif":0,"visit":{"t":50,"a":23,"p":0.46},"so_sa":{"t":250,"a":103,"p":0.412},"so_vf":{"t":100,"a":16,"p":0.16},"renewal":{"t":1000000,"a":813299,"p":0.8133},"indihome":{"t":1,"a":2,"p":1},"orbit":{"t":3,"a":2,"p":0.6667},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Lombok Utara","tim":"DS Site","nama":"Mangku Yogiswara","id":"6001123451","simpati":0,"byu":175,"total":0.4695,"insentif":0,"visit":{"t":50,"a":22,"p":0.44},"so_sa":{"t":250,"a":175,"p":0.7},"so_vf":{"t":100,"a":2,"p":0.02},"renewal":{"t":1000000,"a":435347,"p":0.4353},"indihome":{"t":1,"a":1,"p":1},"orbit":{"t":3,"a":0,"p":0},"halo":{"t":1,"a":0,"p":0},"soundbox":{"t":1,"a":0,"p":0}},{"kabupaten":"Kota Mataram","tim":"TL DS","nama":"I Nengah Dwi Santyka","id":"","simpati":0,"byu":490,"total":0.3235,"insentif":0,"visit":{"t":200,"a":37,"p":0.185},"so_sa":{"t":1000,"a":490,"p":0.49},"so_vf":{"t":400,"a":19,"p":0.0475},"renewal":{"t":4000000,"a":1503079,"p":0.3758},"indihome":{"t":4,"a":2,"p":0.5},"orbit":{"t":12,"a":2,"p":0.1667},"halo":{"t":4,"a":0,"p":0},"soundbox":{"t":4,"a":0,"p":0}},{"kabupaten":"Lombok Barat","tim":"TL DS","nama":"Muhadi Akbar","id":"","simpati":18,"byu":643,"total":0.3187,"insentif":0,"visit":{"t":250,"a":34,"p":0.136},"so_sa":{"t":1250,"a":661,"p":0.5288},"so_vf":{"t":500,"a":14,"p":0.028},"renewal":{"t":5000000,"a":539390,"p":0.1079},"indihome":{"t":5,"a":2,"p":0.4},"orbit":{"t":15,"a":6,"p":0.4},"halo":{"t":5,"a":0,"p":0},"soundbox":{"t":5,"a":0,"p":0}},{"kabupaten":"Lombok Tengah","tim":"TL DS","nama":"Hendry Pranata Bintang","id":"","simpati":0,"byu":792,"total":0.6101,"insentif":0,"visit":{"t":150,"a":48,"p":0.32},"so_sa":{"t":750,"a":792,"p":1},"so_vf":{"t":300,"a":25,"p":0.0833},"renewal":{"t":3000000,"a":1758687,"p":0.5862},"indihome":{"t":3,"a":2,"p":0.6667},"orbit":{"t":9,"a":4,"p":0.4444},"halo":{"t":3,"a":0,"p":0},"soundbox":{"t":3,"a":0,"p":0}},{"kabupaten":"Lombok Timur","tim":"TL DS","nama":"Andri Satria","id":"","simpati":1,"byu":512,"total":0.5684,"insentif":0,"visit":{"t":150,"a":125,"p":0.8333},"so_sa":{"t":750,"a":513,"p":0.684},"so_vf":{"t":300,"a":33,"p":0.11},"renewal":{"t":3000000,"a":347950,"p":0.116},"indihome":{"t":3,"a":3,"p":1},"orbit":{"t":9,"a":8,"p":0.8889},"halo":{"t":3,"a":0,"p":0},"soundbox":{"t":3,"a":0,"p":0}},{"kabupaten":"Lombok Utara","tim":"TL DS","nama":"Abdul Muftholib","id":"","simpati":0,"byu":397,"total":0.5164,"insentif":0,"visit":{"t":150,"a":68,"p":0.4533},"so_sa":{"t":750,"a":397,"p":0.5293},"so_vf":{"t":300,"a":29,"p":0.0967},"renewal":{"t":3000000,"a":1490144,"p":0.4967},"indihome":{"t":3,"a":4,"p":1},"orbit":{"t":9,"a":32,"p":1},"halo":{"t":3,"a":0,"p":0},"soundbox":{"t":3,"a":0,"p":0}}],"hari":["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu","Senin","Selasa"],"harian_kab":[{"wilayah":"Kota Mataram","sa":[0,268,260,171,310,148,250,0,123,71,290,87,48,30,0,569,30,36,255,460,18,0,64,84,27,18,80,0,0,54,0],"sa_target":2484,"vf":[0,495,477,584,320,556,0,0,759,182,704,434,494,158,0,457,451,316,593,362,307,0,531,593,702,411,612,0,0,608,0],"vf_target":13264},{"wilayah":"Lombok Barat","sa":[0,68,234,203,117,121,0,0,336,65,43,74,77,11,0,70,280,100,53,35,4,0,35,68,49,62,51,0,0,49,0],"sa_target":2553,"vf":[0,990,2057,834,1321,1075,0,0,1365,1303,501,2252,527,870,0,1055,1965,729,1514,671,512,0,646,1579,555,1843,688,0,0,814,0],"vf_target":28938},{"wilayah":"Lombok Tengah","sa":[0,111,149,488,313,159,0,0,276,288,112,165,58,5,0,98,142,107,259,93,28,0,107,69,67,109,78,14,0,44,0],"sa_target":2980,"vf":[0,1937,2221,675,2085,701,105,0,1187,2204,792,1680,947,21,0,1002,2190,1298,2454,476,55,0,895,1935,540,2509,561,23,0,942,0],"vf_target":31856},{"wilayah":"Lombok Timur","sa":[0,57,64,109,131,133,118,0,79,49,53,73,47,23,0,122,121,403,67,77,135,0,68,82,72,61,48,77,0,40,0],"sa_target":3044,"vf":[0,264,250,179,118,284,123,0,225,258,223,230,348,80,0,368,278,211,221,254,101,0,237,228,470,305,243,141,0,324,0],"vf_target":7560},{"wilayah":"Lombok Utara","sa":[0,48,37,79,140,86,161,0,59,119,49,79,47,25,0,101,115,76,103,119,3,0,56,51,34,218,28,0,0,23,0],"sa_target":1733,"vf":[0,2717,1591,1245,3136,1482,1470,0,1799,3011,2244,1278,1003,2078,0,1345,1304,1702,1745,2091,693,0,2385,1343,1580,4275,1084,190,0,3954,0],"vf_target":51562},{"wilayah":"Lombok","sa":[0,552,744,1050,1011,647,529,0,873,592,547,478,277,94,0,960,688,722,737,784,188,0,330,354,249,468,285,91,0,210,0],"sa_target":12794,"vf":[0,6403,6596,3517,6980,4098,1698,0,5335,6958,4464,5874,3319,3207,0,4227,6188,4256,6527,3854,1668,0,4694,5678,3847,9343,3188,354,0,6642,0],"vf_target":133180}],"harian_sf":[{"kabupaten":"Kota Mataram","nama":"Mizan Akbar","target_harian":{"Senin":17,"Selasa":161,"Rabu":19,"Kamis":15,"Jumat":24,"Sabtu":0},"sa":[0,15,202,6,219,20,208,0,13,10,0,6,16,2,0,502,2,15,18,400,0,0,15,26,0,4,4,0,0,18,0],"sa_total":1721,"sa_target":936,"vf":[0,55,49,27,21,109,0,0,40,9,74,81,136,25,0,5,0,25,63,66,10,0,12,240,54,142,76,0,0,157,0],"vf_target_harian":{"Senin":67,"Selasa":114,"Rabu":72,"Kamis":68,"Jumat":40,"Sabtu":0},"vf_total":1476,"vf_target":1439},{"kabupaten":"Kota Mataram","nama":"Marwan Hadi","target_harian":{"Senin":13,"Selasa":17,"Rabu":24,"Kamis":15,"Jumat":28,"Sabtu":0},"sa":[0,11,10,125,32,21,10,0,15,19,54,4,6,0,0,41,2,4,5,28,5,0,7,6,3,2,8,0,0,25,0],"sa_total":443,"sa_target":377,"vf":[0,85,103,28,95,93,0,0,160,46,37,66,67,0,0,107,27,38,56,87,20,0,32,82,33,24,75,0,0,143,0],"vf_target_harian":{"Senin":78,"Selasa":72,"Rabu":105,"Kamis":107,"Jumat":74,"Sabtu":0},"vf_total":1504,"vf_target":1734},{"kabupaten":"Kota Mataram","nama":"I ketut Sudiartana","target_harian":{"Senin":10,"Selasa":13,"Rabu":10,"Kamis":23,"Jumat":11,"Sabtu":0},"sa":[0,2,6,8,21,27,8,0,15,17,4,56,5,10,0,10,11,2,5,5,3,0,7,2,4,2,9,0,0,2,0],"sa_total":241,"sa_target":262,"vf":[0,100,33,36,76,87,0,0,65,50,58,44,57,10,0,84,41,77,65,63,30,0,87,37,80,84,141,0,0,65,0],"vf_target_harian":{"Senin":91,"Selasa":98,"Rabu":67,"Kamis":112,"Jumat":53,"Sabtu":0},"vf_total":1470,"vf_target":1671},{"kabupaten":"Kota Mataram","nama":"Ahmad Saeful Anwar","target_harian":{"Senin":20,"Selasa":13,"Rabu":18,"Kamis":21,"Jumat":10,"Sabtu":0},"sa":[0,237,13,17,10,34,8,0,32,10,210,6,4,5,0,8,5,3,203,5,0,0,3,5,3,3,10,0,0,4,0],"sa_total":838,"sa_target":323,"vf":[0,240,110,335,37,189,0,0,369,58,412,58,166,95,0,145,249,114,354,53,206,0,264,73,284,83,253,0,0,52,0],"vf_target_harian":{"Senin":157,"Selasa":102,"Rabu":925,"Kamis":104,"Jumat":41,"Sabtu":0},"vf_total":4199,"vf_target":5311},{"kabupaten":"Kota Mataram","nama":"I Ketut Budiartha","target_harian":{"Senin":16,"Selasa":12,"Rabu":17,"Kamis":18,"Jumat":10,"Sabtu":0},"sa":[0,0,27,13,19,26,8,0,31,10,14,5,8,0,0,2,4,3,2,14,10,0,5,10,13,2,14,0,0,5,0],"sa_total":245,"sa_target":289,"vf":[0,0,109,74,28,31,0,0,68,13,46,63,26,22,0,19,92,34,15,67,10,0,89,106,208,51,40,0,0,60,0],"vf_target_harian":{"Senin":132,"Selasa":109,"Rabu":71,"Kamis":56,"Jumat":55,"Sabtu":0},"vf_total":1271,"vf_target":1690},{"kabupaten":"Kota Mataram","nama":"Navandi Alief Fareztu","target_harian":{"Senin":14,"Selasa":18,"Rabu":14,"Kamis":14,"Jumat":16,"Sabtu":0},"sa":[0,3,2,2,9,20,8,0,17,5,8,10,9,13,0,6,6,9,22,8,0,0,27,35,4,5,35,0,0,0,0],"sa_total":263,"sa_target":297,"vf":[0,15,73,84,63,47,0,0,57,6,77,122,42,6,0,97,42,28,40,26,31,0,47,55,43,27,27,0,0,131,0],"vf_target_harian":{"Senin":61,"Selasa":75,"Rabu":76,"Kamis":60,"Jumat":84,"Sabtu":0},"vf_total":1186,"vf_target":1419},{"kabupaten":"Lombok Barat","nama":"Amri Suhud","target_harian":{"Senin":15,"Selasa":13,"Rabu":8,"Kamis":26,"Jumat":14,"Sabtu":0},"sa":[0,14,7,18,7,21,0,0,12,8,4,2,15,5,0,8,6,7,4,6,0,0,3,8,8,8,14,0,0,17,0],"sa_total":202,"sa_target":293,"vf":[0,43,86,38,69,82,0,0,142,96,24,178,33,91,0,88,49,27,84,40,15,0,102,186,56,49,20,0,0,62,0],"vf_target_harian":{"Senin":84,"Selasa":101,"Rabu":33,"Kamis":72,"Jumat":65,"Sabtu":0},"vf_total":1660,"vf_target":1416},{"kabupaten":"Lombok Barat","nama":"Alfian Suryadi","target_harian":{"Senin":15,"Selasa":130,"Rabu":12,"Kamis":13,"Jumat":10,"Sabtu":0},"sa":[0,4,6,29,11,15,0,0,210,2,13,4,8,0,0,8,216,6,6,2,0,0,4,6,4,2,6,0,0,6,0],"sa_total":568,"sa_target":710,"vf":[0,68,133,94,46,74,0,0,70,97,85,126,35,150,0,146,129,27,46,35,60,0,60,71,34,34,49,0,0,34,0],"vf_target_harian":{"Senin":70,"Selasa":96,"Rabu":74,"Kamis":86,"Jumat":79,"Sabtu":0},"vf_total":1703,"vf_target":1610},{"kabupaten":"Lombok Barat","nama":"Nur Ilmi","target_harian":{"Senin":16,"Selasa":12,"Rabu":13,"Kamis":14,"Jumat":16,"Sabtu":0},"sa":[0,2,6,31,14,12,0,0,26,10,10,11,2,6,0,18,25,18,8,6,2,0,2,2,2,10,4,0,0,8,0],"sa_total":235,"sa_target":273,"vf":[0,226,150,50,200,97,0,0,470,224,123,133,55,0,0,167,93,103,77,141,10,0,96,469,88,585,119,0,0,143,0],"vf_target_harian":{"Senin":163,"Selasa":104,"Rabu":105,"Kamis":112,"Jumat":414,"Sabtu":0},"vf_total":3819,"vf_target":3580},{"kabupaten":"Lombok Barat","nama":"Zam Haril","target_harian":{"Senin":15,"Selasa":12,"Rabu":11,"Kamis":18,"Jumat":9,"Sabtu":0},"sa":[0,14,0,18,6,14,0,0,19,6,2,6,9,0,0,3,5,23,6,3,0,0,8,4,10,2,4,0,0,2,0],"sa_total":164,"sa_target":251,"vf":[0,70,44,105,45,22,0,0,40,61,36,280,50,30,0,65,82,30,25,40,40,0,55,151,110,50,58,0,0,123,0],"vf_target_harian":{"Senin":80,"Selasa":59,"Rabu":57,"Kamis":75,"Jumat":42,"Sabtu":0},"vf_total":1612,"vf_target":1247},{"kabupaten":"Lombok Barat","nama":"Saopi Efendi","target_harian":{"Senin":14,"Selasa":13,"Rabu":14,"Kamis":12,"Jumat":11,"Sabtu":0},"sa":[0,4,2,16,9,17,0,0,5,17,2,33,7,0,0,16,12,6,9,7,0,0,6,16,5,2,3,0,0,6,0],"sa_total":200,"sa_target":254,"vf":[0,180,229,137,45,112,0,0,54,258,106,155,148,127,0,82,107,120,240,261,29,0,189,131,58,117,163,0,0,68,0],"vf_target_harian":{"Senin":150,"Selasa":123,"Rabu":111,"Kamis":182,"Jumat":180,"Sabtu":0},"vf_total":3116,"vf_target":2977},{"kabupaten":"Lombok Barat","nama":"Rangga Fery Ramdi","target_harian":{"Senin":14,"Selasa":14,"Rabu":15,"Kamis":11,"Jumat":12,"Sabtu":0},"sa":[0,22,205,23,26,11,0,0,40,15,6,0,8,0,0,7,8,20,5,4,0,0,0,10,7,7,3,0,0,2,0],"sa_total":429,"sa_target":257,"vf":[0,168,1050,70,616,461,0,0,273,400,40,1160,33,280,0,107,1173,281,867,45,150,0,0,295,60,530,101,0,0,50,0],"vf_target_harian":{"Senin":126,"Selasa":2388,"Rabu":241,"Kamis":186,"Jumat":108,"Sabtu":0},"vf_total":8210,"vf_target":12185},{"kabupaten":"Lombok Barat","nama":"I Putu Yogi Aditya Pranata","target_harian":{"Senin":15,"Selasa":15,"Rabu":12,"Kamis":15,"Jumat":11,"Sabtu":0},"sa":[0,3,2,36,11,15,0,0,12,2,6,6,26,0,0,5,2,7,8,5,0,0,5,2,2,2,15,0,0,8,0],"sa_total":180,"sa_target":265,"vf":[0,156,119,138,138,120,0,0,96,71,57,195,72,92,0,111,82,56,105,61,70,0,94,76,42,157,92,0,0,236,0],"vf_target_harian":{"Senin":130,"Selasa":94,"Rabu":92,"Kamis":110,"Jumat":116,"Sabtu":0},"vf_total":2436,"vf_target":2161},{"kabupaten":"Lombok Barat","nama":"Setion Ripal","target_harian":{"Senin":13,"Selasa":12,"Rabu":10,"Kamis":18,"Jumat":12,"Sabtu":0},"sa":[0,5,6,32,33,16,0,0,12,5,0,12,2,0,0,5,6,13,7,2,2,0,7,20,11,29,2,0,0,0,0],"sa_total":227,"sa_target":250,"vf":[0,79,246,202,162,107,0,0,220,96,30,25,101,100,0,289,250,85,70,48,138,0,50,200,107,321,86,0,0,98,0],"vf_target_harian":{"Senin":141,"Selasa":161,"Rabu":95,"Kamis":342,"Jumat":203,"Sabtu":0},"vf_total":3110,"vf_target":3762},{"kabupaten":"Lombok Tengah","nama":"Abdul Kadir Jaelani","target_harian":{"Senin":17,"Selasa":19,"Rabu":19,"Kamis":105,"Jumat":11,"Sabtu":0},"sa":[0,30,35,365,112,17,0,0,35,170,20,67,13,0,0,29,24,2,17,0,1,0,0,0,0,40,13,0,0,4,0],"sa_total":994,"sa_target":675,"vf":[0,587,516,85,407,390,105,0,129,524,312,162,510,0,0,125,500,255,587,100,0,0,69,387,155,276,135,0,0,201,0],"vf_target_harian":{"Senin":221,"Selasa":386,"Rabu":170,"Kamis":481,"Jumat":575,"Sabtu":0},"vf_total":6517,"vf_target":7323},{"kabupaten":"Lombok Tengah","nama":"Muhammad Irpan","target_harian":{"Senin":14,"Selasa":42,"Rabu":21,"Kamis":9,"Jumat":32,"Sabtu":0},"sa":[0,5,13,8,12,13,0,0,22,20,5,9,13,5,0,9,2,20,111,5,22,0,16,18,18,9,5,4,0,14,0],"sa_total":378,"sa_target":465,"vf":[0,61,50,67,21,30,0,0,75,45,21,33,111,0,0,102,30,104,30,49,40,0,42,49,43,74,99,6,0,54,0],"vf_target_harian":{"Senin":92,"Selasa":73,"Rabu":47,"Kamis":63,"Jumat":54,"Sabtu":0},"vf_total":1236,"vf_target":1304},{"kabupaten":"Lombok Tengah","nama":"Muhram","target_harian":{"Senin":9,"Selasa":12,"Rabu":10,"Kamis":11,"Jumat":7,"Sabtu":0},"sa":[0,5,9,9,12,11,0,0,23,5,10,7,2,0,0,4,17,13,40,10,0,0,25,5,6,3,5,0,0,1,0],"sa_total":222,"sa_target":186,"vf":[0,51,26,48,20,16,0,0,89,34,20,26,25,0,0,60,49,42,46,20,0,0,57,125,37,32,42,0,0,34,0],"vf_target_harian":{"Senin":42,"Selasa":62,"Rabu":66,"Kamis":62,"Jumat":55,"Sabtu":0},"vf_total":899,"vf_target":1142},{"kabupaten":"Lombok Tengah","nama":"L Fahmi Yasin","target_harian":{"Senin":13,"Selasa":11,"Rabu":11,"Kamis":16,"Jumat":13,"Sabtu":0},"sa":[0,18,30,23,27,17,0,0,39,23,22,30,4,0,0,12,42,14,13,15,0,0,30,5,5,18,11,0,0,6,0],"sa_total":404,"sa_target":246,"vf":[0,409,497,152,621,28,0,0,477,362,164,444,33,0,0,288,252,512,528,41,0,0,338,194,58,582,76,0,0,256,0],"vf_target_harian":{"Senin":248,"Selasa":268,"Rabu":188,"Kamis":629,"Jumat":234,"Sabtu":0},"vf_total":6312,"vf_target":6260},{"kabupaten":"Lombok Tengah","nama":"Syamsi Hidayat","target_harian":{"Senin":15,"Selasa":14,"Rabu":10,"Kamis":10,"Jumat":6,"Sabtu":0},"sa":[0,6,8,9,15,14,0,0,16,10,9,10,6,0,0,8,6,10,23,15,0,0,12,5,9,9,6,0,0,5,0],"sa_total":211,"sa_target":212,"vf":[0,108,50,55,46,50,0,0,51,44,24,49,18,9,0,113,72,28,43,48,15,0,110,58,32,73,50,0,0,67,0],"vf_target_harian":{"Senin":70,"Selasa":83,"Rabu":68,"Kamis":84,"Jumat":41,"Sabtu":0},"vf_total":1213,"vf_target":1372},{"kabupaten":"Lombok Tengah","nama":"Ahmad Said","target_harian":{"Senin":9,"Selasa":10,"Rabu":12,"Kamis":10,"Jumat":12,"Sabtu":0},"sa":[0,4,14,13,14,18,0,0,21,10,10,17,3,0,0,5,10,23,28,7,5,0,7,14,8,13,13,10,0,5,0],"sa_total":272,"sa_target":207,"vf":[0,88,10,74,40,35,0,0,30,60,48,23,25,0,0,30,52,134,104,50,0,0,85,51,37,85,30,17,0,100,0],"vf_target_harian":{"Senin":65,"Selasa":68,"Rabu":66,"Kamis":93,"Jumat":84,"Sabtu":0},"vf_total":1208,"vf_target":1490},{"kabupaten":"Lombok Tengah","nama":"khairul Anam","target_harian":{"Senin":14,"Selasa":22,"Rabu":10,"Kamis":12,"Jumat":5,"Sabtu":0},"sa":[0,22,22,13,77,20,0,0,50,30,28,8,10,0,0,20,15,12,12,11,0,0,5,5,5,5,10,0,0,4,0],"sa_total":384,"sa_target":240,"vf":[0,491,998,120,886,125,0,0,84,1105,152,856,160,0,0,210,1194,134,1036,122,0,0,60,917,110,1275,55,0,0,92,0],"vf_target_harian":{"Senin":163,"Selasa":1399,"Rabu":265,"Kamis":754,"Jumat":62,"Sabtu":0},"vf_total":10182,"vf_target":10562},{"kabupaten":"Lombok Tengah","nama":"Izwari","target_harian":{"Senin":10,"Selasa":13,"Rabu":10,"Kamis":9,"Jumat":8,"Sabtu":0},"sa":[0,17,9,14,12,24,0,0,40,18,4,7,5,0,0,9,9,4,10,25,0,0,3,8,7,9,9,0,0,2,0],"sa_total":245,"sa_target":194,"vf":[0,106,32,50,24,27,0,0,150,6,10,41,10,12,0,18,20,65,16,6,0,0,56,96,26,54,53,0,0,51,0],"vf_target_harian":{"Senin":71,"Selasa":66,"Rabu":51,"Kamis":49,"Jumat":23,"Sabtu":0},"vf_total":929,"vf_target":1031},{"kabupaten":"Lombok Tengah","nama":"Lalu Gunawan Jayadi","target_harian":{"Senin":99,"Selasa":12,"Rabu":9,"Kamis":8,"Jumat":12,"Sabtu":0},"sa":[0,4,9,34,32,25,0,0,30,2,4,10,2,0,0,2,17,9,5,5,0,0,9,9,9,3,6,0,0,3,0],"sa_total":229,"sa_target":555,"vf":[0,36,42,24,20,0,0,0,102,24,41,46,55,0,0,56,21,24,64,40,0,0,78,58,42,58,21,0,0,87,0],"vf_target_harian":{"Senin":69,"Selasa":73,"Rabu":60,"Kamis":66,"Jumat":77,"Sabtu":0},"vf_total":939,"vf_target":1372},{"kabupaten":"Lombok Timur","nama":"Andri Imroni","target_harian":{"Senin":9,"Selasa":9,"Rabu":11,"Kamis":15,"Jumat":11,"Sabtu":6},"sa":[0,5,2,6,2,15,22,0,7,5,5,5,5,4,0,11,23,10,10,6,2,0,5,7,6,8,4,7,0,3,0],"sa_total":185,"sa_target":237,"vf":[0,20,22,10,10,55,15,0,31,12,14,14,36,4,0,20,10,11,15,31,10,0,41,12,21,28,20,16,0,90,0],"vf_target_harian":{"Senin":40,"Selasa":14,"Rabu":32,"Kamis":14,"Jumat":20,"Sabtu":20},"vf_total":568,"vf_target":552},{"kabupaten":"Lombok Timur","nama":"L. Muh Sopian Hadi","target_harian":{"Senin":14,"Selasa":15,"Rabu":8,"Kamis":11,"Jumat":9,"Sabtu":4},"sa":[0,9,9,10,20,11,29,0,8,7,9,7,8,4,0,15,26,11,10,6,5,0,5,10,10,9,8,10,0,6,0],"sa_total":262,"sa_target":239,"vf":[0,13,24,22,9,36,5,0,7,20,18,6,30,6,0,13,21,9,14,35,5,0,21,18,20,13,30,9,0,12,0],"vf_target_harian":{"Senin":29,"Selasa":25,"Rabu":19,"Kamis":24,"Jumat":19,"Sabtu":12},"vf_total":416,"vf_target":505},{"kabupaten":"Lombok Timur","nama":"Rian Azhari","target_harian":{"Senin":13,"Selasa":10,"Rabu":16,"Kamis":11,"Jumat":9,"Sabtu":4},"sa":[0,5,20,23,13,13,12,0,5,5,11,10,7,2,0,16,20,106,5,5,2,0,10,10,2,5,0,5,0,0,0],"sa_total":312,"sa_target":238,"vf":[0,30,30,12,15,25,30,0,24,34,34,20,30,4,0,30,20,26,20,20,6,0,30,30,13,20,40,30,0,14,0],"vf_target_harian":{"Senin":43,"Selasa":40,"Rabu":21,"Kamis":35,"Jumat":26,"Sabtu":7},"vf_total":587,"vf_target":682},{"kabupaten":"Lombok Timur","nama":"Supriadi","target_harian":{"Senin":11,"Selasa":11,"Rabu":15,"Kamis":12,"Jumat":8,"Sabtu":7},"sa":[0,5,5,9,15,14,12,0,10,5,6,9,5,2,0,10,7,110,6,5,3,0,5,10,6,6,4,7,0,0,0],"sa_total":276,"sa_target":245,"vf":[0,63,30,30,15,30,10,0,30,30,30,42,37,12,0,54,46,30,20,20,10,0,40,42,27,25,27,15,0,40,0],"vf_target_harian":{"Senin":85,"Selasa":74,"Rabu":92,"Kamis":49,"Jumat":19,"Sabtu":23},"vf_total":755,"vf_target":1358},{"kabupaten":"Lombok Timur","nama":"Usman","target_harian":{"Senin":13,"Selasa":14,"Rabu":40,"Kamis":9,"Jumat":9,"Sabtu":5},"sa":[0,12,4,14,15,18,12,0,5,3,3,4,4,2,0,20,12,12,8,25,10,0,10,4,8,6,7,7,0,5,0],"sa_total":230,"sa_target":348,"vf":[0,30,31,20,6,37,10,0,30,59,15,20,71,10,0,83,52,30,30,30,10,0,15,40,50,143,39,22,0,45,0],"vf_target_harian":{"Senin":70,"Selasa":93,"Rabu":64,"Kamis":29,"Jumat":33,"Sabtu":23},"vf_total":928,"vf_target":1237},{"kabupaten":"Lombok Timur","nama":"Deo Alit","target_harian":{"Senin":20,"Selasa":9,"Rabu":9,"Kamis":11,"Jumat":9,"Sabtu":9},"sa":[0,10,7,9,13,14,3,0,6,5,5,15,5,2,0,23,7,114,5,8,3,0,5,5,4,5,5,10,0,4,0],"sa_total":292,"sa_target":259,"vf":[0,32,20,24,20,14,10,0,19,30,36,34,58,10,0,20,20,27,20,24,15,0,24,24,20,23,20,10,0,20,0],"vf_target_harian":{"Senin":41,"Selasa":39,"Rabu":37,"Kamis":28,"Jumat":26,"Sabtu":10},"vf_total":574,"vf_target":715},{"kabupaten":"Lombok Timur","nama":"Reza Pahlewi","target_harian":{"Senin":13,"Selasa":15,"Rabu":10,"Kamis":13,"Jumat":8,"Sabtu":4},"sa":[0,2,7,10,20,19,5,0,13,5,3,3,3,2,0,10,10,20,12,10,5,0,10,10,10,10,5,10,0,8,0],"sa_total":222,"sa_target":241,"vf":[0,29,21,9,15,29,9,0,24,27,30,30,35,16,0,26,33,24,34,37,12,0,12,20,18,15,29,9,0,37,0],"vf_target_harian":{"Senin":58,"Selasa":26,"Rabu":32,"Kamis":38,"Jumat":32,"Sabtu":21},"vf_total":580,"vf_target":818},{"kabupaten":"Lombok Timur","nama":"Iwan Budi Setiawan","target_harian":{"Senin":12,"Selasa":9,"Rabu":15,"Kamis":14,"Jumat":5,"Sabtu":8},"sa":[0,5,5,16,24,15,15,0,10,5,6,10,5,3,0,10,11,10,6,7,5,0,10,6,10,7,10,12,0,0,0],"sa_total":223,"sa_target":243,"vf":[0,31,60,25,20,41,10,0,15,31,27,30,29,10,0,31,30,26,41,39,17,0,33,28,30,24,21,15,0,30,0],"vf_target_harian":{"Senin":48,"Selasa":29,"Rabu":55,"Kamis":62,"Jumat":19,"Sabtu":27},"vf_total":694,"vf_target":951},{"kabupaten":"Lombok Timur","nama":"Suhaidi","target_harian":{"Senin":15,"Selasa":176,"Rabu":13,"Kamis":13,"Jumat":27,"Sabtu":7},"sa":[0,4,5,12,9,14,8,0,15,9,5,10,5,2,0,7,5,10,5,5,100,0,8,20,16,5,5,9,0,14,0],"sa_total":307,"sa_target":994,"vf":[0,16,12,27,8,17,24,0,45,15,19,34,22,8,0,91,46,28,27,18,16,0,21,14,271,14,17,15,0,36,0],"vf_target_harian":{"Senin":46,"Selasa":29,"Rabu":32,"Kamis":40,"Jumat":26,"Sabtu":15},"vf_total":861,"vf_target":742},{"kabupaten":"Lombok Utara","nama":"Ahmad Zohri","target_harian":{"Senin":63,"Selasa":18,"Rabu":23,"Kamis":14,"Jumat":10,"Sabtu":0},"sa":[0,15,10,7,19,15,10,0,12,80,10,7,10,12,0,24,10,20,22,10,0,0,13,10,5,64,2,0,0,5,0],"sa_total":392,"sa_target":505,"vf":[0,1392,838,197,1445,209,239,0,409,1146,235,296,182,1451,0,290,272,637,388,201,303,0,430,382,236,2001,252,120,0,1047,0],"vf_target_harian":{"Senin":427,"Selasa":1755,"Rabu":753,"Kamis":410,"Jumat":1031,"Sabtu":0},"vf_total":14598,"vf_target":17497},{"kabupaten":"Lombok Utara","nama":"Ronaldi Ahmad Fatoni","target_harian":{"Senin":7,"Selasa":11,"Rabu":10,"Kamis":11,"Jumat":9,"Sabtu":0},"sa":[0,8,4,14,21,13,10,0,6,4,5,12,11,0,0,10,4,25,51,30,0,0,16,4,5,37,9,0,0,3,0],"sa_total":302,"sa_target":184,"vf":[0,264,174,98,83,148,0,0,135,214,108,130,109,28,0,143,117,136,129,104,25,0,135,110,190,136,106,0,0,213,0],"vf_target_harian":{"Senin":144,"Selasa":262,"Rabu":181,"Kamis":139,"Jumat":116,"Sabtu":0},"vf_total":3035,"vf_target":3358},{"kabupaten":"Lombok Utara","nama":"Krisna Gunawan","target_harian":{"Senin":9,"Selasa":8,"Rabu":11,"Kamis":9,"Jumat":9,"Sabtu":0},"sa":[0,3,10,14,15,25,12,0,10,7,5,7,11,0,0,35,7,7,4,6,1,0,4,15,11,72,5,0,0,5,0],"sa_total":291,"sa_target":179,"vf":[0,117,141,115,286,112,0,0,170,115,685,136,185,54,0,223,105,144,151,227,50,0,768,238,134,174,148,70,0,216,0],"vf_target_harian":{"Senin":179,"Selasa":126,"Rabu":208,"Kamis":159,"Jumat":563,"Sabtu":0},"vf_total":4764,"vf_target":4930},{"kabupaten":"Lombok Utara","nama":"Suparzan","target_harian":{"Senin":19,"Selasa":64,"Rabu":19,"Kamis":27,"Jumat":36,"Sabtu":0},"sa":[0,20,11,31,35,19,108,0,17,14,21,17,10,5,0,10,20,20,16,50,0,0,11,10,8,27,5,0,0,6,0],"sa_total":491,"sa_target":651,"vf":[0,549,338,356,503,321,1182,0,583,390,885,295,266,231,0,403,449,313,413,1232,140,0,537,315,441,1393,253,0,0,1205,0],"vf_target_harian":{"Senin":590,"Selasa":257,"Rabu":369,"Kamis":1655,"Jumat":783,"Sabtu":0},"vf_total":12993,"vf_target":14608},{"kabupaten":"Lombok Utara","nama":"Hasan Bahri","target_harian":{"Senin":13,"Selasa":7,"Rabu":15,"Kamis":9,"Jumat":12,"Sabtu":0},"sa":[0,2,2,13,50,14,21,0,14,14,8,36,5,8,0,22,74,4,10,23,2,0,12,12,5,18,7,0,0,4,0],"sa_total":380,"sa_target":214,"vf":[0,395,100,479,819,692,49,0,502,1146,331,421,261,314,0,286,361,472,664,327,175,0,515,298,579,571,325,0,0,1273,0],"vf_target_harian":{"Senin":546,"Selasa":334,"Rabu":666,"Kamis":354,"Jumat":894,"Sabtu":0},"vf_total":11355,"vf_target":11169}],"harian_ds_kab":[{"wilayah":"Kota Mataram","target":2000,"sa":[0,5,44,47,93,36,33,0,11,31,20,32,34,9,0,20,40,213,31,33,17,0,29,37,52,55,56,0,0,0,0]},{"wilayah":"Lombok Barat","target":3250,"sa":[0,71,87,98,188,90,118,0,114,84,107,45,88,99,0,99,63,104,98,84,103,0,103,208,117,202,79,0,0,0,0]},{"wilayah":"Lombok Tengah","target":1000,"sa":[0,34,8,48,18,39,73,0,19,16,53,35,64,53,0,52,57,39,90,85,25,0,109,70,94,100,32,0,0,0,0]},{"wilayah":"Lombok Timur","target":2000,"sa":[0,39,69,74,72,74,50,0,84,41,54,95,57,88,0,65,93,101,74,75,77,0,283,117,271,166,68,0,0,0,0]},{"wilayah":"Lombok Utara","target":1000,"sa":[0,21,45,33,68,19,42,0,52,49,41,42,26,24,0,22,30,32,33,20,25,0,97,61,57,30,25,0,0,0,0]},{"wilayah":"Lombok","target":9250,"sa":[0,170,253,300,439,258,316,0,280,221,275,249,269,273,0,258,283,489,326,297,247,0,621,493,591,553,260,0,0,0,0]}],"harian_ds":[{"kabupaten":"Kota Mataram","tim":"Community","status":"Existing","nama":"I Gede Indrayana","target":250,"target_harian":10,"sa":[0,0,5,8,12,10,4,0,4,6,0,0,0,2,0,2,9,58,0,0,0,0,0,0,8,2,2,0,0,0,0],"total":132},{"kabupaten":"Kota Mataram","tim":"Community","status":"Project","nama":"Ella Dwi Agustin","target":250,"target_harian":10,"sa":[0,1,0,4,0,0,5,0,0,0,0,0,0,0,0,0,0,59,0,0,0,0,0,0,13,0,0,0,0,0,0],"total":82},{"kabupaten":"Kota Mataram","tim":"Community","status":"Project","nama":"Nilas Shafy Kinasih","target":250,"target_harian":10,"sa":[0,0,12,6,0,0,0,0,0,0,0,0,0,0,0,0,0,59,0,0,0,0,0,0,8,18,0,0,0,0,0],"total":103},{"kabupaten":"Lombok Barat","tim":"Community","status":"Existing","nama":"G.A Nyoman Lia Lestari","target":250,"target_harian":10,"sa":[0,10,4,8,1,0,0,0,0,1,3,0,0,6,0,2,5,2,0,0,0,0,5,64,10,60,18,0,0,0,0],"total":199},{"kabupaten":"Lombok Barat","tim":"Community","status":"Existing","nama":"I Putu Linggar Gerry Kusuma","target":250,"target_harian":10,"sa":[0,0,1,1,11,0,0,0,0,11,0,0,0,0,0,9,4,4,0,0,0,0,7,58,19,61,0,0,0,0,0],"total":186},{"kabupaten":"Lombok Tengah","tim":"Community","status":"Existing","nama":"Royawati","target":250,"target_harian":10,"sa":[0,7,3,11,4,4,24,0,5,6,28,5,2,22,0,22,22,29,30,25,0,0,68,10,15,20,2,0,0,0,0],"total":364},{"kabupaten":"Lombok Timur","tim":"Community","status":"Existing","nama":"Farizqi Ramdoni","target":250,"target_harian":10,"sa":[0,8,10,12,10,12,10,0,15,10,11,20,18,10,0,0,16,15,20,20,20,0,35,13,32,41,8,0,0,0,0],"total":366},{"kabupaten":"Lombok Timur","tim":"Community","status":"Project","nama":"holillurrahman","target":250,"target_harian":10,"sa":[0,0,10,10,10,20,10,0,15,0,15,20,20,17,0,20,20,20,10,0,10,0,34,15,22,39,8,0,0,0,0],"total":345},{"kabupaten":"Lombok Utara","tim":"Community","status":"Existing","nama":"Yudi Arman Saputra","target":250,"target_harian":10,"sa":[0,8,6,9,18,5,0,0,21,9,9,10,8,8,0,5,10,6,7,5,7,0,0,33,22,17,10,0,0,0,0],"total":233},{"kabupaten":"Kota Mataram","tim":"DS Site","status":"Existing","nama":"Ni Made Dwi Swastini","target":250,"target_harian":10,"sa":[0,0,9,2,22,4,7,0,0,10,7,12,6,0,0,14,9,10,11,4,6,0,0,15,9,2,15,0,0,0,0],"total":174},{"kabupaten":"Kota Mataram","tim":"DS Site","status":"Existing","nama":"Hendriyani","target":250,"target_harian":10,"sa":[0,0,11,19,21,9,5,0,0,8,6,12,17,0,0,0,15,18,9,14,0,0,10,10,7,20,10,0,0,0,0],"total":221},{"kabupaten":"Kota Mataram","tim":"DS Site","status":"Existing","nama":"Yudi Putra","target":250,"target_harian":10,"sa":[0,0,5,0,8,0,4,0,0,0,0,6,3,4,0,0,5,2,0,0,0,0,5,0,5,13,18,0,0,0,0],"total":78},{"kabupaten":"Kota Mataram","tim":"DS Site","status":"Project","nama":"Ferdi hasani","target":250,"target_harian":10,"sa":[0,1,0,0,11,6,4,0,2,2,4,0,5,1,0,0,0,5,5,5,7,0,6,2,0,0,11,0,0,0,0],"total":77},{"kabupaten":"Lombok Barat","tim":"DS Site","status":"Project","nama":"Rafi Rahmat Alvayadi","target":250,"target_harian":10,"sa":[0,0,7,8,0,0,0,0,0,1,9,0,10,14,0,5,5,15,14,3,4,0,27,9,9,8,11,0,0,0,0],"total":159},{"kabupaten":"Lombok Barat","tim":"DS Site","status":"Project","nama":"Yarki Muhamad Errista","target":250,"target_harian":10,"sa":[0,4,6,10,14,14,8,0,10,6,0,10,12,7,0,4,5,8,9,10,14,0,10,8,8,12,14,0,0,0,0],"total":203},{"kabupaten":"Kota Mataram","tim":"DS Site","status":"Project","nama":"Riki","target":250,"target_harian":10,"sa":[0,3,2,8,19,7,4,0,5,5,3,2,3,2,0,4,2,2,6,10,4,0,8,10,2,0,0,0,0,0,0],"total":111},{"kabupaten":"Lombok Barat","tim":"DS Site","status":"Existing","nama":"Baiq Komala Dewi","target":250,"target_harian":10,"sa":[0,6,11,12,17,11,19,0,8,11,4,6,0,11,0,10,9,9,6,10,10,0,5,9,8,8,0,0,0,0,0],"total":200},{"kabupaten":"Lombok Barat","tim":"DS Site","status":"Existing","nama":"Fatmawati","target":250,"target_harian":10,"sa":[0,0,10,13,15,15,26,0,9,0,14,9,9,9,0,7,6,18,13,12,12,0,5,0,8,6,9,0,0,0,0],"total":225},{"kabupaten":"Lombok Barat","tim":"DS Site","status":"Existing","nama":"Satriadi","target":250,"target_harian":10,"sa":[0,8,7,0,30,0,12,0,4,10,10,0,10,0,0,11,5,0,10,0,0,0,0,5,9,6,0,0,0,0,0],"total":137},{"kabupaten":"Lombok Barat","tim":"DS Site","status":"Project","nama":"Fanzir Al Hadadi","target":250,"target_harian":10,"sa":[0,0,6,6,29,0,0,0,20,3,10,0,8,7,0,0,9,0,7,0,9,0,6,6,0,4,10,0,0,0,0],"total":140},{"kabupaten":"Lombok Barat","tim":"DS Site","status":"Project","nama":"Fatimatuzzahrah","target":250,"target_harian":10,"sa":[0,10,11,7,17,11,10,0,13,0,17,10,10,13,0,9,10,11,13,8,11,0,9,9,15,10,0,0,0,0,0],"total":234},{"kabupaten":"Lombok Barat","tim":"DS Site","status":"Project","nama":"Wahyu Rahmatullah","target":250,"target_harian":10,"sa":[0,12,9,11,10,6,9,0,10,12,10,5,5,10,0,5,0,5,5,5,5,0,5,0,0,10,0,0,0,0,0],"total":149},{"kabupaten":"Lombok Barat","tim":"DS Site","status":"Project","nama":"Nurul Yaqin Rusna Dewi","target":250,"target_harian":10,"sa":[0,3,9,6,15,15,0,0,15,13,9,5,7,9,0,4,0,5,6,5,0,0,12,11,12,6,11,0,0,0,0],"total":178},{"kabupaten":"Lombok Barat","tim":"DS Site","status":"Project","nama":"Revky Pratama Hamdani","target":250,"target_harian":10,"sa":[0,4,6,11,10,8,7,0,15,16,6,0,0,0,0,23,0,17,7,16,23,0,4,15,9,11,0,0,0,0,0],"total":208},{"kabupaten":"Lombok Barat","tim":"DS Site","status":"Project","nama":"Nuril Anwar","target":250,"target_harian":10,"sa":[0,14,0,5,19,10,27,0,10,0,15,0,17,13,0,10,5,10,8,15,15,0,8,14,10,0,6,0,0,0,0],"total":231},{"kabupaten":"Lombok Tengah","tim":"DS Site","status":"Existing","nama":"Moh Gilang Ramadan","target":250,"target_harian":10,"sa":[0,10,5,15,10,6,34,0,5,0,10,10,27,20,0,20,20,10,30,25,0,0,0,0,21,25,0,0,0,0,0],"total":303},{"kabupaten":"Lombok Tengah","tim":"DS Site","status":"Existing","nama":"Ririn Andriani","target":250,"target_harian":10,"sa":[0,9,0,10,4,6,5,0,5,10,9,10,10,11,0,10,15,0,20,20,10,0,21,30,33,25,10,0,0,0,0],"total":283},{"kabupaten":"Lombok Tengah","tim":"DS Site","status":"Project","nama":"Septiyan Hidayatul Maulana","target":250,"target_harian":10,"sa":[0,8,0,12,0,23,10,0,4,0,6,10,25,0,0,0,0,0,10,15,15,0,20,30,25,30,20,0,0,0,0],"total":263},{"kabupaten":"Lombok Timur","tim":"DS Site","status":"Existing","nama":"Ganesa Putra","target":250,"target_harian":10,"sa":[0,4,7,10,8,7,6,0,16,6,7,5,9,10,0,0,6,13,11,8,8,0,0,53,39,8,9,0,0,0,0],"total":250},{"kabupaten":"Lombok Timur","tim":"DS Site","status":"Existing","nama":"Rinaldi Ramdhani","target":250,"target_harian":10,"sa":[0,4,4,7,10,0,0,0,0,0,0,0,5,0,0,5,11,5,13,12,10,0,36,10,73,5,15,0,0,0,0],"total":225},{"kabupaten":"Lombok Timur","tim":"DS Site","status":"Project","nama":"Khaerurrobbani","target":250,"target_harian":10,"sa":[0,5,14,12,10,10,10,0,13,8,0,18,0,24,0,10,10,25,0,10,10,0,50,0,20,32,10,0,0,0,0],"total":301},{"kabupaten":"Lombok Timur","tim":"DS Site","status":"Project","nama":"Intan Rosdina L","target":250,"target_harian":10,"sa":[0,5,15,12,10,10,0,0,5,5,10,10,0,10,0,10,10,0,10,10,0,0,58,8,50,31,8,0,0,0,0],"total":287},{"kabupaten":"Lombok Timur","tim":"DS Site","status":"Project","nama":"M. jihadul akbar","target":250,"target_harian":10,"sa":[0,8,4,6,7,5,8,0,0,5,5,10,0,10,0,10,10,8,0,5,9,0,18,8,35,0,0,0,0,0,0],"total":171},{"kabupaten":"Lombok Timur","tim":"DS Site","status":"Project","nama":"Itekolul Imam","target":250,"target_harian":10,"sa":[0,5,5,5,7,10,6,0,20,7,6,12,5,7,0,10,10,15,10,10,10,0,52,10,0,10,10,0,0,0,0],"total":242},{"kabupaten":"Lombok Utara","tim":"DS Site","status":"Existing","nama":"Epin Surnus","target":250,"target_harian":10,"sa":[0,7,21,5,18,10,14,0,16,17,11,10,10,0,0,12,10,10,10,5,0,0,35,12,10,6,5,0,0,0,0],"total":254},{"kabupaten":"Lombok Utara","tim":"DS Site","status":"Existing","nama":"Mangku Yogiswara","target":250,"target_harian":10,"sa":[0,2,18,5,20,0,16,0,8,12,10,19,5,9,0,5,0,10,10,5,10,0,33,16,20,3,7,0,0,0,0],"total":243},{"kabupaten":"Lombok Utara","tim":"DS Site","status":"Project","nama":"Lalu Anggarita Arya Sukma","target":250,"target_harian":10,"sa":[0,4,0,14,12,4,12,0,7,11,11,3,3,7,0,0,10,6,6,5,8,0,29,0,5,4,3,0,0,0,0],"total":164}],"pjp":[{"nama":"Ahmad Saeful Anwar","kabupaten":"Kota Mataram","hari":{"Jumat":7,"Kamis":15,"Rabu":13,"Selasa":13,"Senin":15},"kecamatan":{"Sekarbela":63}},{"nama":"Ari Kusnadi","kabupaten":"Kota Mataram","hari":{"Jumat":12,"Kamis":12,"Rabu":14,"Selasa":15,"Senin":13},"kecamatan":{"Mataram":62,"Selaparang":3,"Cakranegara":1}},{"nama":"I Ketut Budiartha","kabupaten":"Kota Mataram","hari":{"Jumat":10,"Kamis":12,"Rabu":15,"Selasa":14,"Senin":16},"kecamatan":{"Cakranegara":52,"Mataram":8,"Selaparang":5,"Ampenan":1,"Lembar":1}},{"nama":"I Ketut Sudiartana","kabupaten":"Kota Mataram","hari":{"Jumat":9,"Kamis":17,"Rabu":13,"Selasa":15,"Senin":13},"kecamatan":{"Sandubaya":49,"Cakranegara":16,"Mataram":2}},{"nama":"Marwan Hadi","kabupaten":"Kota Mataram","hari":{"Jumat":13,"Kamis":12,"Rabu":15,"Selasa":14,"Senin":13},"kecamatan":{"Ampenan":59,"Selaparang":8}},{"nama":"Mizan Akbar","kabupaten":"Kota Mataram","hari":{"Jumat":12,"Kamis":16,"Rabu":11,"Selasa":17,"Senin":18},"kecamatan":{"Selaparang":66,"Ampenan":1,"Mataram":5,"Cakranegara":2}},{"nama":"Alfian Suryadi","kabupaten":"Lombok Barat","hari":{"Jumat":11,"Kamis":14,"Rabu":12,"Selasa":15,"Senin":12},"kecamatan":{"Batu Layar":63,"Ampenan":1}},{"nama":"Amri Suhud","kabupaten":"Lombok Barat","hari":{"Jumat":15,"Kamis":12,"Rabu":9,"Selasa":14,"Senin":14},"kecamatan":{"Labuapi":56,"Narmada":7,"Batu Layar":1}},{"nama":"I Putu Yogi Aditya Pranata","kabupaten":"Lombok Barat","hari":{"Jumat":13,"Kamis":14,"Rabu":13,"Selasa":13,"Senin":14},"kecamatan":{"Lingsar":54,"Narmada":13}},{"nama":"Nur Ilmi","kabupaten":"Lombok Barat","hari":{"Jumat":15,"Kamis":14,"Rabu":13,"Selasa":12,"Senin":12},"kecamatan":{"Narmada":65,"Kuripan":1}},{"nama":"Rangga Fery Ramdi","kabupaten":"Lombok Barat","hari":{"Jumat":12,"Kamis":13,"Rabu":16,"Selasa":14,"Senin":11},"kecamatan":{"Lembar":28,"Sekotong":37,"Gerung":1}},{"nama":"Saopi Efendi","kabupaten":"Lombok Barat","hari":{"Jumat":13,"Kamis":15,"Rabu":14,"Selasa":16,"Senin":13},"kecamatan":{"Lembar":3,"Gunungsari":67,"Labuapi":1}},{"nama":"Setion Ripal","kabupaten":"Lombok Barat","hari":{"Jumat":10,"Kamis":12,"Rabu":12,"Selasa":16,"Senin":13},"kecamatan":{"Gerung":50,"Lembar":13}},{"nama":"Zam Haril","kabupaten":"Lombok Barat","hari":{"Jumat":9,"Kamis":15,"Rabu":14,"Selasa":11,"Senin":15},"kecamatan":{"Kediri":39,"Narmada":1,"Gerung":2,"Lingsar":2,"Labuapi":1,"Lembar":3,"Kuripan":16}},{"nama":"Abdul Kadir Jaelani","kabupaten":"Lombok Tengah","hari":{"Jumat":8,"Kamis":15,"Rabu":14,"Selasa":15,"Senin":12},"kecamatan":{"Pujut":63,"Praya Timur":1}},{"nama":"Ahmad Said","kabupaten":"Lombok Tengah","hari":{"Jumat":13,"Kamis":16,"Rabu":15,"Selasa":12,"Senin":12},"kecamatan":{"Pringgarata":44,"Batukliang Utara":23,"Praya Barat":1}},{"nama":"Izwari","kabupaten":"Lombok Tengah","hari":{"Jumat":15,"Kamis":11,"Rabu":14,"Selasa":10,"Senin":15},"kecamatan":{"Praya Timur":37,"Kopang":2,"Janapria":23,"Praya Tengah":3}},{"nama":"Khairul Anam","kabupaten":"Lombok Tengah","hari":{"Jumat":5,"Kamis":13,"Rabu":10,"Selasa":15,"Senin":11},"kecamatan":{"Praya Barat Daya":53,"Praya Barat":1}},{"nama":"L Fahmi Yasin","kabupaten":"Lombok Tengah","hari":{"Jumat":13,"Kamis":15,"Rabu":11,"Selasa":14,"Senin":11},"kecamatan":{"Praya Barat":63,"Praya":1}},{"nama":"Lalu Gunawan Jayadi","kabupaten":"Lombok Tengah","hari":{"Jumat":15,"Kamis":10,"Rabu":12,"Selasa":15,"Senin":11},"kecamatan":{"Praya Tengah":30,"Batukliang":29,"Batukliang Utara":2,"Praya":1,"Praya Barat":1}},{"nama":"Muhammad Irpan","kabupaten":"Lombok Tengah","hari":{"Jumat":13,"Kamis":12,"Rabu":12,"Selasa":16,"Senin":15},"kecamatan":{"Praya":68}},{"nama":"Muhram","kabupaten":"Lombok Tengah","hari":{"Jumat":9,"Kamis":15,"Rabu":14,"Selasa":13,"Senin":12},"kecamatan":{"Kopang":51,"Batukliang Utara":12}},{"nama":"Syamsi Hidayat","kabupaten":"Lombok Tengah","hari":{"Jumat":8,"Kamis":14,"Rabu":13,"Selasa":15,"Senin":16},"kecamatan":{"Jonggat":65,"Praya":1}},{"nama":"Andri Imroni","kabupaten":"Lombok Timur","hari":{"Jumat":14,"Kamis":14,"Rabu":13,"Sabtu":8,"Selasa":11,"Senin":13},"kecamatan":{"Sakra":33,"Sakra Timur":20,"Sakra Barat":18,"Labuhan Haji":1,"Masbagik":1}},{"nama":"Deo Alit","kabupaten":"Lombok Timur","hari":{"Jumat":12,"Kamis":14,"Rabu":12,"Sabtu":5,"Selasa":12,"Senin":14},"kecamatan":{"Suela":10,"Suralaga":1,"Pringgasela":2,"Wanasaba":2,"Pringgabaya":1,"Aikmel":36,"Lenek":17}},{"nama":"Iwan Budi Setiawan","kabupaten":"Lombok Timur","hari":{"Jumat":7,"Kamis":16,"Rabu":18,"Sabtu":10,"Selasa":14,"Senin":18},"kecamatan":{"Masbagik":57,"Selong":1,"Sikur":22,"Terara":1,"Montong Gading":1,"Sakra":1}},{"nama":"L. Muh Sopian Hadi","kabupaten":"Lombok Timur","hari":{"Jumat":11,"Kamis":15,"Rabu":14,"Sabtu":6,"Selasa":19,"Senin":16},"kecamatan":{"Labuhan Haji":25,"Sakra Timur":1,"Keruak":32,"Jerowaru":21,"Montong Gading":1,"Sikur":1}},{"nama":"Reza Pahlewi","kabupaten":"Lombok Timur","hari":{"Jumat":9,"Kamis":16,"Rabu":16,"Sabtu":4,"Selasa":21,"Senin":15},"kecamatan":{"Sikur":8,"Terara":45,"Montong Gading":27,"Suralaga":1}},{"nama":"Rian Azhari","kabupaten":"Lombok Timur","hari":{"Jumat":9,"Kamis":10,"Rabu":14,"Sabtu":4,"Selasa":14,"Senin":16},"kecamatan":{"Wanasaba":24,"Aikmel":1,"Sambelia":1,"Sembalun":11,"Pringgabaya":30}},{"nama":"Suhaidi","kabupaten":"Lombok Timur","hari":{"Jumat":12,"Kamis":17,"Rabu":14,"Sabtu":8,"Selasa":12,"Senin":16},"kecamatan":{"Selong":77,"Labuhan Haji":1,"Pringgabaya":1}},{"nama":"Supriadi","kabupaten":"Lombok Timur","hari":{"Jumat":7,"Kamis":17,"Rabu":17,"Sabtu":8,"Selasa":16,"Senin":16},"kecamatan":{"Sukamulia":16,"Suralaga":28,"Lenek":2,"Labuhan Haji":1,"Pringgasela":28,"Pringgabaya":1,"Masbagik":3,"Sikur":1,"Wanasaba":1}},{"nama":"Usman","kabupaten":"Lombok Timur","hari":{"Jumat":9,"Kamis":10,"Rabu":13,"Sabtu":5,"Selasa":16,"Senin":13},"kecamatan":{"Sikur":1,"Pringgabaya":37,"Sambelia":27,"Masbagik":1}},{"nama":"Ahmad Zohri","kabupaten":"Lombok Utara","hari":{"Jumat":12,"Kamis":18,"Rabu":14,"Selasa":14,"Senin":14},"kecamatan":{"Tanjung":71,"Pemenang":1}},{"nama":"Hasan Bahri","kabupaten":"Lombok Utara","hari":{"Jumat":13,"Kamis":12,"Rabu":18,"Selasa":8,"Senin":17},"kecamatan":{"Gangga":67,"Pemenang":1}},{"nama":"Krisna Gunawan","kabupaten":"Lombok Utara","hari":{"Jumat":11,"Kamis":14,"Rabu":14,"Selasa":9,"Senin":12},"kecamatan":{"Kayangan":60}},{"nama":"Ronaldi Ahmad Fatoni","kabupaten":"Lombok Utara","hari":{"Jumat":7,"Kamis":12,"Rabu":11,"Selasa":11,"Senin":11},"kecamatan":{"Bayan":52}},{"nama":"Suparzan","kabupaten":"Lombok Utara","hari":{"Jumat":10,"Kamis":15,"Rabu":16,"Selasa":11,"Senin":15},"kecamatan":{"Pemenang":67}}],"total_outlet":2503,"sumber":""}</script>
+<script>
+// Scorecard IDSR Lombok -> JSON for the monitoring site. Works in node (require) and browser (window.extractScorecard).
+(function (root) {
+  const KABS = ['Kota Mataram', 'Lombok Barat', 'Lombok Tengah', 'Lombok Timur', 'Lombok Utara'];
+  const col = s => { let n = 0; for (const ch of s) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+  const num = v => (typeof v === 'number' && isFinite(v)) ? v : (typeof v === 'string' && v.trim() !== '' && !isNaN(+v) ? +v : null);
+  const str = v => v == null ? '' : String(v).trim();
+  const kabOf = v => { const s = str(v).toLowerCase(); return KABS.find(k => k.toLowerCase() === s) || null; };
+  const r2 = v => v == null ? null : Math.round(v * 1e4) / 1e4;
+
+  function extract(XLSX, wb) {
+    const sh = name => {
+      const norm = x => x.replace(/\s+/g, ' ').trim().toUpperCase();
+      const key = wb.SheetNames.find(n => norm(n) === name);
+      if (!key) throw new Error('Sheet "' + name + '" tidak ditemukan di file.');
+      const ws = wb.Sheets[key];
+      if (!ws['!ref']) return [];
+      const rg = XLSX.utils.decode_range(ws['!ref']); rg.s.r = 0; rg.s.c = 0;
+      return XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: null, blankrows: true, range: rg });
+    };
+    const at = (rows, r, c) => (rows[r] || [])[typeof c === 'string' ? col(c) : c];
+    const out = { versi: 1, kabupaten: KABS };
+
+    // ---- tanggal data
+    try {
+      const f = sh('5S 5R');
+      const t = str(at(f, 3, 'D'));
+      const m = t.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+      out.tanggal = m ? `${m[1]} ${m[2][0].toUpperCase()}${m[2].slice(1).toLowerCase()} ${m[3]}` : t;
+      out.hari_mtd = num(at(f, 0, 'E'));
+    } catch (e) { out.tanggal = ''; }
+
+    // ---- fundamental (SUMMARY IDSR)
+    const s = sh('SUMMARY IDSR');
+    let pRow = s.findIndex((r, i) => i < 40 && str(r && r[col('E')]) === 'Parameter');
+    const rowOf = lbl => s.findIndex((r, i) => i > pRow && i < pRow + 30 && str(r && r[col('E')]).toLowerCase() === lbl.toLowerCase());
+    const R = { target: rowOf('Target'), actual: rowOf('Actual'), m1: rowOf('Actual (M-1)'), pct: rowOf('% Target'), rr: rowOf('Run Rate'), pjp: rowOf('Outlet PJP/DS'), oa: rowOf('OA/DSA'), op: rowOf('OP/DSP') };
+    out.fundamental = [];
+    ['G', 'N', 'U', 'AB', 'AI', 'AP'].forEach(c0 => {
+      const c = col(c0), nama = str(at(s, pRow, c));
+      const cells = [];
+      for (let k = 0; k < 6; k++) {
+        const g = x => num(at(s, R[x], c + k));
+        cells.push({ wilayah: k === 0 ? 'Lombok' : KABS[k - 1], target: g('target'), actual: g('actual'), m1: g('m1'), pct: r2(g('pct')), rr: r2(g('rr')), pjp: g('pjp'), oa: g('oa'), op: g('op') });
+      }
+      out.fundamental.push({ parameter: nama, data: cells });
+    });
+    // DS channel
+    out.fundamental_ds = [];
+    [['BI', 'ST DS'], ['BO', 'SO DS']].forEach(([c0, lbl]) => {
+      const c = col(c0); const data = [];
+      for (let k = 0; k < 3; k++) data.push({ segmen: str(at(s, pRow + 1, c + k)).replace(/\s+/g, ' '), target: num(at(s, R.target, c + k)), actual: num(at(s, R.actual, c + k)), m1: num(at(s, R.m1, c + k)), pct: r2(num(at(s, R.pct, c + k))), dsa: num(at(s, R.oa, c + k)) });
+      out.fundamental_ds.push({ parameter: lbl, data });
+    });
+
+    // ---- KPI SF
+    const k = sh('KPI SF');
+    out.sf = [];
+    for (let r = 0; r < k.length; r++) {
+      const kab = kabOf(at(k, r, 'X')), nama = str(at(k, r, 'Y'));
+      if (!kab || !nama) continue;
+      const g = c => num(at(k, r, c));
+      out.sf.push({
+        kabupaten: kab, nama,
+        st_sa: { t: g('Z'), a: g('AA'), p: r2(g('AB')) },
+        st_vf: { t: g('AD'), a: g('AE'), p: r2(g('AF')) },
+        oa_sa: { t: g('AH'), a: g('AI'), p: r2(g('AJ')) },
+        oa_vf: { t: g('AL'), a: g('AM'), p: r2(g('AN')) },
+        omzet: { t: g('AP'), m1: g('AQ'), a: g('AR'), p: r2(g('AS')) },
+        oa_growth: { t: g('AU'), a: g('AV'), p: r2(g('AW')) },
+        result: r2(g('AY')), proses: r2(g('AZ')), kpi: r2(g('BA')), insentif: g('BB') || 0
+      });
+    }
+    if (!out.sf.length) throw new Error('Data KPI SF kosong / format kolom berubah.');
+
+    // ---- KPI DS
+    const d = sh('KPI DS');
+    const W = ['Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF'].map(c => num(at(d, 1, c)));
+    const P = ['visit', 'so_sa', 'so_vf', 'renewal', 'indihome', 'orbit', 'halo', 'soundbox'];
+    out.ds_bobot = Object.fromEntries(P.map((p, i) => [p, W[i]]));
+    out.ds = [];
+    for (let r = 0; r < d.length; r++) {
+      const kab = kabOf(at(d, r, 'C')), nama = str(at(d, r, 'E')), tim = str(at(d, r, 'D'));
+      if (!kab || !nama || !tim || num(at(d, r, 'G')) == null) continue;
+      const T = ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N'], A = ['O', 'P', 'S', 'T', 'U', 'V', 'W', 'X'], Pc = ['Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF'];
+      const o = { kabupaten: kab, tim, nama, id: str(at(d, r, 'F')), simpati: num(at(d, r, 'Q')), byu: num(at(d, r, 'R')), total: r2(num(at(d, r, 'AG'))), insentif: num(at(d, r, 'AH')) || 0 };
+      P.forEach((p, i) => o[p] = { t: num(at(d, r, T[i])), a: num(at(d, r, A[i])), p: r2(num(at(d, r, Pc[i]))) });
+      out.ds.push(o);
+    }
+
+    // ---- Daily SF (DAILY ST IDSR)
+    const ds = sh('DAILY ST IDSR');
+    const dayCols = c0 => Array.from({ length: 31 }, (_, i) => col(c0) + i);
+    const series = (rows, r, c0) => dayCols(c0).map(c => num(at(rows, r, c)) || 0);
+    const wk = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    out.hari = dayCols('K').map(c => str(at(ds, 0, c)));
+    out.harian_kab = [];
+    for (let r = 3; r < 12; r++) {
+      const kab = kabOf(at(ds, r, 'D')) || (/total/i.test(str(at(ds, r, 'D'))) ? 'Lombok' : null);
+      if (!kab) continue;
+      out.harian_kab.push({ wilayah: kab, sa: series(ds, r, 'K'), sa_target: num(at(ds, r, 'AQ')), vf: series(ds, r, 'BH'), vf_target: num(at(ds, r, 'CN')) });
+    }
+    out.harian_sf = [];
+    for (let r = 12; r < ds.length; r++) {
+      const kab = kabOf(at(ds, r, 'C')), nama = str(at(ds, r, 'D'));
+      if (!kab || !nama) continue;
+      const target_harian = Object.fromEntries(wk.map((w, i) => [w, num(at(ds, r, col('E') + i)) || 0]));
+      const vfNama = str(at(ds, r, 'BA'));
+      out.harian_sf.push({ kabupaten: kab, nama, target_harian, sa: series(ds, r, 'K'), sa_total: num(at(ds, r, 'AP')), sa_target: num(at(ds, r, 'AQ')),
+        vf: vfNama && vfNama.toLowerCase() === nama.toLowerCase() ? series(ds, r, 'BH') : null,
+        vf_target_harian: Object.fromEntries(wk.map((w, i) => [w, num(at(ds, r, col('BB') + i)) || 0])), vf_total: num(at(ds, r, 'CM')), vf_target: num(at(ds, r, 'CN')) });
+    }
+
+    // ---- Daily DS (DAILY ALL DS, section iDSR)
+    const da = sh('DAILY ALL DS');
+    out.harian_ds_kab = [];
+    for (let r = 3; r < 12; r++) {
+      const kab = kabOf(at(da, r, 'CU')) || (/total/i.test(str(at(da, r, 'CU'))) ? 'Lombok' : null);
+      if (!kab) continue;
+      out.harian_ds_kab.push({ wilayah: kab, target: num(at(da, r, 'CV')), sa: series(da, r, 'CX') });
+    }
+    out.harian_ds = [];
+    for (let r = 12; r < da.length; r++) {
+      const kab = kabOf(at(da, r, 'C')), nama = str(at(da, r, 'CU')) || str(at(da, r, 'F'));
+      if (!kab || !nama || num(at(da, r, 'CV')) == null) continue;
+      out.harian_ds.push({ kabupaten: kab, tim: str(at(da, r, 'D')), status: str(at(da, r, 'E')), nama, target: num(at(da, r, 'CV')), target_harian: num(at(da, r, 'CW')), sa: series(da, r, 'CX'), total: num(at(da, r, 'ED')) });
+    }
+
+    // ---- PJP outlet (TARGET REGION)
+    const tr = sh('TARGET REGION');
+    const hRow = tr.findIndex((r, i) => i < 15 && str(r && r[col('F')]) === 'Nama SF');
+    const pjp = {};
+    let outlet = 0;
+    for (let r = hRow + 1; r < tr.length; r++) {
+      const nama = str(at(tr, r, 'F')), hari = str(at(tr, r, 'G')), kab = kabOf(at(tr, r, 'D'));
+      if (!nama || !kab) continue;
+      outlet++;
+      const key = nama.toLowerCase();
+      pjp[key] = pjp[key] || { nama, kabupaten: kab, hari: {}, kecamatan: {} };
+      pjp[key].hari[hari] = (pjp[key].hari[hari] || 0) + 1;
+      const kc = str(at(tr, r, 'E')); pjp[key].kecamatan[kc] = (pjp[key].kecamatan[kc] || 0) + 1;
+    }
+    out.pjp = Object.values(pjp);
+    out.total_outlet = outlet;
+    return out;
+  }
+  if (typeof module !== 'undefined') module.exports = extract; else root.extractScorecard = extract;
+})(this);
+
+</script>
+<script>
+{
+const SEED=JSON.parse(document.getElementById('seed').textContent);
+let DB=SEED,META=null,LOG=[],DBX=null,USER=null,CANADMIN=false,ROLE=null,BYNAME='',LIVE='loading',DIRTY=false;
+try{localStorage.removeItem('mon-idsr')}catch(e){}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fmt=n=>n==null?'–':Number(n).toLocaleString('id-ID',{maximumFractionDigits:0});
+const rp=n=>n==null?'–':'Rp'+(Math.abs(n)>=1e9?(n/1e9).toLocaleString('id-ID',{maximumFractionDigits:2})+' M':Math.abs(n)>=1e6?(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt':fmt(n));
+const pc=x=>x==null?null:Math.round(x*100);
+const P=x=>x==null?'–':pc(x)+'%';
+const cls=x=>x==null?'':x>=1?'ok':x>=.8?'warn':'bad';
+const pill=x=>`<span class="pill p-${cls(x)||'mut'}">${P(x)}</span>`;
+const bar=x=>`<div class="bar"><i class="${cls(x)}" style="width:${Math.max(0,Math.min(100,pc(x)||0))}%"></i></div>`;
+const hc=(x,t)=>`<td class="n h-${cls(x)}" title="${t?esc(t):''}">${P(x)}</td>`;
+const st={view:'fundamental',kab:'',q:'',sort:{},tab:{ds:'DS',hsf:'sa',hds:'all',fund:'sa',ed:'sf'},ed:{sf:0,ds:0,fu:0}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const cap1=(a,t)=>t?Math.min(1,a/t):0;
+const SFP=[['st_sa','ST SA',.2],['st_vf','ST VF',.2],['omzet','Omzet',.15],['oa_sa','OA SA',.15],['oa_vf','OA VF',.15],['oa_growth','OA growth',.15]];
+const DSP=[['visit','Visit'],['so_sa','SO SA'],['so_vf','SO VF'],['renewal','Renewal (Rp)'],['indihome','IndiHome'],['orbit','Orbit'],['halo','Kartu Halo'],['soundbox','SoundBox']];
+function calcSF(r){SFP.forEach(([k])=>r[k].p=Math.round(cap1(r[k].a,r[k].t)*1e4)/1e4);r.result=Math.round((.2*r.st_sa.p+.2*r.st_vf.p+.15*r.omzet.p)*1e4)/1e4;r.proses=Math.round(.15*(r.oa_sa.p+r.oa_vf.p+r.oa_growth.p)*1e4)/1e4;r.kpi=Math.round((r.result+r.proses)*1e4)/1e4;r.insentif=r.kpi>=.95?300000:r.kpi>=.8?200000:r.kpi>=.65?100000:0;return r}
+function calcDS(r){let t=0;DSP.forEach(([k])=>{r[k].p=Math.round(cap1(r[k].a,r[k].t)*1e4)/1e4;t+=(DB.ds_bobot[k]||0)*r[k].p});r.total=Math.round(t*1e4)/1e4;return r}
+function calcFund(f){const ks=f.data.slice(1);const c=f.data[0];c.target=ks.reduce((a,x)=>a+(x.target||0),0);c.actual=ks.reduce((a,x)=>a+(x.actual||0),0);f.data.forEach(x=>{const ratio=x.pct?x.rr/x.pct:daysInMonth()/mtd();x.pct=x.target?Math.round(x.actual/x.target*1e4)/1e4:null;x.rr=x.pct==null?null:Math.round(x.pct*(isFinite(ratio)?ratio:1)*1e4)/1e4});return f}
+async function save(data,aksi){
+  if(!DBX)throw new Error('Penyimpanan bersama tidak tersedia di tampilan ini. Buka halaman ini dari claude.ai.');
+  const s=JSON.stringify(data);if(s.length>240000)throw new Error('Data terlalu besar untuk disimpan ('+Math.round(s.length/1024)+' KB).');
+  const by=USER?await USER.id():null,at=new Date().toISOString();
+  await DBX.doc('scorecard/current').set({data,by,at,aksi});
+  try{const lg=DBX.doc('scorecard/riwayat'),g=await lg.get(),items=g.exists?(g.data().items||[]):[];await lg.set({items:[{at,by,aksi},...items].slice(0,30)})}catch(e){}
+}
+const errMsg=e=>e&&e.code==='invalid_argument'?'Akun Anda tidak punya izin menyimpan (perlu akses Editor).':e&&e.code==='quota_exceeded'?'Kapasitas penyimpanan penuh.':(e&&e.message)||'Gagal menyimpan.';
+const when=iso=>{try{return new Date(iso).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return iso}};
+const fKab=document.getElementById('fKab'),fQ=document.getElementById('fQ'),V=document.getElementById('view');
+fKab.innerHTML='<option value="">Semua kabupaten</option>'+DB.kabupaten.map(k=>`<option>${esc(k)}</option>`).join('');
+try{const f=JSON.parse(localStorage.getItem('mon-idsr-f')||'{}');if(f.kab&&DB.kabupaten.includes(f.kab))st.kab=fKab.value=f.kab}catch(e){}
+const filt=l=>l.filter(r=>(!st.kab||r.kabupaten===st.kab)&&(!st.q||r.nama.toLowerCase().includes(st.q)));
+const MONTHS={januari:31,februari:28,maret:31,april:30,mei:31,juni:30,juli:31,agustus:31,september:30,oktober:31,november:30,desember:31};
+const daysInMonth=()=>{const m=(DB.tanggal||'').toLowerCase().split(' ')[1];return MONTHS[m]||31};
+const mtd=()=>DB.hari_mtd||30;
+const SFK={'Insentif':'insentif'};
+function sorted(l,key,get){const s=st.sort[key];if(!s)return l;return[...l].sort((a,b)=>{const x=get(a,s.k),y=get(b,s.k);return(typeof x==='string'?String(x).localeCompare(y):(x??-1)-(y??-1))*s.d})}
+const th=(key,k,l,n)=>`<th class="${n?'n':''}" data-sk="${key}" data-k="${k}">${l}${st.sort[key]?.k===k?(st.sort[key].d>0?' ▲':' ▼'):''}</th>`;
+const insentifTier=(x)=>x>=.95?300000:x>=.8?200000:x>=.65?100000:0;
+
+function cumChart(svg,daily,target,label){
+  const draw=()=>{
+    const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+    const D=daysInMonth(),n=Math.min(mtd(),daily.length),m={l:52,r:W<520?44:64,t:16,b:30},w=W-m.l-m.r,h=H-m.t-m.b;
+    let c=0;const cum=daily.slice(0,n).map(v=>c+=v);const last=cum[n-1]||0;
+    const max=Math.max(target||0,last)*1.1||1;const x=i=>m.l+(i/(D-1))*w,y=v=>m.t+h-(v/max)*h;
+    const mx=Math.max(...daily.slice(0,n),1),bh=h*.28,yb=v=>m.t+h-(v/mx)*bh;
+    const step=Math.pow(10,Math.floor(Math.log10(max/4)));const tick=[1,2,5,10].map(s=>s*step).find(s=>max/s<=5);
+    let g='';for(let v=0;v<=max;v+=tick)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+    const bw=Math.max(2,w/D*.6);
+    const bars=daily.slice(0,n).map((v,i)=>`<rect x="${x(i)-bw/2}" y="${yb(v)}" width="${bw}" height="${m.t+h-yb(v)}" fill="var(--mut)" opacity=".28"/>`).join('');
+    const tl=target?`<line x1="${x(0)}" y1="${y(target/D)}" x2="${x(D-1)}" y2="${y(target)}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${x(D-1)+6}" y="${y(target)+4}">${fmt(target)}</text>`:'';
+    const pts=cum.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    const ticks=[1,5,10,15,20,25,D].filter((d,i,a)=>a.indexOf(d)===i&&(W>=520||d%10===0||d===1||d===D)).map(d=>`<text x="${x(d-1)}" y="${H-8}" text-anchor="middle">${d}</text>`).join('');
+    const lx=x(n-1),lab=lx+8+60>W?`text-anchor="end" x="${lx-8}"`:`x="${lx+8}"`;
+    svg.innerHTML=g+bars+`<polygon points="${x(0)},${y(0)} ${pts} ${x(n-1)},${y(0)}" fill="var(--red)" opacity=".1"/>`+tl+`<polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/><circle cx="${lx}" cy="${y(last)}" r="5" fill="var(--red)"/><text ${lab} y="${y(last)-10}" style="fill:var(--ink);font-weight:700">${fmt(last)}</text>`+ticks;
+  };
+  if(svg._ro)svg._ro.disconnect();const ro=new ResizeObserver(draw);ro.observe(svg);svg._ro=ro;
+}
+
+const VIEWS={
+fundamental(){
+  const W=st.kab||'Lombok',idx=W==='Lombok'?0:DB.kabupaten.indexOf(W)+1;
+  const F=DB.fundamental.map(f=>({p:f.parameter,...f.data[idx]}));
+  const best=[...F].sort((a,b)=>b.pct-a.pct)[0],worst=[...F].sort((a,b)=>a.pct-b.pct).slice(0,2);
+  const title=`${best.p} ${P(best.pct)} dari target, ${worst.map(w=>w.p+' baru '+P(w.pct)).join(' dan ')}`;
+  const hk=DB.harian_kab.find(h=>h.wilayah===W)||DB.harian_kab[DB.harian_kab.length-1];
+  const metric=st.tab.fund;
+  const mat=DB.fundamental.map(f=>`<tr><td><b>${esc(f.parameter)}</b></td>${f.data.map(c=>`<td class="n h-${cls(c.pct)}" title="${fmt(c.actual)} / ${fmt(c.target)}">${P(c.pct)}<small>${fmt(c.actual)}</small></td>`).join('')}</tr>`).join('');
+  const dsC=DB.fundamental_ds.map(f=>f.data.map(d=>`<tr><td>${esc(f.parameter)} · ${esc(d.segmen)}</td><td class="n">${fmt(d.target)}</td><td class="n">${fmt(d.actual)}</td>${hc(d.pct)}<td class="n">${d.m1?P(d.actual/d.m1-1):'–'}</td></tr>`).join('')).join('');
+  return{title,html:`
+  <div class="kpis">${F.map(f=>`<div class="kpi k-${cls(f.pct)}"><span>${esc(f.p)}</span><strong>${P(f.pct)}</strong><em>RR ${P(f.rr)} · MoM ${f.m1?(f.actual>=f.m1?'+':'')+P(f.actual/f.m1-1):'–'}</em><em>${fmt(f.actual)} / ${fmt(f.target)}</em></div>`).join('')}</div>
+  <div class="grid2 g32">
+    <div class="card"><h2>${metric==='sa'?'ST SA':'ST VF'} kumulatif<small>${esc(W)} · iDSR harian</small></h2>
+      <div class="tabs"><button data-t="fund:sa" class="${metric==='sa'?'on':''}">ST SA</button><button data-t="fund:vf" class="${metric==='vf'?'on':''}">ST VF</button></div>
+      <div class="fig"><svg id="c1"></svg></div>
+      <div class="legend"><span><i class="ln"></i>Realisasi kumulatif</span><span><i class="t"></i>Laju target</span><span><i class="bd"></i>Penjualan harian</span></div></div>
+    <div class="card"><h2>Outlet aktif & produktif<small>${esc(W)}</small></h2><div class="rows">${F.filter(f=>f.pjp).map(f=>`<div class="row"><span>OA ${esc(f.p)}</span>${bar(f.oa/f.pjp)}<b>${P(f.oa/f.pjp)}</b></div><div class="row"><span>OP ${esc(f.p)}</span>${bar(f.op/f.pjp)}<b>${P(f.op/f.pjp)}</b></div>`).join('')}</div><p class="note">Dibanding ${fmt(F[0].pjp)} outlet PJP. OA = outlet aktif, OP = outlet produktif.</p></div>
+  </div>
+  <div class="card"><h2>Capaian per kabupaten<small>% target, angka kecil = realisasi</small></h2><div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Lombok</th>${DB.kabupaten.map(k=>`<th class="n">${esc(k.replace('Lombok ','L. '))}</th>`).join('')}</tr></thead><tbody>${mat}</tbody></table></div></div>
+  <div class="card"><h2>Kanal Direct Sales<small>Lombok</small></h2><div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Target</th><th class="n">Actual</th><th class="n">% target</th><th class="n">MoM</th></tr></thead><tbody>${dsC}</tbody></table></div></div>`,
+  after(){cumChart(document.getElementById('c1'),hk[metric],hk[metric+'_target'])}};
+},
+'kpi-sf'(){
+  const all=filt(DB.sf);const avg=all.length?all.reduce((a,r)=>a+r.kpi,0)/all.length:0;
+  const tiers=[0,100000,200000,300000].map(t=>all.filter(r=>r.insentif===t).length);
+  const get=(r,k)=>k==='nama'||k==='kabupaten'?r[k]:k.includes('.')?r[k.split('.')[0]].p:r[k];
+  const rows=sorted(all,'sf',get).map(r=>`<tr><td><b>${esc(r.nama)}</b><small>${esc(r.kabupaten)}</small></td>${hc(r.st_sa.p,fmt(r.st_sa.a)+' / '+fmt(r.st_sa.t))}${hc(r.st_vf.p,fmt(r.st_vf.a)+' / '+fmt(r.st_vf.t))}${hc(r.omzet.p,rp(r.omzet.a)+' / '+rp(r.omzet.t))}${hc(r.oa_sa.p,fmt(r.oa_sa.a)+' / '+fmt(r.oa_sa.t)+' outlet')}${hc(r.oa_vf.p,fmt(r.oa_vf.a)+' / '+fmt(r.oa_vf.t)+' outlet')}${hc(r.oa_growth.p,fmt(r.oa_growth.a)+' / '+fmt(r.oa_growth.t)+' outlet')}<td class="n">${P(r.result)}</td><td class="n">${P(r.proses)}</td><td class="n"><b>${P(r.kpi)}</b></td><td class="n">${r.insentif?rp(r.insentif):'<span class="pill p-bad">0</span>'}</td></tr>`).join('');
+  const low=[...all].sort((a,b)=>a.kpi-b.kpi)[0];
+  return{title:`KPI rata-rata SF ${P(avg)}, ${tiers[0]} SF belum dapat insentif`,html:`
+  <div class="kpis"><div class="kpi"><span>Jumlah SF</span><strong>${all.length}</strong></div><div class="kpi k-${cls(avg)}"><span>KPI rata-rata</span><strong>${P(avg)}</strong></div><div class="kpi"><span>Insentif Rp200 rb</span><strong>${tiers[2]}</strong><em>KPI 80% s.d. &lt;95%</em></div><div class="kpi"><span>Insentif Rp100 rb</span><strong>${tiers[1]}</strong><em>KPI 65% s.d. &lt;80%</em></div><div class="kpi k-bad"><span>Tanpa insentif</span><strong>${tiers[0]}</strong><em>KPI di bawah 65%</em></div><div class="kpi"><span>Total insentif</span><strong>${rp(all.reduce((a,r)=>a+r.insentif,0))}</strong></div></div>
+  <div class="card"><h2>KPI per SF<small>arahkan kursor ke sel untuk melihat realisasi / target</small></h2><div class="scroll"><table><thead><tr>${th('sf','nama','Nama SF')}${th('sf','st_sa.p','ST SA<br>20%',1)}${th('sf','st_vf.p','ST VF<br>20%',1)}${th('sf','omzet.p','Omzet<br>15%',1)}${th('sf','oa_sa.p','OA SA<br>15%',1)}${th('sf','oa_vf.p','OA VF<br>15%',1)}${th('sf','oa_growth.p','OA growth<br>15%',1)}${th('sf','result','Result',1)}${th('sf','proses','Proses',1)}${th('sf','kpi','KPI',1)}${th('sf','insentif','Insentif',1)}</tr></thead><tbody>${rows||'<tr><td colspan="11" class="empty">Tidak ada SF</td></tr>'}</tbody></table></div>
+  <p class="note">Result = ST SA + ST VF + Omzet (55%). Proses = OA SA 5 trx + OA VF 10 trx + OA growth omzet (45%). Capaian tiap parameter dibatasi 100%.${low?` KPI terendah: ${esc(low.nama)} (${P(low.kpi)}).`:''}</p></div>`};
+},
+'kpi-ds'(){
+  const tab=st.tab.ds,list=filt(DB.ds).filter(r=>tab==='TL'?r.tim==='TL DS':r.tim!=='TL DS');
+  const B=DB.ds_bobot,PR=[['visit','Visit'],['so_sa','SO SA'],['so_vf','SO VF'],['renewal','Renewal'],['indihome','IndiHome'],['orbit','Orbit'],['halo','Kartu Halo'],['soundbox','SoundBox']];
+  const get=(r,k)=>k==='nama'||k==='tim'?r[k]:k==='total'?r.total:r[k].p;
+  const fa=(o,k)=>k==='renewal'?rp(o.a)+' / '+rp(o.t):fmt(o.a)+' / '+fmt(o.t);
+  const rows=sorted(list,'ds',get).map(r=>`<tr><td><b>${esc(r.nama)}</b><small>${esc(r.tim)} · ${esc(r.kabupaten)}</small></td>${PR.map(([k])=>hc(r[k].p,fa(r[k],k))).join('')}<td class="n"><b>${P(r.total)}</b></td><td class="n">${rp(insentifTier(r.total))}</td></tr>`).join('');
+  const avg=list.length?list.reduce((a,r)=>a+r.total,0)/list.length:0,soT=list.reduce((a,r)=>a+r.so_sa.a,0),soTg=list.reduce((a,r)=>a+r.so_sa.t,0);
+  return{title:`Capaian KPI ${tab==='TL'?'TL DS':'DS'} rata-rata ${P(avg)}, SO SA ${P(soT/soTg)} dari target`,html:`
+  <div class="tabs"><button data-t="ds:DS" class="${tab==='DS'?'on':''}">DS (Community & Site)</button><button data-t="ds:TL" class="${tab==='TL'?'on':''}">TL DS</button></div>
+  <div class="kpis"><div class="kpi"><span>Jumlah ${tab==='TL'?'TL':'DS'}</span><strong>${list.length}</strong></div><div class="kpi k-${cls(avg)}"><span>KPI rata-rata</span><strong>${P(avg)}</strong></div><div class="kpi"><span>SO SA</span><strong>${fmt(soT)}</strong><em>target ${fmt(soTg)}</em></div><div class="kpi"><span>Visit site/sekolah</span><strong>${fmt(list.reduce((a,r)=>a+r.visit.a,0))}</strong><em>target ${fmt(list.reduce((a,r)=>a+r.visit.t,0))}</em></div><div class="kpi k-bad"><span>Di bawah 65%</span><strong>${list.filter(r=>r.total<.65).length}</strong><em>belum masuk insentif</em></div></div>
+  <div class="card"><h2>KPI per orang<small>bobot di bawah nama kolom</small></h2><div class="scroll"><table><thead><tr>${th('ds','nama','Nama')}${PR.map(([k,l])=>th('ds',k,`${l}<br>${pc(B[k])}%`,1)).join('')}${th('ds','total','Total',1)}<th class="n">Insentif</th></tr></thead><tbody>${rows||'<tr><td colspan="11" class="empty">Tidak ada data</td></tr>'}</tbody></table></div>
+  <p class="note">Target per DS per bulan: visit 2 site/hari, SO SA 250 pcs, SO VF 100 pcs, renewal Rp1 jt, IndiHome 1 PS, Orbit 3 unit, Kartu Halo 1, SoundBox 1. Insentif: 65%–80,99% Rp100 rb, 81%–94,99% Rp200 rb, ≥95% Rp300 rb.</p></div>`};
+},
+'harian-sf'(){
+  const m=st.tab.hsf,N=mtd(),H=DB.hari;
+  const list=filt(DB.harian_sf);
+  const cell=(v,t,wd)=>{if(wd==='Minggu'&&!v)return'<td class="d cx"></td>';const c=!v?'c0':!t?'c3':v>=t?'c3':v>=t*.5?'c2':'c1';return`<td class="d ${c}" title="${esc(wd)}: ${fmt(v)} / target ${fmt(t)}">${v||''}</td>`};
+  const rows=list.map(r=>{const s=m==='sa'?r.sa:(r.vf||[]),tg=m==='sa'?r.target_harian:r.vf_target_harian,tot=m==='sa'?r.sa_total:r.vf_total,tt=m==='sa'?r.sa_target:r.vf_target;
+    return`<tr><td class="nm"><b>${esc(r.nama)}</b></td>${s.slice(0,N).map((v,i)=>cell(v,tg[H[i]]||0,H[i])).join('')}<td class="tt">${fmt(tot)}</td><td class="tt"><span class="pill p-${cls(tot/tt)}">${P(tot/tt)}</span></td></tr>`}).join('');
+  const zero=list.filter(r=>{const s=m==='sa'?r.sa:(r.vf||[]);let z=0;for(let i=N-1;i>=0&&z<3;i--){if(H[i]==='Minggu')continue;if(s[i])break;z++}return z>=3});
+  const last=N-1;let li=last;while(li>0&&H[li]==='Minggu')li--;
+  const hit=list.filter(r=>{const s=m==='sa'?r.sa:(r.vf||[]),t=(m==='sa'?r.target_harian:r.vf_target_harian)[H[li]]||0;return s[li]>=t&&t>0}).length;
+  return{title:`${hit} dari ${list.length} SF capai target harian ${m==='sa'?'ST SA':'ST VF'} pada tanggal ${li+1}`,html:`
+  <div class="tabs"><button data-t="hsf:sa" class="${m==='sa'?'on':''}">ST SA</button><button data-t="hsf:vf" class="${m==='vf'?'on':''}">ST VF</button></div>
+  ${zero.length?`<div class="card"><h2>Tanpa penjualan 3 hari kerja terakhir</h2><div class="alert">${zero.map(r=>`<div><span><b>${esc(r.nama)}</b> · ${esc(r.kabupaten)}</span><span class="pill p-bad">Perlu dicek</span></div>`).join('')}</div></div>`:''}
+  <div class="card"><h2>${m==='sa'?'ST SA':'ST VF'} harian per SF<small>iDSR, tanggal 1–${N}</small></h2><div class="scroll"><table class="heat"><thead><tr><th></th>${H.slice(0,N).map((h,i)=>`<th class="${h==='Minggu'?'we':''}" title="${esc(h)}">${i+1}<br>${esc(h.slice(0,2))}</th>`).join('')}<th>Total</th><th>%</th></tr></thead><tbody>${rows||'<tr><td class="empty">Tidak ada SF</td></tr>'}</tbody></table></div>
+  <div class="legend"><span><i class="c0"></i>Tidak ada penjualan</span><span><i class="c1"></i>&lt;50% target harian</span><span><i class="c2"></i>50%–99%</span><span><i class="c3"></i>≥100%</span></div><p class="note">Target harian mengikuti hari PJP tiap SF (Senin–Sabtu). Total dan % dibanding target bulanan.</p></div>`};
+},
+'harian-ds'(){
+  const N=mtd(),H=DB.hari,f=st.tab.hds;
+  const list=filt(DB.harian_ds).filter(r=>f==='all'||r.status===f);
+  const rows=list.map(r=>`<tr><td class="nm"><b>${esc(r.nama)}</b> <span class="note">${esc(r.status)}</span></td>${r.sa.slice(0,N).map((v,i)=>{if(H[i]==='Minggu'&&!v)return'<td class="d cx"></td>';const t=r.target_harian||10,c=!v?'c0':v>=t?'c3':v>=t*.5?'c2':'c1';return`<td class="d ${c}" title="${esc(H[i])}: ${fmt(v)}">${v||''}</td>`}).join('')}<td class="tt">${fmt(r.total)}</td><td class="tt"><span class="pill p-${cls(r.total/r.target)}">${P(r.total/r.target)}</span></td></tr>`).join('');
+  const kab=(DB.harian_ds_kab||[]).filter(k=>k.wilayah!=='Lombok'&&(!st.kab||k.wilayah===st.kab)).map(k=>{const a=k.sa.reduce((x,y)=>x+y,0);return`<div class="row"><span>${esc(k.wilayah)}</span>${bar(a/k.target)}<b>${P(a/k.target)}</b></div>`}).join('');
+  const tot=list.reduce((a,r)=>a+r.total,0),tg=list.reduce((a,r)=>a+r.target,0);
+  return{title:`${list.length} DS jual ${fmt(tot)} perdana, ${P(tot/tg)} dari target`,html:`
+  <div class="tabs"><button data-t="hds:all" class="${f==='all'?'on':''}">Semua</button><button data-t="hds:Existing" class="${f==='Existing'?'on':''}">Existing</button><button data-t="hds:Project" class="${f==='Project'?'on':''}">Project</button></div>
+  <div class="grid2 g32"><div class="card"><h2>Capaian SA DS per kabupaten<small>iDSR</small></h2><div class="rows">${kab||'<div class="empty">Tidak ada data</div>'}</div></div>
+  <div class="card"><h2>Belum capai 50% target</h2><div class="alert">${list.filter(r=>r.total/r.target<.5).sort((a,b)=>a.total/a.target-b.total/b.target).slice(0,6).map(r=>`<div><span><b>${esc(r.nama)}</b> · ${esc(r.kabupaten)}</span>${pill(r.total/r.target)}</div>`).join('')||'<div class="empty">Tidak ada</div>'}</div></div></div>
+  <div class="card"><h2>SA harian per DS<small>iDSR, target ${fmt(list[0]?.target_harian||10)}/hari</small></h2><div class="scroll"><table class="heat"><thead><tr><th></th>${H.slice(0,N).map((h,i)=>`<th class="${h==='Minggu'?'we':''}">${i+1}<br>${esc(h.slice(0,2))}</th>`).join('')}<th>Total</th><th>%</th></tr></thead><tbody>${rows||'<tr><td class="empty">Tidak ada DS</td></tr>'}</tbody></table></div>
+  <div class="legend"><span><i class="c0"></i>Tidak ada penjualan</span><span><i class="c1"></i>&lt;50% target harian</span><span><i class="c2"></i>50%–99%</span><span><i class="c3"></i>≥100%</span></div></div>`};
+},
+pjp(){
+  const D=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const list=filt(DB.pjp).map(r=>({...r,total:Object.values(r.hari).reduce((a,b)=>a+b,0)}));
+  const get=(r,k)=>k==='nama'?r.nama:k==='total'?r.total:(r.hari[k]||0);
+  const mx=Math.max(1,...list.flatMap(r=>D.map(d=>r.hari[d]||0)));
+  const rows=sorted(list,'pjp',get).map(r=>{const v=D.map(d=>r.hari[d]||0),act=v.filter(Boolean),gap=act.length?Math.max(...act)-Math.min(...act):0;
+    return`<tr><td><b>${esc(r.nama)}</b><small>${esc(r.kabupaten)} · ${esc(Object.keys(r.kecamatan).join(', '))}</small></td>${v.map(x=>`<td class="n" style="background:color-mix(in srgb,var(--red) ${Math.round(x/mx*38)}%,transparent)">${x||''}</td>`).join('')}<td class="n"><b>${fmt(r.total)}</b></td><td class="n">${gap>8?`<span class="pill p-warn">selisih ${gap}</span>`:'<span class="pill p-ok">rata</span>'}</td></tr>`}).join('');
+  const per=D.map(d=>list.reduce((a,r)=>a+(r.hari[d]||0),0));const tot=per.reduce((a,b)=>a+b,0);
+  return{title:`${fmt(tot)} outlet PJP dibagi ke ${list.length} SF`,html:`
+  <div class="kpis">${D.map((d,i)=>`<div class="kpi"><span>${d}</span><strong>${fmt(per[i])}</strong><em>outlet</em></div>`).join('')}</div>
+  <div class="card"><h2>Sebaran outlet PJP per SF per hari<small>dari sheet Target Region</small></h2><div class="scroll"><table><thead><tr>${th('pjp','nama','Nama SF')}${D.map(d=>th('pjp',d,d.slice(0,3),1)).join('')}${th('pjp','total','Total',1)}<th class="n">Beban harian</th></tr></thead><tbody>${rows||'<tr><td colspan="9" class="empty">Tidak ada data</td></tr>'}</tbody></table></div>
+  <p class="note">"Selisih" = beda outlet antara hari terpadat dan tersepi lebih dari 8, tanda rute PJP perlu diratakan.</p></div>`};
+},
+peringkat(){
+  const sf=filt(DB.sf).sort((a,b)=>b.kpi-a.kpi),ds=filt(DB.ds).filter(r=>r.tim!=='TL DS').sort((a,b)=>b.total-a.total);
+  const t=(l,v,s)=>`<div class="scroll"><table><thead><tr><th class="n">#</th><th>Nama</th><th class="n">${s}</th><th class="n">Skor</th></tr></thead><tbody>${l.map((r,i)=>`<tr><td class="n">${i+1}</td><td><b>${esc(r.nama)}</b><small>${esc(r.kabupaten)}</small></td><td class="n">${v(r)}</td><td class="n">${pill(r.kpi??r.total)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Tidak ada data</td></tr>'}</tbody></table></div>`;
+  const kab=DB.kabupaten.filter(k=>!st.kab||k===st.kab).map(k=>{const s=DB.sf.filter(r=>r.kabupaten===k),d=DB.ds.filter(r=>r.kabupaten===k&&r.tim!=='TL DS');return{k,s:s.length?s.reduce((a,r)=>a+r.kpi,0)/s.length:null,d:d.length?d.reduce((a,r)=>a+r.total,0)/d.length:null}});
+  return{title:sf[0]&&ds[0]?`${sf[0].nama} (SF) dan ${ds[0].nama} (DS) teratas bulan ini`:'Peringkat',html:`
+  <div class="card"><h2>Rata-rata KPI per kabupaten</h2><div class="scroll"><table><thead><tr><th>Kabupaten</th><th class="n">KPI SF</th><th class="n">KPI DS</th></tr></thead><tbody>${kab.map(x=>`<tr><td>${esc(x.k)}</td>${hc(x.s)}${hc(x.d)}</tr>`).join('')}</tbody></table></div></div>
+  <div class="grid2"><div class="card"><h2>Peringkat SF<small>KPI final</small></h2>${t(sf,r=>rp(r.insentif),'Insentif')}</div><div class="card"><h2>Peringkat DS<small>total capaian KPI</small></h2>${t(ds,r=>esc(r.tim),'Tim')}</div></div>`};
+},
+data(){
+  return{title:'Update data dari file scorecard',html:`
+  <div class="grid2"><div class="card">
+    <label class="drop" id="drop" tabindex="0"><b>Pilih atau tarik file scorecard (.xlsx)</b><span class="note" style="margin:0">Contoh: SCORECARD_INDIRECT__DIRECT_SALES_LOMBOK_ddmmyyyy_IDSR.xlsx</span><input type="file" id="file" accept=".xlsx,.xlsm,.xls"></label>
+    <p id="msg" style="margin:12px 0 0">Data aktif: <b>${esc(META?(META.aksi||'perubahan admin'):'data bawaan (file 30 November 2026)')}</b>, per ${esc(DB.tanggal||'-')}.</p>
+    <div class="filters" style="margin-top:12px"><button id="reset">Kembalikan ke data bawaan</button></div>
+  </div>
+  <div class="card"><h2>Sheet yang dibaca</h2><ul class="src"><li><b>SUMMARY IDSR</b>: fundamental per kabupaten, OA/OP, kanal DS</li><li><b>KPI SF</b>: KPI final, result/proses, insentif SF</li><li><b>KPI DS</b>: 8 parameter berbobot DS dan TL DS</li><li><b>DAILY ST IDSR</b>: ST SA/VF harian per kabupaten dan per SF</li><li><b>DAILY ALL DS</b>: SA harian per DS (bagian iDSR)</li><li><b>TARGET REGION</b>: outlet PJP per SF per hari</li><li><b>5S 5R</b>: tanggal data</li></ul>
+  <p class="note">Setelah disimpan, semua orang yang membuka dashboard langsung melihat data baru ini.</p></div></div>
+  ${logCard()}`,
+  after(){
+    const inp=document.getElementById('file'),drop=document.getElementById('drop'),msg=document.getElementById('msg');
+    const load=f=>{if(!f)return;msg.className='';msg.textContent='Membaca '+f.name+'…';
+      if(!window.XLSX){msg.className='err-msg';msg.textContent='Pembaca Excel belum termuat. Periksa koneksi internet lalu coba lagi.';return}
+      const rd=new FileReader();rd.onprogress=e=>{if(e.lengthComputable)msg.textContent=`Membaca ${f.name}… ${Math.round(e.loaded/e.total*100)}%`};
+      rd.onload=()=>{setTimeout(async()=>{let o;try{const wb=XLSX.read(new Uint8Array(rd.result),{type:'array'});o=extractScorecard(XLSX,wb)}catch(e){msg.className='err-msg';msg.textContent='Gagal membaca file: '+e.message;return}
+        msg.textContent='Menyimpan untuk semua pengguna…';
+        try{await save(o,'Upload '+f.name);msg.className='ok-msg';msg.textContent=`Tersimpan: data per ${o.tanggal}, ${o.sf.length} SF, ${o.harian_ds.length} DS. Semua pengguna sudah melihat data ini.`}catch(e){msg.className='err-msg';msg.textContent=errMsg(e)}},20)};
+      rd.onerror=()=>{msg.className='err-msg';msg.textContent='File tidak bisa dibaca.'};rd.readAsArrayBuffer(f)};
+    inp.onchange=()=>load(inp.files[0]);
+    drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+    drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');load(e.dataTransfer.files[0])};
+    const rb=document.getElementById('reset');let armed=false;
+    rb.onclick=async()=>{if(!armed){armed=true;rb.textContent='Klik sekali lagi untuk konfirmasi';rb.classList.add('pri');return}
+      try{rb.disabled=true;await DBX.doc('scorecard/current').delete();try{const lg=DBX.doc('scorecard/riwayat'),g=await lg.get(),items=g.exists?(g.data().items||[]):[];await lg.set({items:[{at:new Date().toISOString(),by:USER?await USER.id():null,aksi:'Kembali ke data bawaan'},...items].slice(0,30)})}catch(e){}msg.className='ok-msg';msg.textContent='Data dikembalikan ke bawaan.'}catch(e){msg.className='err-msg';msg.textContent=errMsg(e)}rb.disabled=false;armed=false;rb.textContent='Kembalikan ke data bawaan';rb.classList.remove('pri')};
+  }};
+},
+edit(){
+  const tab=st.tab.ed;
+  const tabs=`<div class="tabs"><button data-t="ed:sf" class="${tab==='sf'?'on':''}">KPI SF</button><button data-t="ed:ds" class="${tab==='ds'?'on':''}">KPI DS</button><button data-t="ed:fu" class="${tab==='fu'?'on':''}">Fundamental</button></div>`;
+  let opts,rows,pick,hint;
+  if(tab==='sf'){const l=DB.sf;pick=Math.min(st.ed.sf,l.length-1);opts=l.map((r,i)=>`<option value="${i}" ${i===pick?'selected':''}>${esc(r.nama)} · ${esc(r.kabupaten)}</option>`).join('');
+    const r=l[pick];rows=SFP.map(([k,lb,w])=>`<div class="fr"><span>${lb} <small class="note">${pc(w)}%</small></span><input inputmode="decimal" data-f="${k}.t" value="${r[k].t??''}" aria-label="${lb} target"><input inputmode="decimal" data-f="${k}.a" value="${r[k].a??''}" aria-label="${lb} realisasi"><b data-p="${k}">${P(r[k].p)}</b></div>`).join('');
+    hint=`KPI saat ini <b id="pv">${P(r.kpi)}</b> · insentif <b id="pi">${rp(r.insentif)}</b>. Capaian tiap parameter dibatasi 100%, KPI dan insentif dihitung ulang otomatis.`}
+  else if(tab==='ds'){const l=DB.ds;pick=Math.min(st.ed.ds,l.length-1);opts=l.map((r,i)=>`<option value="${i}" ${i===pick?'selected':''}>${esc(r.nama)} · ${esc(r.tim)}</option>`).join('');
+    const r=l[pick];rows=DSP.map(([k,lb])=>`<div class="fr"><span>${lb} <small class="note">${pc(DB.ds_bobot[k])}%</small></span><input inputmode="decimal" data-f="${k}.t" value="${r[k].t??''}" aria-label="${lb} target"><input inputmode="decimal" data-f="${k}.a" value="${r[k].a??''}" aria-label="${lb} realisasi"><b data-p="${k}">${P(r[k].p)}</b></div>`).join('');
+    hint=`Total KPI saat ini <b id="pv">${P(r.total)}</b>. Capaian tiap parameter dibatasi 100%, total dihitung ulang dengan bobot.`}
+  else{const l=DB.fundamental;pick=Math.min(st.ed.fu,l.length-1);opts=l.map((f,i)=>`<option value="${i}" ${i===pick?'selected':''}>${esc(f.parameter)}</option>`).join('');
+    const f=l[pick];rows=f.data.slice(1).map((c,i)=>`<div class="fr"><span>${esc(c.wilayah)}</span><input inputmode="decimal" data-f="${i+1}.target" value="${c.target??''}" aria-label="${esc(c.wilayah)} target"><input inputmode="decimal" data-f="${i+1}.actual" value="${c.actual??''}" aria-label="${esc(c.wilayah)} realisasi"><b data-p="${i+1}">${P(c.pct)}</b></div>`).join('');
+    hint=`Total Lombok = jumlah 5 kabupaten: <b id="pv">${P(f.data[0].pct)}</b>. Run rate ikut dihitung ulang.`}
+  return{title:'Edit data dashboard',html:`${tabs}
+  <div class="grid2 g32"><div class="card"><div class="filters" style="margin-bottom:14px"><select id="edPick" aria-label="Pilih data">${opts}</select></div>
+    <div class="form" id="edForm"><div class="fr hd"><span>Parameter</span><span style="text-align:right">Target</span><span style="text-align:right">Realisasi</span><span style="text-align:right">%</span></div>${rows}</div>
+    <p class="note">${hint}</p>
+    <div class="bar-save"><button class="pri" id="edSave" disabled>Simpan perubahan</button><button id="edUndo" disabled>Batalkan</button><span id="edMsg" class="note" style="margin:0"></span></div></div>
+  ${logCard()}</div>`,
+  after(){
+    const form=document.getElementById('edForm'),sv=document.getElementById('edSave'),un=document.getElementById('edUndo'),msg=document.getElementById('edMsg');
+    document.getElementById('edPick').onchange=e=>{if(DIRTY&&!confirmLeave())return e.target.value=pick;st.ed[tab]=+e.target.value;DIRTY=false;render()};
+    const read=()=>{const o={};form.querySelectorAll('input[data-f]').forEach(i=>{const[k,f]=i.dataset.f.split('.');const v=i.value.trim()===''?null:Number(i.value.replace(/\./g,'').replace(',','.'));o[k]=o[k]||{};o[k][f]=v});return o};
+    const draft=()=>{const v=read();let bad=false;Object.values(v).forEach(x=>Object.values(x).forEach(n=>{if(n!=null&&!isFinite(n))bad=true}));
+      if(tab==='sf'){const r=clone(DB.sf[pick]);Object.entries(v).forEach(([k,x])=>{r[k].t=x.t;r[k].a=x.a});return{bad,r:calcSF(r)}}
+      if(tab==='ds'){const r=clone(DB.ds[pick]);Object.entries(v).forEach(([k,x])=>{r[k].t=x.t;r[k].a=x.a});return{bad,r:calcDS(r)}}
+      const f=clone(DB.fundamental[pick]);Object.entries(v).forEach(([k,x])=>{f.data[k].target=x.target;f.data[k].actual=x.actual});return{bad,r:calcFund(f)}};
+    form.oninput=e=>{const i=e.target;if(!i.dataset.f)return;i.classList.toggle('chg',i.value!==i.defaultValue);DIRTY=[...form.querySelectorAll('input')].some(x=>x.value!==x.defaultValue);
+      const{bad,r}=draft();sv.disabled=!DIRTY||bad;un.disabled=!DIRTY;msg.textContent=bad?'Isi dengan angka saja.':'';msg.className=bad?'err-msg':'note';
+      form.querySelectorAll('[data-p]').forEach(b=>{const k=b.dataset.p;b.textContent=P(tab==='fu'?r.data[k].pct:r[k].p)});
+      document.getElementById('pv').textContent=P(tab==='sf'?r.kpi:tab==='ds'?r.total:r.data[0].pct);const pi=document.getElementById('pi');if(pi)pi.textContent=rp(r.insentif)};
+    un.onclick=()=>{DIRTY=false;render()};
+    sv.onclick=async()=>{const{r}=draft();const nd=clone(DB);let lbl;
+      if(tab==='sf'){nd.sf[pick]=r;lbl='Edit KPI SF '+r.nama}else if(tab==='ds'){nd.ds[pick]=r;lbl='Edit KPI DS '+r.nama}else{nd.fundamental[pick]=r;lbl='Edit fundamental '+r.parameter}
+      sv.disabled=true;msg.className='note';msg.textContent='Menyimpan…';
+      try{await save(nd,lbl);DIRTY=false;DB=nd;render();const m=document.getElementById('edMsg');if(m){m.className='ok-msg';m.textContent='Tersimpan. Semua pengguna sudah melihat perubahan ini.'}}catch(e){msg.className='err-msg';msg.textContent=errMsg(e);sv.disabled=false}};
+  }};
+}};
+function confirmLeave(){const m=document.getElementById('edMsg');if(m){m.className='err-msg';m.textContent='Simpan atau batalkan perubahan dulu.'}return false}
+function logCard(){return`<div class="card"><h2>Riwayat perubahan</h2><div class="log" id="logList">${LOG.length?LOG.map((l,i)=>`<div><span>${esc(l.aksi)}<br><span class="note" data-by="${esc(l.by||'')}">${esc(BYN[l.by]||'')}</span></span><span class="note" style="margin:0;white-space:nowrap">${esc(when(l.at))}</span></div>`).join(''):'<div class="empty">Belum ada perubahan. Dashboard memakai data bawaan.</div>'}</div></div>`}
+const BYN={};
+async function resolveNames(ids){if(!USER||!ids.length)return;try{const ps=await USER.profiles(ids);ids.forEach(i=>BYN[i]=ps[i]?.name||'Admin');document.querySelectorAll('[data-by]').forEach(s=>s.textContent=BYN[s.dataset.by]||'');setUpd()}catch(e){}}
+
+const LBL={fundamental:'Ringkasan · Fundamental','kpi-sf':'Sales Force · KPI SF','harian-sf':'Sales Force · Harian',pjp:'Sales Force · Outlet PJP','kpi-ds':'Direct Sales · KPI DS','harian-ds':'Direct Sales · Harian',peringkat:'Peringkat',data:'Admin · Update data',edit:'Admin · Edit data'};
+const ADMIN_VIEWS=['data','edit'];
+function setUpd(){
+  let t=`Data iDSR s.d. ${DB.tanggal||'-'} (hari ke-${mtd()})`;
+  if(META){t+=` · diperbarui ${when(META.at)}`+(META.by&&BYN[META.by]?' oleh '+BYN[META.by]:'')}else if(LIVE==='ok'||LIVE==='none')t+=' · data bawaan file 30 November 2026';
+  if(LIVE==='loading')t+=' · memuat data terbaru…';if(LIVE==='slow')t+=' · data terbaru belum bisa dimuat, menampilkan data bawaan';
+  document.getElementById('upd').textContent=t;
+}
+function render(){
+  setUpd();let v=VIEWS[st.view]?st.view:'fundamental';if(ADMIN_VIEWS.includes(v)&&ROLE!=='admin')v='fundamental';let out;
+  try{out=VIEWS[v]()}catch(e){out={title:'Data belum lengkap',html:`<div class="card empty">Bagian ini tidak bisa ditampilkan dari data yang dimuat (${esc(e.message)}).</div>`}}
+  document.getElementById('title').textContent=out.title;document.getElementById('crumb').textContent=LBL[v]+' · '+(st.kab||'Lombok');
+  V.innerHTML=out.html;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  out.after&&out.after();
+}
+function route(){DIRTY=false;st.view=(location.hash||'#fundamental').slice(1);if(ADMIN_VIEWS.includes(st.view)&&ROLE!=='admin'){location.hash='fundamental';return}render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+fKab.onchange=()=>{st.kab=fKab.value;try{localStorage.setItem('mon-idsr-f',JSON.stringify({kab:st.kab}))}catch(e){}if(!DIRTY)render()};
+fQ.oninput=()=>{st.q=fQ.value.trim().toLowerCase();if(!DIRTY)render()};
+V.addEventListener('click',e=>{
+  const h=e.target.closest('th[data-k]');if(h){const key=h.dataset.sk,k=h.dataset.k,s=st.sort[key];st.sort[key]={k,d:s&&s.k===k?-s.d:(k==='nama'||k==='tim'?1:-1)};render();return}
+  const t=e.target.closest('[data-t]');if(t){if(DIRTY){confirmLeave();return}const[a,b]=t.dataset.t.split(':');st.tab[a]=b;render()}});
+
+// ---- tema
+const R=document.documentElement,thL=document.getElementById('thLight'),thD=document.getElementById('thDark');
+const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function curTheme(){return R.dataset.theme||(mq&&mq.matches?'dark':'light')}
+function paintTheme(){const t=curTheme();thL.classList.toggle('on',t==='light');thD.classList.toggle('on',t==='dark');thL.setAttribute('aria-pressed',t==='light');thD.setAttribute('aria-pressed',t==='dark')}
+function setTheme(t){R.dataset.theme=t;try{localStorage.setItem('mon-theme',t)}catch(e){}paintTheme()}
+try{const t=localStorage.getItem('mon-theme');if(t==='light'||t==='dark')R.dataset.theme=t}catch(e){}
+paintTheme();thL.onclick=()=>setTheme('light');thD.onclick=()=>setTheme('dark');
+mq&&mq.addEventListener&&mq.addEventListener('change',paintTheme);
+new MutationObserver(()=>{const t=curTheme();thL.classList.toggle('on',t==='light');thD.classList.toggle('on',t==='dark')}).observe(R,{attributes:true,attributeFilter:['data-theme']});
+
+// ---- login & peran
+const LG=document.getElementById('login'),goA=document.getElementById('goAdmin'),goG=document.getElementById('goGuest'),whyA=document.getElementById('whyAdmin');
+function enter(role){
+  ROLE=role;document.body.classList.toggle('is-admin',role==='admin');
+  document.getElementById('roleName').textContent=role==='admin'?'Admin':'Guest';
+  try{sessionStorage.setItem('mon-role',role)}catch(e){}
+  LG.hidden=true;route();
+}
+goG.onclick=()=>enter('guest');
+const ADM_HASH='efc9f4b60837f4daa51af5238a2911e3bc77a097699aea9e5d42734141b05521',ADM_SALT='lbk-monitoring-v1';
+let fails=0,lockUntil=0,readyRes;const USERREADY=new Promise(r=>readyRes=r);
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const showWhy=t=>{whyA.hidden=!t;whyA.textContent=t||''};
+document.getElementById('admForm').onsubmit=async e=>{e.preventDefault();
+  if(Date.now()<lockUntil){showWhy('Terlalu banyak percobaan. Coba lagi dalam '+Math.ceil((lockUntil-Date.now())/1000)+' detik.');return}
+  goA.disabled=true;goA.textContent='Memeriksa…';await USERREADY;goA.disabled=false;goA.textContent='Masuk sebagai Admin';
+  const u=document.getElementById('admUser').value.trim(),pw=document.getElementById('admPass').value;
+  let ok=false;try{ok=(await sha256(u+':'+pw+':'+ADM_SALT))===ADM_HASH}catch(er){showWhy('Browser ini tidak mendukung login aman. Buka dari claude.ai.');return}
+  if(!ok){fails++;if(fails>=5){lockUntil=Date.now()+60000;fails=0}showWhy('Username atau password salah.');return}
+  fails=0;document.getElementById('admPass').value='';
+  if(!CANADMIN){showWhy(USER?'Username dan password benar, tetapi akun claude.ai Anda belum punya akses Editor di dashboard ini, jadi perubahan tidak bisa disimpan. Minta pemilik dashboard menambahkan Anda sebagai Editor.':'Buka dashboard ini dari claude.ai untuk masuk sebagai Admin.');return}
+  showWhy('');enter('admin')};
+document.getElementById('logout').onclick=()=>{try{sessionStorage.removeItem('mon-role')}catch(e){}ROLE=null;document.body.classList.remove('is-admin');LG.hidden=false;if(ADMIN_VIEWS.includes(st.view))location.hash='fundamental'};
+let remembered=null;try{remembered=sessionStorage.getItem('mon-role')}catch(e){}
+if(remembered==='guest')enter('guest');else render();
+
+async function boot(){
+  const C=window.claude;
+  try{USER=C&&C.use?await C.use('user'):null}catch(e){USER=null}
+  const who=document.getElementById('who');
+  if(USER){
+    const me=await USER.me();CANADMIN=!!(await USER.canEdit());
+    who.textContent='';const img=document.createElement('img');img.src=me.avatarUrl;img.alt='';const sp=document.createElement('span');sp.textContent='Akun: '+(me.name||'akun claude.ai Anda');who.append(img,sp);
+    document.getElementById('roleWho').textContent=me.name||'';
+  }else{who.textContent='Akun tidak terdeteksi. Buka halaman ini dari claude.ai untuk masuk sebagai Admin.'}
+  readyRes();
+  if(remembered==='admin'){if(CANADMIN)enter('admin');else{try{sessionStorage.removeItem('mon-role')}catch(e){}}}
+  try{DBX=C&&C.use?await C.use('db'):null}catch(e){DBX=null}
+  if(!DBX){LIVE='none';setUpd();return}
+  let timer=setTimeout(()=>{if(LIVE==='loading'){LIVE='slow';setUpd()}},10000);
+  DBX.doc('scorecard/current').onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){clearTimeout(timer);LIVE='ok'}
+    const d=snap.exists?snap.data():null;
+    if(d&&d.data&&d.data.sf){DB=d.data;META={at:d.at,by:d.by,aksi:d.aksi}}else{DB=SEED;META=null}
+    if(META&&META.by&&!BYN[META.by])resolveNames([META.by]);
+    if(st.view==='edit'&&DIRTY){const m=document.getElementById('edMsg');if(m){m.className='err-msg';m.textContent='Data baru saja diubah admin lain. Batalkan untuk memuat versi terbaru.'}setUpd();return}
+    render();
+  },e=>{clearTimeout(timer);LIVE='slow';setUpd()});
+  DBX.doc('scorecard/riwayat').onSnapshot(snap=>{
+    LOG=snap.exists?(snap.data().items||[]):[];
+    resolveNames([...new Set(LOG.map(l=>l.by).filter(Boolean))].filter(i=>!BYN[i]));
+    const el=document.getElementById('logList');if(el&&!DIRTY){const tmp=document.createElement('div');tmp.innerHTML=logCard();el.replaceWith(tmp.querySelector('#logList'))}
+  },()=>{});
+}
+boot();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</body>
+</html>
