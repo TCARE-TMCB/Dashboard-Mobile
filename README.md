@@ -26,6 +26,7 @@ Login Admin berjalan langsung di Vercel, tanpa claude.ai.
 
 - `api/login.js`, `api/logout.js`, `api/me.js`: login Admin. Username dan password dicek di server; halaman tidak menyimpan password. Sesi berupa cookie HttpOnly yang berlaku 12 jam.
 - `api/data.js`: data dashboard bersama. Semua pengunjung bisa membaca, hanya Admin yang login bisa upload, edit, atau mengembalikan ke data bawaan. Data disimpan sebagai file JSON privat di Vercel Blob (store `scorecard-lombok-data`), lengkap dengan 30 riwayat perubahan terakhir.
+- `api/foto.js`: foto coaching. Semua pengunjung bisa melihat, hanya Admin yang bisa mengunggah atau menghapus. Foto diperkecil di browser (maks. sekitar 175 KB) lalu disimpan privat di Blob `coaching/<id>.jpg`.
 - Kalau belum ada data di Blob, dashboard memakai data bawaan yang tertanam di `index.html`.
 
 Environment variable yang dibutuhkan project Vercel:
