@@ -87,6 +87,27 @@ th.sx[aria-sort]::after{content:'';display:inline-block;margin-left:4px;border:4
 th.sx[aria-sort=descending]::after{border-top:5px solid var(--red);border-bottom:0}
 th.sx[aria-sort=ascending]::after{border-bottom:5px solid var(--red);border-top:0}
 th.sx[aria-sort]{color:var(--ink)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.ccard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:10px;border:1px solid var(--line);border-left:4px solid var(--kc);border-radius:12px;background:var(--bg);font-weight:400;min-height:0;cursor:pointer;color:var(--ink);font-size:14px}
+.ccard:hover{background:var(--panel)}
+.ccard.on{outline:2px solid var(--kc);outline-offset:1px}
+.cph{position:relative;width:96px;height:96px;border-radius:8px;background:var(--panel);display:grid;place-items:center;overflow:hidden;color:var(--mut)}
+.cph img{width:100%;height:100%;object-fit:cover}
+.cph .ic{width:34px;height:34px}
+.cph .cnt{position:absolute;right:4px;bottom:4px;background:#000b;color:#fff;font-size:12px;padding:0 6px;border-radius:8px}
+.cbody p{margin:4px 0 0;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{font-size:12px;color:var(--mut);margin-top:2px}
+.card.hl{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 5%,var(--bg))}
+tr.coached>td{background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.phs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.phs img{width:84px;height:84px;object-fit:cover;border-radius:8px;cursor:zoom-in;background:var(--panel)}
+.phs .pv{width:84px;height:84px;object-fit:cover;border-radius:8px}
+#lb{position:fixed;inset:0;z-index:30;background:#000d;display:grid;place-items:center;padding:20px}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:88vh;border-radius:8px;background:#222}
+#lb button{position:absolute;top:14px;right:14px}
+.addf{display:inline-flex;align-items:center;cursor:pointer;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.addf input{position:absolute;opacity:0;width:1px;height:1px}
 .mini-btn{min-height:32px;padding:3px 10px;font-size:13px;border-radius:7px}
 tr.selrow>td{background:color-mix(in srgb,var(--kc,var(--red)) 8%,transparent)}
 .wk{white-space:nowrap;font-size:13px}.wk small{display:inline;margin-left:2px}
@@ -247,15 +268,15 @@ body.mini .rolechip button{padding:4px 8px}
   <div class="top">
     <div><div class="crumb" id="crumb">Fundamental</div><h1 id="title">Memuat data…</h1></div>
     <div class="filters">
-      <select id="fKab" aria-label="Kabupaten"></select>
       <input type="search" id="fQ" placeholder="Cari nama" aria-label="Cari nama">
     </div>
   </div>
   <p class="note" id="upd"></p>
-  <div id="kabbar" role="group" aria-label="Warna per kabupaten, klik untuk menyaring"></div>
+  <div id="kabbar" role="group" aria-label="Pilih kabupaten"></div>
   <section id="view"></section>
 </main>
 </div>
+<div id="lb" hidden role="dialog" aria-label="Foto coaching"><button id="lbClose">Tutup</button><img id="lbImg" alt="Foto coaching"></div>
 <script type="application/json" id="seed">__SEED__</script>
 <script>
 /*EXTRACT*/
@@ -285,6 +306,34 @@ const projSF=r=>SFP.reduce((s,[k,,w])=>s+w*Math.min(1,rrOf(r[k].a,r[k].t)||0),0)
 const projDS=r=>DSP.reduce((s,[k])=>s+(DB.ds_bobot[k]||0)*Math.min(1,rrOf(r[k].a,r[k].t)||0),0);
 const hcr=(o,t)=>{const raw=o.t?(o.a||0)/o.t:null;return`<td class="n h-${cls(o.p)}" data-v="${raw??''}" title="${esc(t)}">${P(o.p)}<small>RR ${P(rrOf(o.a,o.t))}</small></td>`};
 const tglPendek=d=>{try{return new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'})}catch(e){return d}};
+const FOTO={};
+const fotoOk=id=>/^[a-z0-9]{6,40}$/.test(String(id||''));
+async function fotoUrl(id){
+  if(!fotoOk(id))return'';
+  if(MODE==='api')return'/api/foto?id='+id;
+  if(FOTO[id])return FOTO[id];if(!DBX)return'';
+  try{const g=await DBX.doc('coachfoto/'+id).get();const v=g.exists?g.data().src:'';if(typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(v))FOTO[id]=v}catch(e){}
+  return FOTO[id]||'';
+}
+async function fotoSave(id,src){
+  if(MODE==='api'){const r=await api('/api/foto',{method:'POST',body:JSON.stringify({id,data:src})});if(!r.ok)throw new Error(r.status===401?'Sesi Admin habis. Keluar lalu masuk lagi.':(r.j&&r.j.error)||'Gagal mengunggah foto.');return}
+  if(!DBX)throw new Error('Penyimpanan foto tidak tersedia di tampilan ini.');
+  await DBX.doc('coachfoto/'+id).set({src,at:new Date().toISOString()});FOTO[id]=src;
+}
+async function fotoDel(id){try{if(MODE==='api')await api('/api/foto?id='+id,{method:'DELETE'});else if(DBX)await DBX.doc('coachfoto/'+id).delete()}catch(e){}}
+function loadImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{ok(im)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('File bukan gambar yang bisa dibaca.'))};im.src=u})}
+async function compressFoto(file){
+  if(!/^image\//.test(file.type))throw new Error(file.name+' bukan file gambar.');
+  const im=await loadImg(file);
+  for(const [mx,q] of [[1280,.78],[1100,.7],[960,.64],[800,.6],[640,.55]]){
+    const k=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',q);if(d.length<235000)return d;
+  }
+  throw new Error('Foto terlalu besar untuk diperkecil.');
+}
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function hydrateFotos(){V.querySelectorAll('img[data-foto]').forEach(async im=>{if(im.getAttribute('src'))return;const u=await fotoUrl(im.dataset.foto);if(u)im.src=u;else im.alt='Foto tidak tersedia'})}
+const stNote=s=>`<span class="pill ${s==='Selesai'?'p-ok':s==='Follow-up'?'p-warn':'p-mut'}">${esc(s||'Rencana')}</span>`;
 const HINT={st_sa:'Dorong stok perdana ke outlet PJP yang belum order',st_vf:'Tawarkan voucher fisik ke outlet aktif, cek stok VF',omzet:'Naikkan nilai order per kunjungan, fokus outlet omzet besar',oa_sa:'Aktifkan outlet: minimal 5 trx SA per outlet',oa_vf:'Aktifkan outlet VF: minimal 10 trx per outlet',oa_growth:'Kunjungi outlet yang omzetnya turun dari bulan lalu',visit:'Penuhi 2 kunjungan site/sekolah per hari',so_sa:'Kejar penjualan perdana sekitar 10 pcs per hari',so_vf:'Tambah penjualan voucher fisik di site',renewal:'Tawarkan perpanjangan paket ke pelanggan lama',indihome:'Cari minimal 1 prospek IndiHome di site',orbit:'Tawarkan Orbit ke keluarga dan UMKM',halo:'Tawarkan Kartu Halo ke pelanggan potensial',soundbox:'Tawarkan SoundBox ke merchant'};
 const kd=k=>`<span class="kd ${kc(k)}" aria-hidden="true"></span>`;
 const cap1=(a,t)=>t?Math.min(1,a/t):0;
@@ -303,9 +352,8 @@ async function save(data,aksi){
 }
 const errMsg=e=>e&&e.code==='invalid_argument'?'Akun Anda tidak punya izin menyimpan (perlu akses Editor).':e&&e.code==='quota_exceeded'?'Kapasitas penyimpanan penuh.':(e&&e.message)||'Gagal menyimpan.';
 const when=iso=>{try{return new Date(iso).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return iso}};
-const fKab=document.getElementById('fKab'),fQ=document.getElementById('fQ'),V=document.getElementById('view');
-fKab.innerHTML='<option value="">Semua kabupaten</option>'+DB.kabupaten.map(k=>`<option>${esc(k)}</option>`).join('');
-try{const f=JSON.parse(localStorage.getItem('mon-idsr-f')||'{}');if(f.kab&&DB.kabupaten.includes(f.kab))st.kab=fKab.value=f.kab}catch(e){}
+const fQ=document.getElementById('fQ'),V=document.getElementById('view');
+try{const f=JSON.parse(localStorage.getItem('mon-idsr-f')||'{}');if(f.kab&&DB.kabupaten.includes(f.kab))st.kab=f.kab}catch(e){}
 const filt=l=>l.filter(r=>(!st.kab||r.kabupaten===st.kab)&&(!st.q||r.nama.toLowerCase().includes(st.q)));
 const MONTHS={januari:31,februari:28,maret:31,april:30,mei:31,juni:30,juli:31,agustus:31,september:30,oktober:31,november:30,desember:31};
 const daysInMonth=()=>{const m=(DB.tanggal||'').toLowerCase().split(' ')[1];return MONTHS[m]||31};
@@ -449,11 +497,14 @@ coaching(){
     return{r,score,proj,next,weak,zero,my,status};
   });
   const sel=list.find(x=>x.r.nama===st.coachSel)||null;
+  const coached=list.filter(x=>x.my.length).sort((a,b)=>b.my[0].tgl.localeCompare(a.my[0].tgl)||String(b.my[0].at||'').localeCompare(String(a.my[0].at||'')));
+  const cards=coached.map(x=>{const n=x.my[0],fs=(n.foto||[]).filter(fotoOk);return`<button class="ccard ${kc(x.r.kabupaten)}${sel&&sel.r.nama===x.r.nama?' on':''}" data-coach="${esc(x.r.nama)}" aria-label="Detail coaching ${esc(x.r.nama)}"><div class="cph">${fs[0]?`<img data-foto="${fs[0]}" alt="Foto coaching ${esc(x.r.nama)}">`:'<svg class="ic" aria-hidden="true"><use href="#i-coach"/></svg>'}${fs.length>1?`<span class="cnt">+${fs.length-1}</span>`:''}</div><div class="cbody"><div><b>${esc(x.r.nama)}</b> ${kt(x.r.kabupaten)}</div><div class="cmeta">${esc(tglPendek(n.tgl))} · ${stNote(n.status)} · KPI ${P(x.score)}${x.my.length>1?` · ${x.my.length}× coaching`:''}</div><p>${esc(n.temuan)}</p>${n.komitmen?`<p><b>Komitmen:</b> ${esc(n.komitmen)}</p>`:''}</div></button>`}).join('');
+  const hasil=coached.length?`<div class="card hl"><h2>Hasil coaching<small>${coached.length} ${isSF?'SF':'DS'} sudah dicoaching · klik kartu untuk melihat detail dan foto</small></h2><div class="cgrid">${cards}</div></div>`:`<div class="card hl"><h2>Hasil coaching</h2><p class="note" style="margin:0">Belum ada ${isSF?'SF':'DS'} yang dicoaching${st.kab?' di '+esc(st.kab):''}. ${ROLE==='admin'?'Klik Detail pada daftar di bawah untuk mencatat coaching beserta fotonya.':'Hasil coaching akan muncul di sini setelah Admin mencatatnya.'}</p></div>`;
   const cnt=s=>list.filter(x=>x.status===s).length;
   const done=list.filter(x=>x.my.some(n=>n.tgl.startsWith(ym))).length;
   const stp=s=>`<span class="pill ${s==='Prioritas'?'p-bad':s==='Dorong'?'p-warn':'p-ok'}">${s}</span>`;
-  const rows=list.sort((a,b)=>a.score-b.score).map(x=>`<tr class="kr ${kc(x.r.kabupaten)}${sel&&sel.r.nama===x.r.nama?' selrow':''}">
-    <td><b>${esc(x.r.nama)}</b><small>${kt(x.r.kabupaten)}${isSF?'':esc(x.r.tim)}</small></td>
+  const rows=list.sort((a,b)=>a.score-b.score).map(x=>`<tr class="kr ${kc(x.r.kabupaten)}${x.my.length?' coached':''}${sel&&sel.r.nama===x.r.nama?' selrow':''}">
+    <td><b>${esc(x.r.nama)}</b><small>${kt(x.r.kabupaten)}${isSF?'':esc(x.r.tim)+' '}${x.my.length?'<span class="pill p-ok">Sudah dicoaching</span>':''}</small></td>
     <td class="n" data-v="${x.score}"><b>${P(x.score)}</b></td>
     <td class="n" data-v="${x.proj}">${P(x.proj)}</td>
     <td data-v="${['Prioritas','Dorong','Aman'].indexOf(x.status)}">${stp(x.status)}</td>
@@ -465,11 +516,12 @@ coaching(){
   let detail='';
   if(sel){const r=sel.r;
     const prm=P_.filter(([k])=>r[k]).map(([k,l,w])=>{const o=r[k],p=o.t?o.a/o.t:null,rr=rrOf(o.a,o.t);return`<tr><td><b>${esc(l)}</b><small>bobot ${pc(w)}%</small></td><td class="n" data-v="${p??''}">${P(p)}</td><td class="n" data-v="${rr??''}">${P(rr)}</td><td class="n">${unit(k)==='rp'?rp(o.a):fmt(o.a)}</td><td class="n">${unit(k)==='rp'?rp(o.t):fmt(o.t)}</td><td>${esc(gapTxt(o,k))}</td><td class="hint">${p!=null&&p<1?esc(HINT[k]||''):''}</td></tr>`}).join('');
-    const hist=sel.my.map(n=>`<div class="note-it"><div class="nh"><b>${esc(tglPendek(n.tgl))}</b> <span class="pill ${n.status==='Selesai'?'p-ok':n.status==='Follow-up'?'p-warn':'p-mut'}">${esc(n.status||'Rencana')}</span>${n.followup?` <span class="note">follow-up ${esc(tglPendek(n.followup))}</span>`:''}${ROLE==='admin'?`<span class="nact"><button class="mini-btn" data-cdone="${esc(n.id)}">${n.status==='Selesai'?'Buka lagi':'Tandai selesai'}</button><button class="mini-btn" data-cdel="${esc(n.id)}">Hapus</button></span>`:''}</div><p><b>Temuan:</b> ${esc(n.temuan)}</p>${n.komitmen?`<p><b>Komitmen:</b> ${esc(n.komitmen)}</p>`:''}</div>`).join('')||'<div class="empty">Belum ada catatan coaching.</div>';
+    const hist=sel.my.map(n=>`<div class="note-it"><div class="nh"><b>${esc(tglPendek(n.tgl))}</b> ${stNote(n.status)}${n.followup?` <span class="note">follow-up ${esc(tglPendek(n.followup))}</span>`:''}${ROLE==='admin'?`<span class="nact"><label class="mini-btn addf">Tambah foto<input type="file" accept="image/*" multiple data-addfoto="${esc(n.id)}"></label><button class="mini-btn" data-cdone="${esc(n.id)}">${n.status==='Selesai'?'Buka lagi':'Tandai selesai'}</button><button class="mini-btn" data-cdel="${esc(n.id)}">Hapus</button></span>`:''}</div><p><b>Temuan:</b> ${esc(n.temuan)}</p>${n.komitmen?`<p><b>Komitmen:</b> ${esc(n.komitmen)}</p>`:''}${(n.foto||[]).filter(fotoOk).length?`<div class="phs">${n.foto.filter(fotoOk).map(f=>`<img data-foto="${f}" tabindex="0" alt="Foto coaching ${esc(n.nama)}">`).join('')}</div>`:''}<p class="note" data-fmsg="${esc(n.id)}" style="margin:4px 0 0"></p></div>`).join('')||'<div class="empty">Belum ada catatan coaching.</div>';
     const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
     const form=ROLE==='admin'?`<form id="cForm" class="cform"><div class="cf2"><label>Tanggal coaching<input type="date" id="cTgl" value="${today}" required></label><label>Follow-up<input type="date" id="cFu"></label></div>
       <label>Temuan / topik<textarea id="cTem" rows="2" required placeholder="Contoh: OA SA rendah, banyak outlet PJP belum order SA">${esc(sel.weak.map(w=>w.l+' '+P(w.p)+' ('+gapTxt(w.o,w.k)+')').join('; '))}</textarea></label>
       <label>Komitmen / rencana aksi<textarea id="cKom" rows="2" placeholder="Contoh: kunjungi 10 outlet PJP Selasa–Kamis, target 5 trx SA per outlet"></textarea></label>
+      <label>Foto coaching (maks. 3)<input type="file" id="cFoto" accept="image/*" multiple></label><div class="phs" id="cPrev"></div>
       <div class="filters"><button class="pri" type="submit">Simpan catatan coaching</button><span id="cMsg" class="note" style="margin:0"></span></div></form>`:'';
     detail=`<div class="card" id="cDetail"><h2>${kd(r.kabupaten)}${esc(r.nama)}<small>${kt(r.kabupaten)}${isSF?'SF':esc(r.tim)} · KPI ${P(sel.score)} · proyeksi RR ${P(sel.proj)}</small></h2>
       <div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Capaian</th><th class="n">RR</th><th class="n">Realisasi</th><th class="n">Target</th><th>Gap</th><th>Saran fokus</th></tr></thead><tbody>${prm}</tbody></table></div>
@@ -478,6 +530,7 @@ coaching(){
   return{title:`${cnt('Prioritas')} ${isSF?'SF':'DS'} prioritas coaching, ${done} dari ${list.length} sudah dicoaching bulan ini`,html:`
   <div class="tabs"><button data-t="coach:sf" class="${isSF?'on':''}">Sales Force (SF)</button><button data-t="coach:ds" class="${!isSF?'on':''}">Direct Sales (DS)</button></div>
   <div class="kpis"><div class="kpi k-bad"><span>Prioritas</span><strong>${cnt('Prioritas')}</strong><em>KPI di bawah 65%</em></div><div class="kpi k-warn"><span>Perlu dorongan</span><strong>${cnt('Dorong')}</strong><em>KPI 65% s.d. &lt;80%</em></div><div class="kpi k-ok"><span>Aman</span><strong>${cnt('Aman')}</strong><em>KPI 80% ke atas</em></div><div class="kpi"><span>Sudah dicoaching</span><strong>${done}/${list.length}</strong><em>bulan ${esc(now.toLocaleDateString('id-ID',{month:'long'}))}</em></div></div>
+  ${hasil}
   ${detail}
   <div class="card"><h2>Daftar coaching ${isSF?'SF':'DS'}<small>urut dari KPI terendah, klik judul kolom untuk mengurutkan</small></h2><div class="scroll"><table><thead><tr><th>Nama</th><th class="n">KPI</th><th class="n">Proyeksi RR</th><th>Status</th><th>Ke insentif berikutnya</th><th>Fokus (2 terlemah)</th><th class="n">Hari kosong</th><th>Coaching terakhir</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="9" class="empty">Tidak ada data</td></tr>'}</tbody></table></div>
   <p class="note">Proyeksi RR = perkiraan KPI akhir bulan bila laju saat ini berlanjut. Hari kosong = hari tanpa penjualan SA dalam 6 hari kerja terakhir.</p></div>`,
@@ -485,8 +538,12 @@ coaching(){
     const f=document.getElementById('cForm');if(f)f.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('cMsg');
       const n={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),tipe:tab,nama:sel.r.nama,kabupaten:sel.r.kabupaten,tgl:document.getElementById('cTgl').value,followup:document.getElementById('cFu').value||'',temuan:document.getElementById('cTem').value.trim(),komitmen:document.getElementById('cKom').value.trim(),status:document.getElementById('cFu').value?'Follow-up':'Rencana',at:new Date().toISOString()};
       if(!n.tgl||!n.temuan){m.className='err-msg';m.textContent='Isi tanggal dan temuan.';return}
+      const files=[...(document.getElementById('cFoto').files||[])].slice(0,3);n.foto=[];
+      const btn=f.querySelector('button[type=submit]');btn.disabled=true;
+      try{for(let i=0;i<files.length;i++){m.className='note';m.textContent=`Mengunggah foto ${i+1} dari ${files.length}…`;const d=await compressFoto(files[i]),id=newId('f');await fotoSave(id,d);n.foto.push(id)}}catch(er){m.className='err-msg';m.textContent=errMsg(er);btn.disabled=false;n.foto.forEach(fotoDel);return}
       const nd=clone(DB);nd.coaching=[...(nd.coaching||[]),n];m.className='note';m.textContent='Menyimpan…';
-      try{await save(nd,'Coaching '+n.nama);DB=nd;render();setTimeout(()=>document.getElementById('cDetail')?.scrollIntoView({block:'start'}),0)}catch(er){m.className='err-msg';m.textContent=errMsg(er)}};
+      try{await save(nd,'Coaching '+n.nama);DB=nd;render();setTimeout(()=>document.getElementById('cDetail')?.scrollIntoView({block:'start'}),0)}catch(er){m.className='err-msg';m.textContent=errMsg(er);btn.disabled=false;n.foto.forEach(fotoDel)}};
+    const cf=document.getElementById('cFoto');if(cf)cf.onchange=()=>{const pv=document.getElementById('cPrev');pv.textContent='';const fs=[...cf.files];if(fs.length>3){const m=document.getElementById('cMsg');m.className='err-msg';m.textContent='Maksimal 3 foto, hanya 3 pertama yang dipakai.'}fs.slice(0,3).forEach(f=>{const im=document.createElement('img');im.className='pv';im.alt='Pratinjau foto';im.src=URL.createObjectURL(f);pv.appendChild(im)})};
     const det=document.getElementById('cDetail');if(det&&st.coachScroll){st.coachScroll=false;det.scrollIntoView({block:'start'})}
   }};
 },
@@ -577,6 +634,7 @@ function render(){
   V.innerHTML=out.html;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   setupSort();
   out.after&&out.after();
+  hydrateFotos();
 }
 function cellVal(td){
   if(!td)return null;
@@ -613,15 +671,27 @@ function onSortClick(th){
 }
 function route(){DIRTY=false;st.view=(location.hash||'#fundamental').slice(1);if(ADMIN_VIEWS.includes(st.view)&&ROLE!=='admin'){location.hash='fundamental';return}render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-document.getElementById('kabbar').addEventListener('click',e=>{const b=e.target.closest('[data-kab]');if(!b||DIRTY)return;st.kab=b.dataset.kab;fKab.value=st.kab;try{localStorage.setItem('mon-idsr-f',JSON.stringify({kab:st.kab}))}catch(e){}render()});
-fKab.onchange=()=>{st.kab=fKab.value;try{localStorage.setItem('mon-idsr-f',JSON.stringify({kab:st.kab}))}catch(e){}if(!DIRTY)render()};
+document.getElementById('kabbar').addEventListener('click',e=>{const b=e.target.closest('[data-kab]');if(!b||DIRTY)return;st.kab=b.dataset.kab;try{localStorage.setItem('mon-idsr-f',JSON.stringify({kab:st.kab}))}catch(e){}render()});
 fQ.oninput=()=>{st.q=fQ.value.trim().toLowerCase();if(!DIRTY)render()};
+V.addEventListener('change',async e=>{const inp=e.target.closest('input[data-addfoto]');if(!inp||ROLE!=='admin')return;
+  const nid=inp.dataset.addfoto,m=V.querySelector(`[data-fmsg="${nid}"]`),files=[...inp.files];if(!files.length)return;
+  const cur=(DB.coaching||[]).find(x=>x.id===nid);if(!cur)return;const room=6-(cur.foto||[]).length;
+  if(room<=0){if(m){m.className='err-msg';m.textContent='Maksimal 6 foto per catatan.'}return}
+  const ids=[];try{for(let i=0;i<Math.min(room,files.length);i++){if(m){m.className='note';m.textContent=`Mengunggah foto ${i+1}…`}const d=await compressFoto(files[i]),id=newId('f');await fotoSave(id,d);ids.push(id)}
+    const nd=clone(DB),n=nd.coaching.find(x=>x.id===nid);n.foto=[...(n.foto||[]),...ids];await save(nd,'Foto coaching '+n.nama);DB=nd;render()}
+  catch(er){ids.forEach(fotoDel);if(m){m.className='err-msg';m.textContent=errMsg(er)}}});
+const LB=document.getElementById('lb'),LBI=document.getElementById('lbImg');
+function openLb(im){if(!im.src)return;LBI.src=im.src;LBI.alt=im.alt;LB.hidden=false;document.getElementById('lbClose').focus()}
+LB.addEventListener('click',e=>{if(e.target!==LBI){LB.hidden=true;LBI.removeAttribute('src')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!LB.hidden){LB.hidden=true;LBI.removeAttribute('src')}});
+V.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.phs img[data-foto]')){openLb(e.target);return}});
 V.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('th.sx')){e.preventDefault();onSortClick(e.target)}});
 V.addEventListener('click',e=>{
+  const pim=e.target.closest('.phs img[data-foto]');if(pim){openLb(pim);return}
   const h=e.target.closest('th.sx');if(h){onSortClick(h);return}
   const cb=e.target.closest('[data-coach]');if(cb){if(DIRTY)return;st.coachSel=st.coachSel===cb.dataset.coach?null:cb.dataset.coach;st.coachScroll=!!st.coachSel;render();return}
   const cd=e.target.closest('[data-cdone],[data-cdel]');if(cd&&ROLE==='admin'){const id=cd.dataset.cdone||cd.dataset.cdel;const nd=clone(DB);const n=(nd.coaching||[]).find(x=>x.id===id);if(!n)return;
-    if(cd.dataset.cdel){if(cd.dataset.armed!=='1'){cd.dataset.armed='1';cd.textContent='Yakin hapus?';return}nd.coaching=nd.coaching.filter(x=>x.id!==id)}else n.status=n.status==='Selesai'?'Rencana':'Selesai';
+    if(cd.dataset.cdel){if(cd.dataset.armed!=='1'){cd.dataset.armed='1';cd.textContent='Yakin hapus?';return}nd.coaching=nd.coaching.filter(x=>x.id!==id);(n.foto||[]).forEach(fotoDel)}else n.status=n.status==='Selesai'?'Rencana':'Selesai';
     cd.disabled=true;save(nd,(cd.dataset.cdel?'Hapus coaching ':'Update coaching ')+n.nama).then(()=>{DB=nd;render()}).catch(er=>{cd.disabled=false;cd.textContent=errMsg(er)});return}
   const t=e.target.closest('[data-t]');if(t){if(DIRTY){confirmLeave();return}const[a,b]=t.dataset.t.split(':');st.tab[a]=b;render()}});
 
