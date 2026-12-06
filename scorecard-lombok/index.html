@@ -80,7 +80,26 @@ svg text{font:13px "Plus Jakarta Sans",sans-serif;fill:var(--mut);paint-order:st
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
-th[data-k]{cursor:pointer;user-select:none}
+th.sx{cursor:pointer;user-select:none}
+th.sx:hover{color:var(--ink)}
+th.sx:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+th.sx[aria-sort]::after{content:'';display:inline-block;margin-left:4px;border:4px solid transparent;vertical-align:1px}
+th.sx[aria-sort=descending]::after{border-top:5px solid var(--red);border-bottom:0}
+th.sx[aria-sort=ascending]::after{border-bottom:5px solid var(--red);border-top:0}
+th.sx[aria-sort]{color:var(--ink)}
+.mini-btn{min-height:32px;padding:3px 10px;font-size:13px;border-radius:7px}
+tr.selrow>td{background:color-mix(in srgb,var(--kc,var(--red)) 8%,transparent)}
+.wk{white-space:nowrap;font-size:13px}.wk small{display:inline;margin-left:2px}
+td.hint{font-size:13px;color:var(--mut);min-width:16em}
+.nlist{display:grid;gap:10px}
+.note-it{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.note-it p{margin:4px 0 0;font-size:14px}
+.nh{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.nact{margin-left:auto;display:flex;gap:6px}
+.cform{display:grid;gap:10px}
+.cform label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.cform input,.cform textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%}
+.cf2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 th.n,td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td{padding:8px;border-bottom:1px solid var(--line)}
 tbody tr:hover{background:var(--panel)}
@@ -186,6 +205,7 @@ body.mini .rolechip button{padding:4px 8px}
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
 <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15.5 10 13.5 12l2 2"/></symbol>
+<symbol id="i-coach" viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v2.5L16 19h-3"/><path d="M6 9h7M6 12h4"/></symbol>
 <symbol id="i-keluar" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></symbol>
 </defs></svg>
 <div id="login">
@@ -215,6 +235,7 @@ body.mini .rolechip button{padding:4px 8px}
     <a href="#harian-ds" data-v="harian-ds" title="Harian DS"><svg class="ic" aria-hidden="true"><use href="#i-kalender"/></svg><span class="lb">Harian DS</span></a>
     <div class="grp">Lainnya</div>
     <a href="#peringkat" data-v="peringkat" title="Peringkat"><svg class="ic" aria-hidden="true"><use href="#i-podium"/></svg><span class="lb">Peringkat</span></a>
+    <a href="#coaching" data-v="coaching" title="Coaching SF & DS"><svg class="ic" aria-hidden="true"><use href="#i-coach"/></svg><span class="lb">Coaching SF & DS</span></a>
     <div class="grp adm">Admin</div>
     <a href="#data" data-v="data" class="adm" title="Update data"><svg class="ic" aria-hidden="true"><use href="#i-unggah"/></svg><span class="lb">Update data</span></a>
     <a href="#edit" data-v="edit" class="adm" title="Edit data"><svg class="ic" aria-hidden="true"><use href="#i-pensil"/></svg><span class="lb">Edit data</span></a>
@@ -400,11 +421,18 @@ const cls=x=>x==null?'':x>=1?'ok':x>=.8?'warn':'bad';
 const pill=x=>`<span class="pill p-${cls(x)||'mut'}">${P(x)}</span>`;
 const bar=x=>`<div class="bar"><i class="${cls(x)}" style="width:${Math.max(0,Math.min(100,pc(x)||0))}%"></i></div>`;
 const hc=(x,t)=>`<td class="n h-${cls(x)}" title="${t?esc(t):''}">${P(x)}</td>`;
-const st={view:'fundamental',kab:'',q:'',sort:{},tab:{ds:'DS',hsf:'sa',hds:'all',fund:'sa',ed:'sf'},ed:{sf:0,ds:0,fu:0}};
+const st={view:'fundamental',kab:'',q:'',sort:{},tab:{ds:'DS',hsf:'sa',hds:'all',fund:'sa',ed:'sf',coach:'sf'},gs:{},coachSel:null,coachScroll:false,ed:{sf:0,ds:0,fu:0}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const kc=k=>{const i=DB.kabupaten.indexOf(k);return i<0?'':'k'+(i+1)};
 const kshort=k=>String(k||'').replace(/^Kota /,'');
 const kt=k=>`<span class="kt ${kc(k)}">${esc(kshort(k))}</span>`;
+const rrf=()=>{const f=DB.fundamental&&DB.fundamental[0]&&DB.fundamental[0].data[0];return f&&f.pct&&f.rr?f.rr/f.pct:daysInMonth()/mtd()};
+const rrOf=(a,t)=>t?(a||0)/t*rrf():null;
+const projSF=r=>SFP.reduce((s,[k,,w])=>s+w*Math.min(1,rrOf(r[k].a,r[k].t)||0),0);
+const projDS=r=>DSP.reduce((s,[k])=>s+(DB.ds_bobot[k]||0)*Math.min(1,rrOf(r[k].a,r[k].t)||0),0);
+const hcr=(o,t)=>{const raw=o.t?(o.a||0)/o.t:null;return`<td class="n h-${cls(o.p)}" data-v="${raw??''}" title="${esc(t)}">${P(o.p)}<small>RR ${P(rrOf(o.a,o.t))}</small></td>`};
+const tglPendek=d=>{try{return new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'})}catch(e){return d}};
+const HINT={st_sa:'Dorong stok perdana ke outlet PJP yang belum order',st_vf:'Tawarkan voucher fisik ke outlet aktif, cek stok VF',omzet:'Naikkan nilai order per kunjungan, fokus outlet omzet besar',oa_sa:'Aktifkan outlet: minimal 5 trx SA per outlet',oa_vf:'Aktifkan outlet VF: minimal 10 trx per outlet',oa_growth:'Kunjungi outlet yang omzetnya turun dari bulan lalu',visit:'Penuhi 2 kunjungan site/sekolah per hari',so_sa:'Kejar penjualan perdana sekitar 10 pcs per hari',so_vf:'Tambah penjualan voucher fisik di site',renewal:'Tawarkan perpanjangan paket ke pelanggan lama',indihome:'Cari minimal 1 prospek IndiHome di site',orbit:'Tawarkan Orbit ke keluarga dan UMKM',halo:'Tawarkan Kartu Halo ke pelanggan potensial',soundbox:'Tawarkan SoundBox ke merchant'};
 const kd=k=>`<span class="kd ${kc(k)}" aria-hidden="true"></span>`;
 const cap1=(a,t)=>t?Math.min(1,a/t):0;
 const SFP=[['st_sa','ST SA',.2],['st_vf','ST VF',.2],['omzet','Omzet',.15],['oa_sa','OA SA',.15],['oa_vf','OA VF',.15],['oa_growth','OA growth',.15]];
@@ -431,7 +459,7 @@ const daysInMonth=()=>{const m=(DB.tanggal||'').toLowerCase().split(' ')[1];retu
 const mtd=()=>DB.hari_mtd||30;
 const SFK={'Insentif':'insentif'};
 function sorted(l,key,get){const s=st.sort[key];if(!s)return l;return[...l].sort((a,b)=>{const x=get(a,s.k),y=get(b,s.k);return(typeof x==='string'?String(x).localeCompare(y):(x??-1)-(y??-1))*s.d})}
-const th=(key,k,l,n)=>`<th class="${n?'n':''}" data-sk="${key}" data-k="${k}">${l}${st.sort[key]?.k===k?(st.sort[key].d>0?' ▲':' ▼'):''}</th>`;
+const th=(key,k,l,n)=>`<th class="${n?'n':''}">${l}</th>`;
 const insentifTier=(x)=>x>=.95?300000:x>=.8?200000:x>=.65?100000:0;
 
 function cumChart(svg,daily,target,label){
@@ -462,8 +490,8 @@ fundamental(){
   const title=`${best.p} ${P(best.pct)} dari target, ${worst.map(w=>w.p+' baru '+P(w.pct)).join(' dan ')}`;
   const hk=DB.harian_kab.find(h=>h.wilayah===W)||DB.harian_kab[DB.harian_kab.length-1];
   const metric=st.tab.fund;
-  const mat=DB.fundamental.map(f=>`<tr><td><b>${esc(f.parameter)}</b></td>${f.data.map(c=>`<td class="n h-${cls(c.pct)}" title="${fmt(c.actual)} / ${fmt(c.target)}">${P(c.pct)}<small>${fmt(c.actual)}</small></td>`).join('')}</tr>`).join('');
-  const dsC=DB.fundamental_ds.map(f=>f.data.map(d=>`<tr><td>${esc(f.parameter)} · ${esc(d.segmen)}</td><td class="n">${fmt(d.target)}</td><td class="n">${fmt(d.actual)}</td>${hc(d.pct)}<td class="n">${d.m1?P(d.actual/d.m1-1):'–'}</td></tr>`).join('')).join('');
+  const mat=DB.fundamental.map(f=>`<tr><td><b>${esc(f.parameter)}</b></td>${f.data.map(c=>`<td class="n h-${cls(c.pct)}" data-v="${c.pct??''}" title="${fmt(c.actual)} / ${fmt(c.target)}">${P(c.pct)}<small>RR ${P(c.rr)}</small><small>${fmt(c.actual)}</small></td>`).join('')}</tr>`).join('');
+  const dsC=DB.fundamental_ds.map(f=>f.data.map(d=>`<tr><td>${esc(f.parameter)} · ${esc(d.segmen)}</td><td class="n">${fmt(d.target)}</td><td class="n">${fmt(d.actual)}</td>${hc(d.pct)}<td class="n">${P(d.pct==null?null:d.pct*rrf())}</td><td class="n">${d.m1?P(d.actual/d.m1-1):'–'}</td></tr>`).join('')).join('');
   return{title,html:`
   <div class="kpis">${F.map(f=>`<div class="kpi k-${cls(f.pct)}"><span>${esc(f.p)}</span><strong>${P(f.pct)}</strong><em>RR ${P(f.rr)} · MoM ${f.m1?(f.actual>=f.m1?'+':'')+P(f.actual/f.m1-1):'–'}</em><em>${fmt(f.actual)} / ${fmt(f.target)}</em></div>`).join('')}</div>
   <div class="grid2 g32">
@@ -473,32 +501,32 @@ fundamental(){
       <div class="legend"><span><i class="ln"></i>Realisasi kumulatif</span><span><i class="t"></i>Laju target</span><span><i class="bd"></i>Penjualan harian</span></div></div>
     <div class="card"><h2>Outlet aktif & produktif<small>${esc(W)}</small></h2><div class="rows">${F.filter(f=>f.pjp).map(f=>`<div class="row"><span>OA ${esc(f.p)}</span>${bar(f.oa/f.pjp)}<b>${P(f.oa/f.pjp)}</b></div><div class="row"><span>OP ${esc(f.p)}</span>${bar(f.op/f.pjp)}<b>${P(f.op/f.pjp)}</b></div>`).join('')}</div><p class="note">Dibanding ${fmt(F[0].pjp)} outlet PJP. OA = outlet aktif, OP = outlet produktif.</p></div>
   </div>
-  <div class="card"><h2>Capaian per kabupaten<small>% target, angka kecil = realisasi</small></h2><div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Lombok</th>${DB.kabupaten.map(k=>`<th class="n">${kd(k)}${esc(k.replace('Lombok ','L. '))}</th>`).join('')}</tr></thead><tbody>${mat}</tbody></table></div></div>
-  <div class="card"><h2>Kanal Direct Sales<small>Lombok</small></h2><div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Target</th><th class="n">Actual</th><th class="n">% target</th><th class="n">MoM</th></tr></thead><tbody>${dsC}</tbody></table></div></div>`,
+  <div class="card"><h2>Capaian per kabupaten<small>% target, di bawahnya %RR dan realisasi</small></h2><div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Lombok</th>${DB.kabupaten.map(k=>`<th class="n">${kd(k)}${esc(k.replace('Lombok ','L. '))}</th>`).join('')}</tr></thead><tbody>${mat}</tbody></table></div></div>
+  <div class="card"><h2>Kanal Direct Sales<small>Lombok</small></h2><div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Target</th><th class="n">Actual</th><th class="n">% target</th><th class="n">%RR</th><th class="n">MoM</th></tr></thead><tbody>${dsC}</tbody></table></div></div>`,
   after(){cumChart(document.getElementById('c1'),hk[metric],hk[metric+'_target'])}};
 },
 'kpi-sf'(){
   const all=filt(DB.sf);const avg=all.length?all.reduce((a,r)=>a+r.kpi,0)/all.length:0;
   const tiers=[0,100000,200000,300000].map(t=>all.filter(r=>r.insentif===t).length);
   const get=(r,k)=>k==='nama'||k==='kabupaten'?r[k]:k.includes('.')?r[k.split('.')[0]].p:r[k];
-  const rows=sorted(all,'sf',get).map(r=>`<tr class="kr ${kc(r.kabupaten)}"><td><b>${esc(r.nama)}</b><small>${kt(r.kabupaten)}</small></td>${hc(r.st_sa.p,fmt(r.st_sa.a)+' / '+fmt(r.st_sa.t))}${hc(r.st_vf.p,fmt(r.st_vf.a)+' / '+fmt(r.st_vf.t))}${hc(r.omzet.p,rp(r.omzet.a)+' / '+rp(r.omzet.t))}${hc(r.oa_sa.p,fmt(r.oa_sa.a)+' / '+fmt(r.oa_sa.t)+' outlet')}${hc(r.oa_vf.p,fmt(r.oa_vf.a)+' / '+fmt(r.oa_vf.t)+' outlet')}${hc(r.oa_growth.p,fmt(r.oa_growth.a)+' / '+fmt(r.oa_growth.t)+' outlet')}<td class="n">${P(r.result)}</td><td class="n">${P(r.proses)}</td><td class="n"><b>${P(r.kpi)}</b></td><td class="n">${r.insentif?rp(r.insentif):'<span class="pill p-bad">0</span>'}</td></tr>`).join('');
+  const rows=sorted(all,'sf',get).map(r=>`<tr class="kr ${kc(r.kabupaten)}"><td><b>${esc(r.nama)}</b><small>${kt(r.kabupaten)}</small></td>${hcr(r.st_sa,fmt(r.st_sa.a)+' / '+fmt(r.st_sa.t))}${hcr(r.st_vf,fmt(r.st_vf.a)+' / '+fmt(r.st_vf.t))}${hcr(r.omzet,rp(r.omzet.a)+' / '+rp(r.omzet.t))}${hcr(r.oa_sa,fmt(r.oa_sa.a)+' / '+fmt(r.oa_sa.t)+' outlet')}${hcr(r.oa_vf,fmt(r.oa_vf.a)+' / '+fmt(r.oa_vf.t)+' outlet')}${hcr(r.oa_growth,fmt(r.oa_growth.a)+' / '+fmt(r.oa_growth.t)+' outlet')}<td class="n">${P(r.result)}</td><td class="n">${P(r.proses)}</td><td class="n" data-v="${r.kpi}"><b>${P(r.kpi)}</b></td><td class="n h-${cls(projSF(r))}" data-v="${projSF(r)}">${P(projSF(r))}</td><td class="n">${r.insentif?rp(r.insentif):'<span class="pill p-bad">0</span>'}</td></tr>`).join('');
   const low=[...all].sort((a,b)=>a.kpi-b.kpi)[0];
   return{title:`KPI rata-rata SF ${P(avg)}, ${tiers[0]} SF belum dapat insentif`,html:`
   <div class="kpis"><div class="kpi"><span>Jumlah SF</span><strong>${all.length}</strong></div><div class="kpi k-${cls(avg)}"><span>KPI rata-rata</span><strong>${P(avg)}</strong></div><div class="kpi"><span>Insentif Rp200 rb</span><strong>${tiers[2]}</strong><em>KPI 80% s.d. &lt;95%</em></div><div class="kpi"><span>Insentif Rp100 rb</span><strong>${tiers[1]}</strong><em>KPI 65% s.d. &lt;80%</em></div><div class="kpi k-bad"><span>Tanpa insentif</span><strong>${tiers[0]}</strong><em>KPI di bawah 65%</em></div><div class="kpi"><span>Total insentif</span><strong>${rp(all.reduce((a,r)=>a+r.insentif,0))}</strong></div></div>
-  <div class="card"><h2>KPI per SF<small>arahkan kursor ke sel untuk melihat realisasi / target</small></h2><div class="scroll"><table><thead><tr>${th('sf','nama','Nama SF')}${th('sf','st_sa.p','ST SA<br>20%',1)}${th('sf','st_vf.p','ST VF<br>20%',1)}${th('sf','omzet.p','Omzet<br>15%',1)}${th('sf','oa_sa.p','OA SA<br>15%',1)}${th('sf','oa_vf.p','OA VF<br>15%',1)}${th('sf','oa_growth.p','OA growth<br>15%',1)}${th('sf','result','Result',1)}${th('sf','proses','Proses',1)}${th('sf','kpi','KPI',1)}${th('sf','insentif','Insentif',1)}</tr></thead><tbody>${rows||'<tr><td colspan="11" class="empty">Tidak ada SF</td></tr>'}</tbody></table></div>
-  <p class="note">Result = ST SA + ST VF + Omzet (55%). Proses = OA SA 5 trx + OA VF 10 trx + OA growth omzet (45%). Capaian tiap parameter dibatasi 100%.${low?` KPI terendah: ${esc(low.nama)} (${P(low.kpi)}).`:''}</p></div>`};
+  <div class="card"><h2>KPI per SF<small>angka kecil = %RR; klik judul kolom untuk mengurutkan, arahkan kursor ke sel untuk realisasi / target</small></h2><div class="scroll"><table><thead><tr>${th('sf','nama','Nama SF')}${th('sf','st_sa.p','ST SA<br>20%',1)}${th('sf','st_vf.p','ST VF<br>20%',1)}${th('sf','omzet.p','Omzet<br>15%',1)}${th('sf','oa_sa.p','OA SA<br>15%',1)}${th('sf','oa_vf.p','OA VF<br>15%',1)}${th('sf','oa_growth.p','OA growth<br>15%',1)}${th('sf','result','Result',1)}${th('sf','proses','Proses',1)}${th('sf','kpi','KPI',1)}${th('sf','proj','KPI<br>RR',1)}${th('sf','insentif','Insentif',1)}</tr></thead><tbody>${rows||'<tr><td colspan="12" class="empty">Tidak ada SF</td></tr>'}</tbody></table></div>
+  <p class="note">Result = ST SA + ST VF + Omzet (55%). Proses = OA SA 5 trx + OA VF 10 trx + OA growth omzet (45%). Capaian tiap parameter dibatasi 100%. %RR = proyeksi capaian akhir bulan dengan laju saat ini; KPI RR = proyeksi KPI akhir bulan.${low?` KPI terendah: ${esc(low.nama)} (${P(low.kpi)}).`:''}</p></div>`};
 },
 'kpi-ds'(){
   const tab=st.tab.ds,list=filt(DB.ds).filter(r=>tab==='TL'?r.tim==='TL DS':r.tim!=='TL DS');
   const B=DB.ds_bobot,PR=[['visit','Visit'],['so_sa','SO SA'],['so_vf','SO VF'],['renewal','Renewal'],['indihome','IndiHome'],['orbit','Orbit'],['halo','Kartu Halo'],['soundbox','SoundBox']];
   const get=(r,k)=>k==='nama'||k==='tim'?r[k]:k==='total'?r.total:r[k].p;
   const fa=(o,k)=>k==='renewal'?rp(o.a)+' / '+rp(o.t):fmt(o.a)+' / '+fmt(o.t);
-  const rows=sorted(list,'ds',get).map(r=>`<tr class="kr ${kc(r.kabupaten)}"><td><b>${esc(r.nama)}</b><small>${kt(r.kabupaten)}${esc(r.tim)}</small></td>${PR.map(([k])=>hc(r[k].p,fa(r[k],k))).join('')}<td class="n"><b>${P(r.total)}</b></td><td class="n">${rp(insentifTier(r.total))}</td></tr>`).join('');
+  const rows=sorted(list,'ds',get).map(r=>`<tr class="kr ${kc(r.kabupaten)}"><td><b>${esc(r.nama)}</b><small>${kt(r.kabupaten)}${esc(r.tim)}</small></td>${PR.map(([k])=>hcr(r[k],fa(r[k],k))).join('')}<td class="n" data-v="${r.total}"><b>${P(r.total)}</b></td><td class="n h-${cls(projDS(r))}" data-v="${projDS(r)}">${P(projDS(r))}</td><td class="n">${rp(insentifTier(r.total))}</td></tr>`).join('');
   const avg=list.length?list.reduce((a,r)=>a+r.total,0)/list.length:0,soT=list.reduce((a,r)=>a+r.so_sa.a,0),soTg=list.reduce((a,r)=>a+r.so_sa.t,0);
   return{title:`Capaian KPI ${tab==='TL'?'TL DS':'DS'} rata-rata ${P(avg)}, SO SA ${P(soT/soTg)} dari target`,html:`
   <div class="tabs"><button data-t="ds:DS" class="${tab==='DS'?'on':''}">DS (Community & Site)</button><button data-t="ds:TL" class="${tab==='TL'?'on':''}">TL DS</button></div>
   <div class="kpis"><div class="kpi"><span>Jumlah ${tab==='TL'?'TL':'DS'}</span><strong>${list.length}</strong></div><div class="kpi k-${cls(avg)}"><span>KPI rata-rata</span><strong>${P(avg)}</strong></div><div class="kpi"><span>SO SA</span><strong>${fmt(soT)}</strong><em>target ${fmt(soTg)}</em></div><div class="kpi"><span>Visit site/sekolah</span><strong>${fmt(list.reduce((a,r)=>a+r.visit.a,0))}</strong><em>target ${fmt(list.reduce((a,r)=>a+r.visit.t,0))}</em></div><div class="kpi k-bad"><span>Di bawah 65%</span><strong>${list.filter(r=>r.total<.65).length}</strong><em>belum masuk insentif</em></div></div>
-  <div class="card"><h2>KPI per orang<small>bobot di bawah nama kolom</small></h2><div class="scroll"><table><thead><tr>${th('ds','nama','Nama')}${PR.map(([k,l])=>th('ds',k,`${l}<br>${pc(B[k])}%`,1)).join('')}${th('ds','total','Total',1)}<th class="n">Insentif</th></tr></thead><tbody>${rows||'<tr><td colspan="11" class="empty">Tidak ada data</td></tr>'}</tbody></table></div>
+  <div class="card"><h2>KPI per orang<small>bobot di bawah nama kolom, angka kecil = %RR; klik judul kolom untuk mengurutkan</small></h2><div class="scroll"><table><thead><tr>${th('ds','nama','Nama')}${PR.map(([k,l])=>th('ds',k,`${l}<br>${pc(B[k])}%`,1)).join('')}${th('ds','total','Total',1)}${th('ds','proj','Total<br>RR',1)}<th class="n">Insentif</th></tr></thead><tbody>${rows||'<tr><td colspan="12" class="empty">Tidak ada data</td></tr>'}</tbody></table></div>
   <p class="note">Target per DS per bulan: visit 2 site/hari, SO SA 250 pcs, SO VF 100 pcs, renewal Rp1 jt, IndiHome 1 PS, Orbit 3 unit, Kartu Halo 1, SoundBox 1. Insentif: 65%–80,99% Rp100 rb, 81%–94,99% Rp200 rb, ≥95% Rp300 rb.</p></div>`};
 },
 'harian-sf'(){
@@ -506,27 +534,27 @@ fundamental(){
   const list=filt(DB.harian_sf);
   const cell=(v,t,wd)=>{if(wd==='Minggu'&&!v)return'<td class="d cx"></td>';const c=!v?'c0':!t?'c3':v>=t?'c3':v>=t*.5?'c2':'c1';return`<td class="d ${c}" title="${esc(wd)}: ${fmt(v)} / target ${fmt(t)}">${v||''}</td>`};
   const rows=list.map(r=>{const s=m==='sa'?r.sa:(r.vf||[]),tg=m==='sa'?r.target_harian:r.vf_target_harian,tot=m==='sa'?r.sa_total:r.vf_total,tt=m==='sa'?r.sa_target:r.vf_target;
-    return`<tr class="kr ${kc(r.kabupaten)}"><td class="nm"><b>${esc(r.nama)}</b> ${kt(r.kabupaten)}</td>${s.slice(0,N).map((v,i)=>cell(v,tg[H[i]]||0,H[i])).join('')}<td class="tt">${fmt(tot)}</td><td class="tt"><span class="pill p-${cls(tot/tt)}">${P(tot/tt)}</span></td></tr>`}).join('');
+    return`<tr class="kr ${kc(r.kabupaten)}"><td class="nm"><b>${esc(r.nama)}</b> ${kt(r.kabupaten)}</td>${s.slice(0,N).map((v,i)=>cell(v,tg[H[i]]||0,H[i])).join('')}<td class="tt">${fmt(tot)}</td><td class="tt" data-v="${tt?tot/tt:''}"><span class="pill p-${cls(tot/tt)}">${P(tot/tt)}</span></td><td class="tt" data-v="${rrOf(tot,tt)??''}">${P(rrOf(tot,tt))}</td></tr>`}).join('');
   const zero=list.filter(r=>{const s=m==='sa'?r.sa:(r.vf||[]);let z=0;for(let i=N-1;i>=0&&z<3;i--){if(H[i]==='Minggu')continue;if(s[i])break;z++}return z>=3});
   const last=N-1;let li=last;while(li>0&&H[li]==='Minggu')li--;
   const hit=list.filter(r=>{const s=m==='sa'?r.sa:(r.vf||[]),t=(m==='sa'?r.target_harian:r.vf_target_harian)[H[li]]||0;return s[li]>=t&&t>0}).length;
   return{title:`${hit} dari ${list.length} SF capai target harian ${m==='sa'?'ST SA':'ST VF'} pada tanggal ${li+1}`,html:`
   <div class="tabs"><button data-t="hsf:sa" class="${m==='sa'?'on':''}">ST SA</button><button data-t="hsf:vf" class="${m==='vf'?'on':''}">ST VF</button></div>
   ${zero.length?`<div class="card"><h2>Tanpa penjualan 3 hari kerja terakhir</h2><div class="alert">${zero.map(r=>`<div><span>${kd(r.kabupaten)}<b>${esc(r.nama)}</b> ${kt(r.kabupaten)}</span><span class="pill p-bad">Perlu dicek</span></div>`).join('')}</div></div>`:''}
-  <div class="card"><h2>${m==='sa'?'ST SA':'ST VF'} harian per SF<small>iDSR, tanggal 1–${N}</small></h2><div class="scroll"><table class="heat"><thead><tr><th></th>${H.slice(0,N).map((h,i)=>`<th class="${h==='Minggu'?'we':''}" title="${esc(h)}">${i+1}<br>${esc(h.slice(0,2))}</th>`).join('')}<th>Total</th><th>%</th></tr></thead><tbody>${rows||'<tr><td class="empty">Tidak ada SF</td></tr>'}</tbody></table></div>
-  <div class="legend"><span><i class="c0"></i>Tidak ada penjualan</span><span><i class="c1"></i>&lt;50% target harian</span><span><i class="c2"></i>50%–99%</span><span><i class="c3"></i>≥100%</span></div><p class="note">Target harian mengikuti hari PJP tiap SF (Senin–Sabtu). Total dan % dibanding target bulanan.</p></div>`};
+  <div class="card"><h2>${m==='sa'?'ST SA':'ST VF'} harian per SF<small>iDSR, tanggal 1–${N}</small></h2><div class="scroll"><table class="heat"><thead><tr><th>Nama</th>${H.slice(0,N).map((h,i)=>`<th class="${h==='Minggu'?'we':''}" title="${esc(h)}">${i+1}<br>${esc(h.slice(0,2))}</th>`).join('')}<th>Total</th><th>%</th><th>%RR</th></tr></thead><tbody>${rows||'<tr><td class="empty">Tidak ada SF</td></tr>'}</tbody></table></div>
+  <div class="legend"><span><i class="c0"></i>Tidak ada penjualan</span><span><i class="c1"></i>&lt;50% target harian</span><span><i class="c2"></i>50%–99%</span><span><i class="c3"></i>≥100%</span></div><p class="note">Target harian mengikuti hari PJP tiap SF (Senin–Sabtu). Total dan % dibanding target bulanan; %RR = proyeksi capaian akhir bulan.</p></div>`};
 },
 'harian-ds'(){
   const N=mtd(),H=DB.hari,f=st.tab.hds;
   const list=filt(DB.harian_ds).filter(r=>f==='all'||r.status===f);
-  const rows=list.map(r=>`<tr class="kr ${kc(r.kabupaten)}"><td class="nm"><b>${esc(r.nama)}</b> ${kt(r.kabupaten)}<span class="note">${esc(r.status)}</span></td>${r.sa.slice(0,N).map((v,i)=>{if(H[i]==='Minggu'&&!v)return'<td class="d cx"></td>';const t=r.target_harian||10,c=!v?'c0':v>=t?'c3':v>=t*.5?'c2':'c1';return`<td class="d ${c}" title="${esc(H[i])}: ${fmt(v)}">${v||''}</td>`}).join('')}<td class="tt">${fmt(r.total)}</td><td class="tt"><span class="pill p-${cls(r.total/r.target)}">${P(r.total/r.target)}</span></td></tr>`).join('');
-  const kab=(DB.harian_ds_kab||[]).filter(k=>k.wilayah!=='Lombok'&&(!st.kab||k.wilayah===st.kab)).map(k=>{const a=k.sa.reduce((x,y)=>x+y,0);return`<div class="row"><span>${kd(k.wilayah)}${esc(kshort(k.wilayah))}</span>${bar(a/k.target)}<b>${P(a/k.target)}</b></div>`}).join('');
+  const rows=list.map(r=>`<tr class="kr ${kc(r.kabupaten)}"><td class="nm"><b>${esc(r.nama)}</b> ${kt(r.kabupaten)}<span class="note">${esc(r.status)}</span></td>${r.sa.slice(0,N).map((v,i)=>{if(H[i]==='Minggu'&&!v)return'<td class="d cx"></td>';const t=r.target_harian||10,c=!v?'c0':v>=t?'c3':v>=t*.5?'c2':'c1';return`<td class="d ${c}" title="${esc(H[i])}: ${fmt(v)}">${v||''}</td>`}).join('')}<td class="tt">${fmt(r.total)}</td><td class="tt" data-v="${r.target?r.total/r.target:''}"><span class="pill p-${cls(r.total/r.target)}">${P(r.total/r.target)}</span></td><td class="tt" data-v="${rrOf(r.total,r.target)??''}">${P(rrOf(r.total,r.target))}</td></tr>`).join('');
+  const kab=(DB.harian_ds_kab||[]).filter(k=>k.wilayah!=='Lombok'&&(!st.kab||k.wilayah===st.kab)).map(k=>{const a=k.sa.reduce((x,y)=>x+y,0);return`<div class="row"><span>${kd(k.wilayah)}${esc(kshort(k.wilayah))}</span>${bar(a/k.target)}<b title="RR ${P(rrOf(a,k.target))}">${P(a/k.target)}</b></div>`}).join('');
   const tot=list.reduce((a,r)=>a+r.total,0),tg=list.reduce((a,r)=>a+r.target,0);
   return{title:`${list.length} DS jual ${fmt(tot)} perdana, ${P(tot/tg)} dari target`,html:`
   <div class="tabs"><button data-t="hds:all" class="${f==='all'?'on':''}">Semua</button><button data-t="hds:Existing" class="${f==='Existing'?'on':''}">Existing</button><button data-t="hds:Project" class="${f==='Project'?'on':''}">Project</button></div>
   <div class="grid2 g32"><div class="card"><h2>Capaian SA DS per kabupaten<small>iDSR</small></h2><div class="rows">${kab||'<div class="empty">Tidak ada data</div>'}</div></div>
   <div class="card"><h2>Belum capai 50% target</h2><div class="alert">${list.filter(r=>r.total/r.target<.5).sort((a,b)=>a.total/a.target-b.total/b.target).slice(0,6).map(r=>`<div><span>${kd(r.kabupaten)}<b>${esc(r.nama)}</b> ${kt(r.kabupaten)}</span>${pill(r.total/r.target)}</div>`).join('')||'<div class="empty">Tidak ada</div>'}</div></div></div>
-  <div class="card"><h2>SA harian per DS<small>iDSR, target ${fmt(list[0]?.target_harian||10)}/hari</small></h2><div class="scroll"><table class="heat"><thead><tr><th></th>${H.slice(0,N).map((h,i)=>`<th class="${h==='Minggu'?'we':''}">${i+1}<br>${esc(h.slice(0,2))}</th>`).join('')}<th>Total</th><th>%</th></tr></thead><tbody>${rows||'<tr><td class="empty">Tidak ada DS</td></tr>'}</tbody></table></div>
+  <div class="card"><h2>SA harian per DS<small>iDSR, target ${fmt(list[0]?.target_harian||10)}/hari</small></h2><div class="scroll"><table class="heat"><thead><tr><th>Nama</th>${H.slice(0,N).map((h,i)=>`<th class="${h==='Minggu'?'we':''}">${i+1}<br>${esc(h.slice(0,2))}</th>`).join('')}<th>Total</th><th>%</th><th>%RR</th></tr></thead><tbody>${rows||'<tr><td class="empty">Tidak ada DS</td></tr>'}</tbody></table></div>
   <div class="legend"><span><i class="c0"></i>Tidak ada penjualan</span><span><i class="c1"></i>&lt;50% target harian</span><span><i class="c2"></i>50%–99%</span><span><i class="c3"></i>≥100%</span></div></div>`};
 },
 pjp(){
@@ -544,11 +572,70 @@ pjp(){
 },
 peringkat(){
   const sf=filt(DB.sf).sort((a,b)=>b.kpi-a.kpi),ds=filt(DB.ds).filter(r=>r.tim!=='TL DS').sort((a,b)=>b.total-a.total);
-  const t=(l,v,s)=>`<div class="scroll"><table><thead><tr><th class="n">#</th><th>Nama</th><th class="n">${s}</th><th class="n">Skor</th></tr></thead><tbody>${l.map((r,i)=>`<tr class="kr ${kc(r.kabupaten)}"><td class="n">${i+1}</td><td><b>${esc(r.nama)}</b><small>${kt(r.kabupaten)}</small></td><td class="n">${v(r)}</td><td class="n">${pill(r.kpi??r.total)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Tidak ada data</td></tr>'}</tbody></table></div>`;
+  const t=(l,v,s)=>`<div class="scroll"><table><thead><tr><th class="n">#</th><th>Nama</th><th class="n">${s}</th><th class="n">Skor</th><th class="n">Proyeksi RR</th></tr></thead><tbody>${l.map((r,i)=>`<tr class="kr ${kc(r.kabupaten)}"><td class="n">${i+1}</td><td><b>${esc(r.nama)}</b><small>${kt(r.kabupaten)}</small></td><td class="n">${v(r)}</td><td class="n" data-v="${r.kpi??r.total}">${pill(r.kpi??r.total)}</td><td class="n" data-v="${r.kpi!=null?projSF(r):projDS(r)}">${P(r.kpi!=null?projSF(r):projDS(r))}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Tidak ada data</td></tr>'}</tbody></table></div>`;
   const kab=DB.kabupaten.filter(k=>!st.kab||k===st.kab).map(k=>{const s=DB.sf.filter(r=>r.kabupaten===k),d=DB.ds.filter(r=>r.kabupaten===k&&r.tim!=='TL DS');return{k,s:s.length?s.reduce((a,r)=>a+r.kpi,0)/s.length:null,d:d.length?d.reduce((a,r)=>a+r.total,0)/d.length:null}});
   return{title:sf[0]&&ds[0]?`${sf[0].nama} (SF) dan ${ds[0].nama} (DS) teratas bulan ini`:'Peringkat',html:`
   <div class="card"><h2>Rata-rata KPI per kabupaten</h2><div class="scroll"><table><thead><tr><th>Kabupaten</th><th class="n">KPI SF</th><th class="n">KPI DS</th></tr></thead><tbody>${kab.map(x=>`<tr class="kr ${kc(x.k)}"><td>${kd(x.k)}${esc(x.k)}</td>${hc(x.s)}${hc(x.d)}</tr>`).join('')}</tbody></table></div></div>
   <div class="grid2"><div class="card"><h2>Peringkat SF<small>KPI final</small></h2>${t(sf,r=>rp(r.insentif),'Insentif')}</div><div class="card"><h2>Peringkat DS<small>total capaian KPI</small></h2>${t(ds,r=>esc(r.tim),'Tim')}</div></div>`};
+},
+coaching(){
+  const tab=st.tab.coach,isSF=tab==='sf',now=new Date(),ym=now.toISOString().slice(0,7);
+  const notes=(DB.coaching||[]);
+  const P_=isSF?SFP.map(([k,l,w])=>[k,l,w]):DSP.map(([k,l])=>[k,l.replace(' (Rp)',''),DB.ds_bobot[k]||0]);
+  const unit=k=>k==='omzet'||k==='renewal'?'rp':/^oa_/.test(k)?'outlet':k==='visit'?'kunjungan':/^so_|^st_/.test(k)?'pcs':'unit';
+  const gapTxt=(o,k)=>{const g=Math.max(0,(o.t||0)-(o.a||0));if(!g)return'tercapai';return'kurang '+(unit(k)==='rp'?rp(g):fmt(g)+' '+unit(k))};
+  const tiers=isSF?[.65,.8,.95]:[.65,.81,.95],pay=[100000,200000,300000];
+  const list=filt(isSF?DB.sf:DB.ds).map(r=>{
+    const score=isSF?r.kpi:r.total,proj=isSF?projSF(r):projDS(r);
+    const i=tiers.findIndex(x=>score<x),next=i<0?null:{need:tiers[i]-score,pay:pay[i]};
+    const weak=P_.filter(([k])=>r[k]&&r[k].t).map(([k,l,w])=>({k,l,w,p:r[k].t?r[k].a/r[k].t:1,o:r[k]})).filter(x=>x.p<1).sort((a,b)=>(a.p-b.p)||(b.w-a.w)).slice(0,2);
+    const h=(isSF?DB.harian_sf:DB.harian_ds).find(x=>x.nama.toLowerCase()===r.nama.toLowerCase());
+    let zero=null;if(h){zero=0;let c=0;for(let d=mtd()-1;d>=0&&c<6;d--){if(DB.hari[d]==='Minggu')continue;c++;if(!h.sa[d])zero++}}
+    const my=notes.filter(n=>n.tipe===tab&&n.nama===r.nama).sort((a,b)=>b.tgl.localeCompare(a.tgl));
+    const status=score<.65?'Prioritas':score<.8?'Dorong':'Aman';
+    return{r,score,proj,next,weak,zero,my,status};
+  });
+  const sel=list.find(x=>x.r.nama===st.coachSel)||null;
+  const cnt=s=>list.filter(x=>x.status===s).length;
+  const done=list.filter(x=>x.my.some(n=>n.tgl.startsWith(ym))).length;
+  const stp=s=>`<span class="pill ${s==='Prioritas'?'p-bad':s==='Dorong'?'p-warn':'p-ok'}">${s}</span>`;
+  const rows=list.sort((a,b)=>a.score-b.score).map(x=>`<tr class="kr ${kc(x.r.kabupaten)}${sel&&sel.r.nama===x.r.nama?' selrow':''}">
+    <td><b>${esc(x.r.nama)}</b><small>${kt(x.r.kabupaten)}${isSF?'':esc(x.r.tim)}</small></td>
+    <td class="n" data-v="${x.score}"><b>${P(x.score)}</b></td>
+    <td class="n" data-v="${x.proj}">${P(x.proj)}</td>
+    <td data-v="${['Prioritas','Dorong','Aman'].indexOf(x.status)}">${stp(x.status)}</td>
+    <td data-v="${x.next?x.next.need:99}">${x.next?`+${Math.ceil(x.next.need*100)} poin <small>untuk ${rp(x.next.pay)}</small>`:'<span class="note">sudah tertinggi</span>'}</td>
+    <td data-v="${x.weak[0]?x.weak[0].p:2}">${x.weak.map(w=>`<div class="wk"><b>${esc(w.l)}</b> ${P(w.p)} <small>${esc(gapTxt(w.o,w.k))}</small></div>`).join('')||'<span class="note">semua tercapai</span>'}</td>
+    <td class="n" data-v="${x.zero??-1}">${x.zero==null?'–':x.zero?`<span class="pill ${x.zero>=3?'p-bad':'p-warn'}">${x.zero} hari</span>`:'0'}</td>
+    <td data-v="${x.my[0]?x.my[0].tgl:''}">${x.my[0]?`${esc(tglPendek(x.my[0].tgl))}<small>${esc(x.my[0].status||'')}</small>`:'<span class="note">Belum</span>'}</td>
+    <td><button class="mini-btn" data-coach="${esc(x.r.nama)}">${sel&&sel.r.nama===x.r.nama?'Tutup':'Detail'}</button></td></tr>`).join('');
+  let detail='';
+  if(sel){const r=sel.r;
+    const prm=P_.filter(([k])=>r[k]).map(([k,l,w])=>{const o=r[k],p=o.t?o.a/o.t:null,rr=rrOf(o.a,o.t);return`<tr><td><b>${esc(l)}</b><small>bobot ${pc(w)}%</small></td><td class="n" data-v="${p??''}">${P(p)}</td><td class="n" data-v="${rr??''}">${P(rr)}</td><td class="n">${unit(k)==='rp'?rp(o.a):fmt(o.a)}</td><td class="n">${unit(k)==='rp'?rp(o.t):fmt(o.t)}</td><td>${esc(gapTxt(o,k))}</td><td class="hint">${p!=null&&p<1?esc(HINT[k]||''):''}</td></tr>`}).join('');
+    const hist=sel.my.map(n=>`<div class="note-it"><div class="nh"><b>${esc(tglPendek(n.tgl))}</b> <span class="pill ${n.status==='Selesai'?'p-ok':n.status==='Follow-up'?'p-warn':'p-mut'}">${esc(n.status||'Rencana')}</span>${n.followup?` <span class="note">follow-up ${esc(tglPendek(n.followup))}</span>`:''}${ROLE==='admin'?`<span class="nact"><button class="mini-btn" data-cdone="${esc(n.id)}">${n.status==='Selesai'?'Buka lagi':'Tandai selesai'}</button><button class="mini-btn" data-cdel="${esc(n.id)}">Hapus</button></span>`:''}</div><p><b>Temuan:</b> ${esc(n.temuan)}</p>${n.komitmen?`<p><b>Komitmen:</b> ${esc(n.komitmen)}</p>`:''}</div>`).join('')||'<div class="empty">Belum ada catatan coaching.</div>';
+    const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+    const form=ROLE==='admin'?`<form id="cForm" class="cform"><div class="cf2"><label>Tanggal coaching<input type="date" id="cTgl" value="${today}" required></label><label>Follow-up<input type="date" id="cFu"></label></div>
+      <label>Temuan / topik<textarea id="cTem" rows="2" required placeholder="Contoh: OA SA rendah, banyak outlet PJP belum order SA">${esc(sel.weak.map(w=>w.l+' '+P(w.p)+' ('+gapTxt(w.o,w.k)+')').join('; '))}</textarea></label>
+      <label>Komitmen / rencana aksi<textarea id="cKom" rows="2" placeholder="Contoh: kunjungi 10 outlet PJP Selasa–Kamis, target 5 trx SA per outlet"></textarea></label>
+      <div class="filters"><button class="pri" type="submit">Simpan catatan coaching</button><span id="cMsg" class="note" style="margin:0"></span></div></form>`:'';
+    detail=`<div class="card" id="cDetail"><h2>${kd(r.kabupaten)}${esc(r.nama)}<small>${kt(r.kabupaten)}${isSF?'SF':esc(r.tim)} · KPI ${P(sel.score)} · proyeksi RR ${P(sel.proj)}</small></h2>
+      <div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Capaian</th><th class="n">RR</th><th class="n">Realisasi</th><th class="n">Target</th><th>Gap</th><th>Saran fokus</th></tr></thead><tbody>${prm}</tbody></table></div>
+      ${sel.zero!=null?`<p class="note">Hari tanpa penjualan SA dalam 6 hari kerja terakhir: <b>${sel.zero}</b>.</p>`:''}
+      <div class="grid2" style="margin-top:12px"><div><h2>Riwayat coaching</h2><div class="nlist">${hist}</div></div><div>${form?'<h2>Catat coaching baru</h2>'+form:'<p class="note">Catatan coaching hanya bisa ditambah oleh Admin.</p>'}</div></div></div>`;}
+  return{title:`${cnt('Prioritas')} ${isSF?'SF':'DS'} prioritas coaching, ${done} dari ${list.length} sudah dicoaching bulan ini`,html:`
+  <div class="tabs"><button data-t="coach:sf" class="${isSF?'on':''}">Sales Force (SF)</button><button data-t="coach:ds" class="${!isSF?'on':''}">Direct Sales (DS)</button></div>
+  <div class="kpis"><div class="kpi k-bad"><span>Prioritas</span><strong>${cnt('Prioritas')}</strong><em>KPI di bawah 65%</em></div><div class="kpi k-warn"><span>Perlu dorongan</span><strong>${cnt('Dorong')}</strong><em>KPI 65% s.d. &lt;80%</em></div><div class="kpi k-ok"><span>Aman</span><strong>${cnt('Aman')}</strong><em>KPI 80% ke atas</em></div><div class="kpi"><span>Sudah dicoaching</span><strong>${done}/${list.length}</strong><em>bulan ${esc(now.toLocaleDateString('id-ID',{month:'long'}))}</em></div></div>
+  ${detail}
+  <div class="card"><h2>Daftar coaching ${isSF?'SF':'DS'}<small>urut dari KPI terendah, klik judul kolom untuk mengurutkan</small></h2><div class="scroll"><table><thead><tr><th>Nama</th><th class="n">KPI</th><th class="n">Proyeksi RR</th><th>Status</th><th>Ke insentif berikutnya</th><th>Fokus (2 terlemah)</th><th class="n">Hari kosong</th><th>Coaching terakhir</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="9" class="empty">Tidak ada data</td></tr>'}</tbody></table></div>
+  <p class="note">Proyeksi RR = perkiraan KPI akhir bulan bila laju saat ini berlanjut. Hari kosong = hari tanpa penjualan SA dalam 6 hari kerja terakhir.</p></div>`,
+  after(){
+    const f=document.getElementById('cForm');if(f)f.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('cMsg');
+      const n={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),tipe:tab,nama:sel.r.nama,kabupaten:sel.r.kabupaten,tgl:document.getElementById('cTgl').value,followup:document.getElementById('cFu').value||'',temuan:document.getElementById('cTem').value.trim(),komitmen:document.getElementById('cKom').value.trim(),status:document.getElementById('cFu').value?'Follow-up':'Rencana',at:new Date().toISOString()};
+      if(!n.tgl||!n.temuan){m.className='err-msg';m.textContent='Isi tanggal dan temuan.';return}
+      const nd=clone(DB);nd.coaching=[...(nd.coaching||[]),n];m.className='note';m.textContent='Menyimpan…';
+      try{await save(nd,'Coaching '+n.nama);DB=nd;render();setTimeout(()=>document.getElementById('cDetail')?.scrollIntoView({block:'start'}),0)}catch(er){m.className='err-msg';m.textContent=errMsg(er)}};
+    const det=document.getElementById('cDetail');if(det&&st.coachScroll){st.coachScroll=false;det.scrollIntoView({block:'start'})}
+  }};
 },
 data(){
   return{title:'Update data dari file scorecard',html:`
@@ -565,7 +652,7 @@ data(){
     const load=f=>{if(!f)return;msg.className='';msg.textContent='Membaca '+f.name+'…';
       if(!window.XLSX){msg.className='err-msg';msg.textContent='Pembaca Excel belum termuat. Periksa koneksi internet lalu coba lagi.';return}
       const rd=new FileReader();rd.onprogress=e=>{if(e.lengthComputable)msg.textContent=`Membaca ${f.name}… ${Math.round(e.loaded/e.total*100)}%`};
-      rd.onload=()=>{setTimeout(async()=>{let o;try{const wb=XLSX.read(new Uint8Array(rd.result),{type:'array'});o=extractScorecard(XLSX,wb)}catch(e){msg.className='err-msg';msg.textContent='Gagal membaca file: '+e.message;return}
+      rd.onload=()=>{setTimeout(async()=>{let o;try{const wb=XLSX.read(new Uint8Array(rd.result),{type:'array'});o=extractScorecard(XLSX,wb);if(DB.coaching&&DB.coaching.length)o.coaching=DB.coaching}catch(e){msg.className='err-msg';msg.textContent='Gagal membaca file: '+e.message;return}
         msg.textContent='Menyimpan untuk semua pengguna…';
         try{await save(o,'Upload '+f.name);msg.className='ok-msg';msg.textContent=`Tersimpan: data per ${o.tanggal}, ${o.sf.length} SF, ${o.harian_ds.length} DS. Semua pengguna sudah melihat data ini.`}catch(e){msg.className='err-msg';msg.textContent=errMsg(e)}},20)};
       rd.onerror=()=>{msg.className='err-msg';msg.textContent='File tidak bisa dibaca.'};rd.readAsArrayBuffer(f)};
@@ -620,7 +707,7 @@ function logCard(){return`<div class="card"><h2>Riwayat perubahan</h2><div class
 const BYN={};
 async function resolveNames(ids){if(!USER||!ids.length)return;try{const ps=await USER.profiles(ids);ids.forEach(i=>BYN[i]=ps[i]?.name||'Admin');document.querySelectorAll('[data-by]').forEach(s=>s.textContent=BYN[s.dataset.by]||'');setUpd()}catch(e){}}
 
-const LBL={fundamental:'Ringkasan · Fundamental','kpi-sf':'Sales Force · KPI SF','harian-sf':'Sales Force · Harian',pjp:'Sales Force · Outlet PJP','kpi-ds':'Direct Sales · KPI DS','harian-ds':'Direct Sales · Harian',peringkat:'Peringkat',data:'Admin · Update data',edit:'Admin · Edit data'};
+const LBL={fundamental:'Ringkasan · Fundamental','kpi-sf':'Sales Force · KPI SF','harian-sf':'Sales Force · Harian',pjp:'Sales Force · Outlet PJP','kpi-ds':'Direct Sales · KPI DS','harian-ds':'Direct Sales · Harian',peringkat:'Peringkat',coaching:'Lainnya · Coaching SF & DS',data:'Admin · Update data',edit:'Admin · Edit data'};
 const ADMIN_VIEWS=['data','edit'];
 function setUpd(){
   let t=`Data iDSR s.d. ${DB.tanggal||'-'} (hari ke-${mtd()})`;
@@ -635,15 +722,54 @@ function render(){
   const kb=document.getElementById('kabbar');kb.hidden=ADMIN_VIEWS.includes(v);
   kb.innerHTML=`<button data-kab="" class="${st.kab?'':'on'}">Semua</button>`+DB.kabupaten.map(k=>`<button data-kab="${esc(k)}" class="${kc(k)} ${st.kab===k?'on':''}" aria-pressed="${st.kab===k}">${kd(k)}${esc(kshort(k))}</button>`).join('');
   V.innerHTML=out.html;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  setupSort();
   out.after&&out.after();
+}
+function cellVal(td){
+  if(!td)return null;
+  if(td.dataset.v!==undefined){if(td.dataset.v==='')return null;const n=Number(td.dataset.v);return isNaN(n)?td.dataset.v.toLowerCase():n}
+  const f=td.firstChild;let t=(f?f.textContent:td.textContent).trim();
+  if(td.classList.contains('d'))return t===''?(td.classList.contains('cx')?null:0):Number(t.replace(/\./g,''));
+  if(t===''||t==='–')return null;
+  const m=t.match(/^(-?)(?:Rp)?\s?([\d.]+(?:,\d+)?)\s*(%|jt|M)?$/);
+  if(m){let n=Number(m[2].replace(/\./g,'').replace(',','.'));if(m[3]==='jt')n*=1e6;if(m[3]==='M')n*=1e9;return m[1]?-n:n}
+  return t.toLowerCase();
+}
+function sortTable(t,i,d){
+  const tb=t.tBodies[0];if(!tb)return;
+  const rows=[...tb.rows].filter(r=>!r.querySelector('.empty'));
+  const keyed=rows.map((r,k)=>({r,k,v:cellVal(r.cells[i])}));
+  keyed.sort((a,b)=>{if(a.v==null&&b.v==null)return a.k-b.k;if(a.v==null)return 1;if(b.v==null)return -1;
+    const c=typeof a.v==='number'&&typeof b.v==='number'?a.v-b.v:String(a.v).localeCompare(String(b.v),'id');return c*d||a.k-b.k});
+  keyed.forEach(x=>tb.appendChild(x.r));
+  const hr=t.tHead.rows[t.tHead.rows.length-1];[...hr.cells].forEach((c,ci)=>{if(ci===i)c.setAttribute('aria-sort',d>0?'ascending':'descending');else c.removeAttribute('aria-sort')});
+}
+function setupSort(){
+  V.querySelectorAll('table').forEach((t,ti)=>{
+    if(!t.tHead||!t.tBodies[0])return;
+    const key=st.view+':'+ti;t.dataset.sk=key;
+    const hr=t.tHead.rows[t.tHead.rows.length-1];
+    [...hr.cells].forEach(c=>{if(!c.textContent.trim())return;c.classList.add('sx');c.tabIndex=0;c.title='Klik untuk mengurutkan (terbaik/terendah)'});
+    const s=st.gs[key];if(s)sortTable(t,s.i,s.d);
+  });
+}
+function onSortClick(th){
+  const t=th.closest('table'),i=[...th.parentNode.cells].indexOf(th),key=t.dataset.sk,s=st.gs[key];
+  let d;if(s&&s.i===i)d=-s.d;else{const v=[...t.tBodies[0].rows].map(r=>cellVal(r.cells[i])).find(x=>x!=null);d=typeof v==='number'?-1:1}
+  st.gs[key]={i,d};sortTable(t,i,d);
 }
 function route(){DIRTY=false;st.view=(location.hash||'#fundamental').slice(1);if(ADMIN_VIEWS.includes(st.view)&&ROLE!=='admin'){location.hash='fundamental';return}render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 document.getElementById('kabbar').addEventListener('click',e=>{const b=e.target.closest('[data-kab]');if(!b||DIRTY)return;st.kab=b.dataset.kab;fKab.value=st.kab;try{localStorage.setItem('mon-idsr-f',JSON.stringify({kab:st.kab}))}catch(e){}render()});
 fKab.onchange=()=>{st.kab=fKab.value;try{localStorage.setItem('mon-idsr-f',JSON.stringify({kab:st.kab}))}catch(e){}if(!DIRTY)render()};
 fQ.oninput=()=>{st.q=fQ.value.trim().toLowerCase();if(!DIRTY)render()};
+V.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('th.sx')){e.preventDefault();onSortClick(e.target)}});
 V.addEventListener('click',e=>{
-  const h=e.target.closest('th[data-k]');if(h){const key=h.dataset.sk,k=h.dataset.k,s=st.sort[key];st.sort[key]={k,d:s&&s.k===k?-s.d:(k==='nama'||k==='tim'?1:-1)};render();return}
+  const h=e.target.closest('th.sx');if(h){onSortClick(h);return}
+  const cb=e.target.closest('[data-coach]');if(cb){if(DIRTY)return;st.coachSel=st.coachSel===cb.dataset.coach?null:cb.dataset.coach;st.coachScroll=!!st.coachSel;render();return}
+  const cd=e.target.closest('[data-cdone],[data-cdel]');if(cd&&ROLE==='admin'){const id=cd.dataset.cdone||cd.dataset.cdel;const nd=clone(DB);const n=(nd.coaching||[]).find(x=>x.id===id);if(!n)return;
+    if(cd.dataset.cdel){if(cd.dataset.armed!=='1'){cd.dataset.armed='1';cd.textContent='Yakin hapus?';return}nd.coaching=nd.coaching.filter(x=>x.id!==id)}else n.status=n.status==='Selesai'?'Rencana':'Selesai';
+    cd.disabled=true;save(nd,(cd.dataset.cdel?'Hapus coaching ':'Update coaching ')+n.nama).then(()=>{DB=nd;render()}).catch(er=>{cd.disabled=false;cd.textContent=errMsg(er)});return}
   const t=e.target.closest('[data-t]');if(t){if(DIRTY){confirmLeave();return}const[a,b]=t.dataset.t.split(':');st.tab[a]=b;render()}});
 
 // ---- sidebar mini
