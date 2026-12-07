@@ -15,7 +15,7 @@
    COLOUR white ground, near-black ink, Telkomsel red accent, charcoal sidebar; green/amber/red only for status
    TYPE Plus Jakarta Sans, weight contrast for figures
    LAYOUT sidebar + main; phone: top bar with scrolling menu, stacked panels, wide tables scroll */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#15171b,#eceef1);--mut:light-dark(#5d636d,#a1a7b0);--line:light-dark(#e3e5e9,#2a2d33);--panel:light-dark(#f6f7f9,#1a1c20);--side:light-dark(#ffffff,#0f1013);--side-ink:light-dark(#1f2328,#e9ebee);--side-mut:light-dark(#6b7078,#8d939b);--side-hover:light-dark(#f1f2f4,#ffffff14);--side-line:light-dark(#e3e5e9,#ffffff1f);--red:#e4002b;--k1:light-dark(#2563eb,#6ea2ff);--k2:light-dark(#7c3aed,#b59cff);--k3:light-dark(#0e7490,#2ec5dd);--k4:light-dark(#c2185b,#f47ab6);--k5:light-dark(#5b7c12,#a6d13f);--redsoft:light-dark(#fde8ec,#3a1219);--ok:light-dark(#127a43,#4cc787);--warn:light-dark(#a35d00,#f0a73a);--bad:light-dark(#c4001f,#ff6b81)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#15171b,#eceef1);--mut:light-dark(#5d636d,#a1a7b0);--line:light-dark(#e3e5e9,#2a2d33);--panel:light-dark(#f6f7f9,#1a1c20);--side:light-dark(#ffffff,#0f1013);--side-ink:light-dark(#1f2328,#e9ebee);--side-mut:light-dark(#6b7078,#8d939b);--side-hover:light-dark(#f1f2f4,#ffffff14);--side-line:light-dark(#e3e5e9,#ffffff1f);--red:#e4002b;--sea:light-dark(#e6f1f8,#0e1a24);--k1:light-dark(#2563eb,#6ea2ff);--k2:light-dark(#7c3aed,#b59cff);--k3:light-dark(#0e7490,#2ec5dd);--k4:light-dark(#c2185b,#f47ab6);--k5:light-dark(#5b7c12,#a6d13f);--redsoft:light-dark(#fde8ec,#3a1219);--ok:light-dark(#127a43,#4cc787);--warn:light-dark(#a35d00,#f0a73a);--bad:light-dark(#c4001f,#ff6b81)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -108,6 +108,50 @@ tr.coached>td{background:color-mix(in srgb,var(--ok) 8%,transparent)}
 #lb button{position:absolute;top:14px;right:14px}
 .addf{display:inline-flex;align-items:center;cursor:pointer;border:1px solid var(--line);background:var(--panel);font-weight:600}
 .addf input{position:absolute;opacity:0;width:1px;height:1px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:14px;align-items:start;margin-bottom:6px}
+.pgrid>.card{margin-bottom:0}
+.mapcard{padding:10px}
+.mapwrap{position:relative;aspect-ratio:1000/807;border-radius:10px;overflow:hidden;background:var(--sea)}
+.mapwrap>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.mapwrap>svg:active{cursor:grabbing}
+.mapctl{position:absolute;top:10px;right:10px;display:grid;gap:6px}
+.mapctl button{width:38px;height:38px;min-height:0;padding:0;font-size:18px;font-weight:700;background:var(--bg);box-shadow:0 1px 3px #0002}
+.mapctl button.on{background:var(--ink);color:var(--bg)}
+.mapctl button[data-pz=lbl]{font-size:13px}
+#pmap .kec{cursor:pointer}
+#pmap .kec:hover{fill-opacity:.55}
+#pmap .kl{fill:var(--mut);text-anchor:middle;paint-order:stroke;stroke:var(--sea);pointer-events:none;font-weight:600}
+#pmap .pin{cursor:pointer}
+#pmap .pin circle,#pmap .pin rect{fill:var(--kc);stroke:var(--bg);stroke-width:2;vector-effect:non-scaling-stroke}
+#pmap .pin.on circle,#pmap .pin.on rect{stroke:var(--ink);stroke-width:3}
+#pmap .pin:focus{outline:none}
+#pmap .pin:focus circle,#pmap .pin:focus rect{stroke:var(--red);stroke-width:3}
+#pmap .pn{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--bg);pointer-events:none}
+.lg-pin{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.ppanel h3{font-size:15px;margin:16px 0 6px}
+.ppanel h3 small{font-weight:500;color:var(--mut);font-size:12px;margin-left:6px}
+.pp-h{display:flex;align-items:center;gap:10px}
+.pp-h>div{flex:1;min-width:0}
+.pp-h b{font-size:17px}
+.pp-h .kd{background:var(--kc)}
+span.pin{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;background:var(--kc);border-radius:50%}
+span.pin.ds{border-radius:12px}
+span.pin svg{width:26px;height:26px}
+.pp-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.pp-k div{background:var(--panel);border-radius:8px;padding:8px 10px}
+.pp-k span{display:block;font-size:12px;color:var(--mut)}
+.pp-k b{font-size:20px}
+.row.pr .bar i{background:var(--kc)}
+.plist{display:grid;gap:4px}
+.pl{display:flex;align-items:center;gap:4px;justify-content:flex-start;text-align:left;min-height:38px;padding:6px 10px;font-weight:400;background:var(--bg)}
+.pl b{margin-right:auto}
+.atur{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.atur summary{cursor:pointer;font-weight:700;min-height:32px}
+.kchk{display:grid;gap:8px;max-height:340px;overflow:auto;margin:8px 0;padding-right:4px}
+.kchk fieldset{border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 8px}
+.kchk legend{font-weight:700;font-size:13px;padding:0 4px}
+.kchk label{font-size:13px;display:flex;gap:6px;align-items:center;min-height:28px}
+@media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .mini-btn{min-height:32px;padding:3px 10px;font-size:13px;border-radius:7px}
 tr.selrow>td{background:color-mix(in srgb,var(--kc,var(--red)) 8%,transparent)}
 .wk{white-space:nowrap;font-size:13px}.wk small{display:inline;margin-left:2px}
@@ -227,6 +271,7 @@ body.mini .rolechip button{padding:4px 8px}
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
 <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15.5 10 13.5 12l2 2"/></symbol>
 <symbol id="i-coach" viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v2.5L16 19h-3"/><path d="M6 9h7M6 12h4"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
 <symbol id="i-keluar" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></symbol>
 </defs></svg>
 <div id="login">
@@ -247,6 +292,7 @@ body.mini .rolechip button{padding:4px 8px}
   <nav id="nav">
     <div class="grp">Ringkasan</div>
     <a href="#fundamental" data-v="fundamental" title="Fundamental"><svg class="ic" aria-hidden="true"><use href="#i-pilar"/></svg><span class="lb">Fundamental</span></a>
+    <a href="#peta" data-v="peta" title="Peta wilayah SF & DS"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span class="lb">Peta wilayah</span></a>
     <div class="grp">Sales Force</div>
     <a href="#kpi-sf" data-v="kpi-sf" title="KPI SF"><svg class="ic" aria-hidden="true"><use href="#i-kunci"/></svg><span class="lb">KPI SF</span></a>
     <a href="#harian-sf" data-v="harian-sf" title="Harian SF"><svg class="ic" aria-hidden="true"><use href="#i-kalender"/></svg><span class="lb">Harian SF</span></a>
@@ -277,6 +323,7 @@ body.mini .rolechip button{padding:4px 8px}
 </main>
 </div>
 <div id="lb" hidden role="dialog" aria-label="Foto coaching"><button id="lbClose">Tutup</button><img id="lbImg" alt="Foto coaching"></div>
+<script type="application/json" id="geo">__GEO__</script>
 <script type="application/json" id="seed">__SEED__</script>
 <script>
 /*EXTRACT*/
@@ -295,7 +342,7 @@ const cls=x=>x==null?'':x>=1?'ok':x>=.8?'warn':'bad';
 const pill=x=>`<span class="pill p-${cls(x)||'mut'}">${P(x)}</span>`;
 const bar=x=>`<div class="bar"><i class="${cls(x)}" style="width:${Math.max(0,Math.min(100,pc(x)||0))}%"></i></div>`;
 const hc=(x,t)=>`<td class="n h-${cls(x)}" title="${t?esc(t):''}">${P(x)}</td>`;
-const st={view:'fundamental',kab:'',q:'',sort:{},tab:{ds:'DS',hsf:'sa',hds:'all',fund:'sa',ed:'sf',coach:'sf'},gs:{},coachSel:null,coachScroll:false,ed:{sf:0,ds:0,fu:0}};
+const st={view:'fundamental',kab:'',q:'',sort:{},tab:{ds:'DS',hsf:'sa',hds:'all',fund:'sa',ed:'sf',coach:'sf'},gs:{},coachSel:null,coachScroll:false,peta:{sel:null,kec:null,vb:null,vbKab:null,labels:true,edit:false},ed:{sf:0,ds:0,fu:0}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const kc=k=>{const i=DB.kabupaten.indexOf(k);return i<0?'':'k'+(i+1)};
 const kshort=k=>String(k||'').replace(/^Kota /,'');
@@ -383,6 +430,69 @@ function cumChart(svg,daily,target,label){
   if(svg._ro)svg._ro.disconnect();const ro=new ResizeObserver(draw);ro.observe(svg);svg._ro=ro;
 }
 
+// ---- peta wilayah
+const GEO=JSON.parse(document.getElementById('geo').textContent);
+const PERSON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="#fff"/><path d="M4.5 20.5c.6-4 3.7-6.6 7.5-6.6s6.9 2.6 7.5 6.6z" fill="#fff"/></svg>';
+const nk=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'');
+const KALIAS={suela:'suwela'};
+const KECI={};GEO.kec.forEach(k=>KECI[nk(k.n)]=k);
+const kecOf=n=>KECI[KALIAS[nk(n)]||nk(n)]||null;
+function petaPeople(){
+  const out=[],ov=DB.cakupan||{};
+  const apply=(o)=>{const a=ov[o.tipe+':'+o.nama];if(Array.isArray(a)&&a.length){const c=a.map(n=>({n,c:1,k:kecOf(n)})).filter(x=>x.k);if(c.length){o.cov=c;o.src='admin'}}return o};
+  DB.sf.forEach(r=>{const p=(DB.pjp||[]).find(x=>x.nama.toLowerCase()===r.nama.toLowerCase());const cov=p?Object.entries(p.kecamatan).map(([n,c])=>({n,c,k:kecOf(n)})).filter(x=>x.k):[];
+    out.push(apply({id:'sf:'+r.nama,tipe:'sf',nama:r.nama,kab:r.kabupaten,score:r.kpi,cov,src:cov.length?'pjp':'kab'}))});
+  const m=new Map();(DB.harian_ds||[]).forEach(h=>m.set(h.nama.toLowerCase(),{nama:h.nama,kab:h.kabupaten,tim:h.tim,score:h.target?h.total/h.target:null}));
+  (DB.ds||[]).forEach(d=>{const k=d.nama.toLowerCase(),e=m.get(k)||{nama:d.nama,kab:d.kabupaten};e.tim=d.tim;e.score=d.total;m.set(k,e)});
+  m.forEach(e=>out.push(apply({id:'ds:'+e.nama,tipe:'ds',nama:e.nama,kab:e.kab,tim:e.tim,score:e.score,cov:[],src:'kab'})));
+  out.forEach(o=>{if(o.src==='kab')o.cov=GEO.kec.filter(k=>k.kab===o.kab).map(k=>({n:k.n,c:1,k}))});
+  return out;
+}
+function kabCenter(kab){const ks=GEO.kec.filter(k=>k.kab===kab);let a=0,x=0,y=0;ks.forEach(k=>{const w=(k.b[2]-k.b[0])*(k.b[3]-k.b[1]);a+=w;x+=k.c[0]*w;y+=k.c[1]*w});return a?[x/a,y/a]:[GEO.w/2,GEO.h/2]}
+function boxOf(kab){const ks=GEO.kec.filter(k=>!kab||k.kab===kab);let b=[1e9,1e9,-1e9,-1e9];ks.forEach(k=>{b=[Math.min(b[0],k.b[0]),Math.min(b[1],k.b[1]),Math.max(b[2],k.b[2]),Math.max(b[3],k.b[3])]});const p=Math.max(b[2]-b[0],b[3]-b[1])*.06;return[b[0]-p,b[1]-p,b[2]-b[0]+2*p,b[3]-b[1]+2*p]}
+function drawPeta(show,ppl,covSF,sel,selK){
+  const svg=document.getElementById('pmap');if(!svg)return;const pt=st.peta;
+  const want=st.kab||'';if(!pt.vb||pt.vbKab!==want){pt.vb=boxOf(want);pt.vbKab=want}
+  const selCov=sel?new Map(sel.cov.map(c=>[c.k.n,c.c])):null,selMax=sel?Math.max(1,...sel.cov.map(c=>c.c)):1;
+  const q=st.q;
+  const draw=()=>{
+    const W=svg.clientWidth||800,[vx,vy,vw,vh]=pt.vb,sc=Math.max(vw/W,vh/(svg.clientHeight||600)),u=sc;
+    const ms=26*u;
+    let g=`<defs><pattern id="hatch" width="${6*u}" height="${6*u}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${2*u}" height="${6*u}" fill="var(--mut)" opacity=".35"/></pattern></defs><rect x="-2000" y="-2000" width="5000" height="5000" fill="var(--sea)"/>`;
+    GEO.kec.forEach(k=>{const c=`var(--k${DB.kabupaten.indexOf(k.kab)+1})`;let op,hl=false;
+      if(sel){const v=selCov.get(k.n);op=v?(sel.src==='pjp'?.3+.5*v/selMax:.55):.07;hl=!!v}else if(selK){op=k.n===selK.n?.75:.12;hl=k.n===selK.n}else op=st.kab&&k.kab!==st.kab?.08:.32;
+      g+=`<path class="kec" data-pkec="${esc(k.n)}" d="${k.d}" fill="${c}" fill-opacity="${op}" stroke="${hl?'var(--ink)':'var(--bg)'}" stroke-width="${(hl?1.6:.8)*u}"><title>${esc(k.n)} · ${esc(kshort(k.kab))}${covSF[k.n]?' · '+covSF[k.n]+' SF':' · belum ada SF'}</title></path>`;
+      if(!sel&&!selK&&!covSF[k.n]&&(!st.kab||k.kab===st.kab))g+=`<path d="${k.d}" fill="url(#hatch)" pointer-events="none"/>`});
+    if(vw<620||sel||selK)GEO.kec.forEach(k=>{if(st.kab&&k.kab!==st.kab&&!sel)return;if(sel&&!selCov.has(k.n))return;g+=`<text class="kl" x="${k.c[0]}" y="${k.c[1]}" style="font-size:${(11*u).toFixed(2)}px;stroke-width:${(3*u).toFixed(2)}px">${esc(k.n)}</text>`});
+    const groups=new Map();
+    show.forEach(p=>{let key,at;if(p.src==='kab'){key='kab:'+p.kab;at=kabCenter(p.kab)}else{const h=[...p.cov].sort((a,b)=>b.c-a.c)[0].k;key='kec:'+h.n;at=h.c}if(!groups.has(key))groups.set(key,{at,list:[]});groups.get(key).list.push(p)});
+    let mk='',lb='';
+    groups.forEach(({at,list})=>{list.sort((a,b)=>a.tipe.localeCompare(b.tipe)||a.nama.localeCompare(b.nama));list.forEach((p,i)=>{
+      const r=i?ms*.9*Math.sqrt(i):0,a=i*2.399,x=at[0]+r*Math.cos(a),y=at[1]+r*Math.sin(a);
+      const on=sel&&sel.id===p.id,dim=(sel&&!on)||(q&&!p.nama.toLowerCase().includes(q));const s=on?ms*1.3:ms;
+      const shape=p.tipe==='sf'?`<circle r="${s/2}" />`:`<rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" rx="${s*.28}"/>`;
+      mk+=`<g class="pin ${kc(p.kab)}${on?' on':''}" data-pid="${esc(p.id)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" opacity="${dim?.3:1}" tabindex="0" role="button" aria-label="${esc(p.nama)}"><title>${esc(p.nama)} · ${p.tipe.toUpperCase()} ${esc(kshort(p.kab))}${p.score!=null?' · '+P(p.score):''}</title>${shape}<svg x="${-s*.34}" y="${-s*.36}" width="${s*.68}" height="${s*.68}" viewBox="0 0 24 24">${PERSON.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
+      if((pt.labels&&(vw<620||show.length<=16)&&list.length<=4)||on)lb+=`<text class="pn" x="${(x+s*.62).toFixed(1)}" y="${(y+4*u).toFixed(1)}" style="font-size:${((on?13:11)*u).toFixed(2)}px;stroke-width:${(3.2*u).toFixed(2)}px">${esc(p.nama.split(' ').slice(0,2).join(' '))}</text>`;
+    })});
+    svg.setAttribute('viewBox',pt.vb.map(v=>v.toFixed(1)).join(' '));
+    svg.innerHTML=g+mk+lb;
+  };
+  if(svg._ro)svg._ro.disconnect();const ro=new ResizeObserver(draw);ro.observe(svg);svg._ro=ro;svg._draw=draw;draw();
+  // pan
+  let drag=null;
+  svg.onpointerdown=e=>{if(e.target.closest('.pin'))return;drag={x:e.clientX,y:e.clientY,vb:[...pt.vb],moved:false};svg.setPointerCapture(e.pointerId)};
+  svg.onpointermove=e=>{if(!drag)return;const k=pt.vb[2]/svg.clientWidth,dx=(e.clientX-drag.x),dy=(e.clientY-drag.y);if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(!drag.moved)return;pt.vb=[drag.vb[0]-dx*k,drag.vb[1]-dy*k,drag.vb[2],drag.vb[3]];svg.setAttribute('viewBox',pt.vb.join(' '))};
+  svg.onpointerup=e=>{const d=drag;drag=null;if(d&&d.moved){svg._draw();return}
+    const pin=e.target.closest('.pin');if(pin){petaPick(pin.dataset.pid);return}
+    const kp=e.target.closest('[data-pkec]');if(kp){pt.sel=null;pt.kec=pt.kec===kp.dataset.pkec?null:kp.dataset.pkec;render()}};
+  svg.onkeydown=e=>{const pin=e.target.closest&&e.target.closest('.pin');if(pin&&(e.key==='Enter'||e.key===' ')){e.preventDefault();petaPick(pin.dataset.pid)}};
+}
+function petaPick(id){const pt=st.peta;pt.kec=null;pt.sel=pt.sel===id?null:id;pt.edit=false;
+  if(pt.sel){const p=petaPeople().find(x=>x.id===pt.sel);if(p&&p.cov.length){let b=[1e9,1e9,-1e9,-1e9];p.cov.forEach(c=>{const k=c.k.b;b=[Math.min(b[0],k[0]),Math.min(b[1],k[1]),Math.max(b[2],k[2]),Math.max(b[3],k[3])]});
+    let w=Math.max(b[2]-b[0],240),h=Math.max(b[3]-b[1],240*807/1000);const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;w*=1.35;h*=1.35;if(w/h<1000/807)w=h*1000/807;else h=w*807/1000;pt.vb=[cx-w/2,cy-h/2,w,h];pt.vbKab=st.kab||''}}
+  else{pt.vb=boxOf(st.kab);pt.vbKab=st.kab||''}
+  render()}
+function petaZoom(f){const pt=st.peta,[x,y,w,h]=pt.vb,cx=x+w/2,cy=y+h/2,nw=Math.min(Math.max(w*f,60),GEO.w*1.4),nh=nw*h/w;pt.vb=[cx-nw/2,cy-nh/2,nw,nh];const s=document.getElementById('pmap');s&&s._draw&&s._draw()}
 const VIEWS={
 fundamental(){
   const W=st.kab||'Lombok',idx=W==='Lombok'?0:DB.kabupaten.indexOf(W)+1;
@@ -478,6 +588,47 @@ peringkat(){
   return{title:sf[0]&&ds[0]?`${sf[0].nama} (SF) dan ${ds[0].nama} (DS) teratas bulan ini`:'Peringkat',html:`
   <div class="card"><h2>Rata-rata KPI per kabupaten</h2><div class="scroll"><table><thead><tr><th>Kabupaten</th><th class="n">KPI SF</th><th class="n">KPI DS</th></tr></thead><tbody>${kab.map(x=>`<tr class="kr ${kc(x.k)}"><td>${kd(x.k)}${esc(x.k)}</td>${hc(x.s)}${hc(x.d)}</tr>`).join('')}</tbody></table></div></div>
   <div class="grid2"><div class="card"><h2>Peringkat SF<small>KPI final</small></h2>${t(sf,r=>rp(r.insentif),'Insentif')}</div><div class="card"><h2>Peringkat DS<small>total capaian KPI</small></h2>${t(ds,r=>esc(r.tim),'Tim')}</div></div>`};
+},
+peta(){
+  const pt=st.peta,tab=st.tab.petatab||'sf';
+  const ppl=petaPeople(),show=ppl.filter(x=>(tab==='all'||x.tipe===tab)&&(!st.kab||x.kab===st.kab));
+  const kecs=GEO.kec.filter(k=>!st.kab||k.kab===st.kab);
+  const covSF={};ppl.filter(x=>x.tipe==='sf').forEach(x=>x.cov.forEach(c=>{const key=c.k.n;covSF[key]=(covSF[key]||0)+1}));
+  const uncovered=kecs.filter(k=>!covSF[k.n]);
+  const sel=pt.sel?ppl.find(x=>x.id===pt.sel):null, selK=pt.kec?GEO.kec.find(k=>k.n===pt.kec):null;
+  const nSF=show.filter(x=>x.tipe==='sf').length,nDS=show.filter(x=>x.tipe==='ds').length;
+  let panel='';
+  if(sel){
+    const mx=Math.max(1,...sel.cov.map(c=>c.c)),tot=sel.cov.reduce((a,c)=>a+c.c,0);
+    const notes=(DB.coaching||[]).filter(n=>n.tipe===sel.tipe&&n.nama===sel.nama).sort((a,b)=>b.tgl.localeCompare(a.tgl));
+    const covList=sel.src==='kab'?`<p class="note" style="margin:6px 0">Belum ada data kecamatan untuk DS ini, jadi cakupannya ditampilkan seluruh ${esc(sel.kab)}.${ROLE==='admin'?' Atur cakupan kecamatannya di bawah.':''}</p>`:
+      `<div class="rows" style="margin-top:8px">${sel.cov.sort((a,b)=>b.c-a.c).map(c=>`<div class="row pr ${kc(c.k.kab)}"><span>${kd(c.k.kab)}${esc(c.k.n)}</span>${sel.src==='pjp'?`<div class="bar"><i class="ok" style="width:${Math.round(c.c/mx*100)}%;background:var(--kc)" ></i></div><b>${fmt(c.c)}</b>`:'<span></span><b></b>'}</div>`).join('')}</div>`;
+    panel=`<div class="pp-h ${kc(sel.kab)}"><span class="pin ${sel.tipe}">${PERSON}</span><div><b>${esc(sel.nama)}</b><div>${kt(sel.kab)}<span class="note">${sel.tipe==='sf'?'Sales Force':'Direct Sales'+(sel.tim?' · '+esc(sel.tim):'')}</span></div></div><button class="mini-btn" data-pclose aria-label="Tutup">Tutup</button></div>
+      <div class="pp-k"><div><span>${sel.tipe==='sf'?'KPI':'KPI / capaian'}</span><b>${sel.score==null?'–':P(sel.score)}</b></div><div><span>Kecamatan</span><b>${sel.src==='kab'?'–':sel.cov.length}</b></div>${sel.tipe==='sf'?`<div><span>Outlet PJP</span><b>${fmt(tot)}</b></div>`:''}</div>
+      <h3>Cakupan wilayah<small>${sel.src==='pjp'?'jumlah outlet PJP per kecamatan':sel.src==='admin'?'diatur Admin':''}</small></h3>${covList}
+      <p class="note" style="margin:10px 0 0">Coaching terakhir: ${notes[0]?`<b>${esc(tglPendek(notes[0].tgl))}</b> · ${esc(notes[0].status||'')}`:'belum ada'} · <a href="#coaching" data-gocoach="${esc(sel.tipe)}|${esc(sel.nama)}">buka Coaching</a></p>
+      ${ROLE==='admin'?`<details class="atur"${pt.edit?' open':''}><summary>Atur cakupan kecamatan</summary><div class="kchk">${DB.kabupaten.map(kb=>`<fieldset><legend>${kd(kb)}${esc(kshort(kb))}</legend>${GEO.kec.filter(k=>k.kab===kb).map(k=>`<label><input type="checkbox" value="${esc(k.n)}"${sel.src!=='kab'&&sel.cov.some(c=>c.k.n===k.n)?' checked':''}> ${esc(k.n)}</label>`).join('')}</fieldset>`).join('')}</div><div class="filters"><button class="pri" data-psave>Simpan cakupan</button>${sel.src==='admin'?`<button data-preset>Kembalikan ke ${sel.tipe==='sf'?'data PJP':'kabupaten'}</button>`:''}<span class="note" id="pMsg" style="margin:0"></span></div></details>`:''}`;
+  }else if(selK){
+    const who=ppl.filter(x=>x.cov.some(c=>c.k.n===selK.n));
+    panel=`<div class="pp-h ${kc(selK.kab)}"><span class="kd" style="width:14px;height:14px"></span><div><b>Kecamatan ${esc(selK.n)}</b><div>${kt(selK.kab)}</div></div><button class="mini-btn" data-pclose>Tutup</button></div>
+      <h3>SF yang mencakup<small>${who.filter(x=>x.tipe==='sf').length} orang</small></h3><div class="plist">${who.filter(x=>x.tipe==='sf').sort((a,b)=>b.cov.find(c=>c.k.n===selK.n).c-a.cov.find(c=>c.k.n===selK.n).c).map(x=>`<button class="pl" data-pid="${esc(x.id)}">${kd(x.kab)}<b>${esc(x.nama)}</b><span class="note">${x.src==='pjp'?fmt(x.cov.find(c=>c.k.n===selK.n).c)+' outlet':''}</span></button>`).join('')||'<p class="note" style="margin:4px 0">Belum ada SF dengan outlet PJP di kecamatan ini.</p>'}</div>
+      <h3>DS yang mencakup<small>${who.filter(x=>x.tipe==='ds').length} orang</small></h3><div class="plist">${who.filter(x=>x.tipe==='ds').map(x=>`<button class="pl" data-pid="${esc(x.id)}">${kd(x.kab)}<b>${esc(x.nama)}</b><span class="note">${x.src==='kab'?'seluruh kabupaten':''}</span></button>`).join('')||'<p class="note" style="margin:4px 0">Belum ada DS.</p>'}</div>`;
+  }else{
+    const rows=DB.kabupaten.filter(k=>!st.kab||k===st.kab).map(kb=>{const ks=GEO.kec.filter(k=>k.kab===kb),un=ks.filter(k=>!covSF[k.n]);return`<tr class="kr ${kc(kb)}"><td>${esc(kshort(kb))}</td><td class="n">${ppl.filter(x=>x.tipe==='sf'&&x.kab===kb).length}</td><td class="n">${ppl.filter(x=>x.tipe==='ds'&&x.kab===kb).length}</td><td class="n" data-v="${(ks.length-un.length)/ks.length}">${ks.length-un.length}/${ks.length}</td></tr>`}).join('');
+    panel=`<h3 style="margin-top:0">Ringkasan wilayah</h3><div class="scroll"><table><thead><tr><th>Kabupaten</th><th class="n">SF</th><th class="n">DS</th><th class="n">Kec. ada SF</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <h3>Kecamatan belum ada SF<small>${uncovered.length} kecamatan, diarsir di peta</small></h3><div class="plist">${uncovered.map(k=>`<button class="pl" data-pkec="${esc(k.n)}">${kd(k.kab)}<b>${esc(k.n)}</b><span class="note">${esc(kshort(k.kab))}</span></button>`).join('')||'<p class="note" style="margin:4px 0">Semua kecamatan sudah punya SF.</p>'}</div>
+      <p class="note">Klik ikon orang untuk melihat cakupannya, atau klik wilayah kecamatan untuk melihat siapa yang menanganinya.</p>`;
+  }
+  const wil=st.kab?kshort(st.kab):'Lombok';
+  const title=tab==='ds'?`${nDS} DS tersebar di ${wil}`:tab==='sf'?`${nSF} SF mencakup ${kecs.length-uncovered.length} dari ${kecs.length} kecamatan ${wil}`:`${nSF} SF dan ${nDS} DS di ${kecs.length} kecamatan ${wil}`;
+  return{title:title+(uncovered.length&&tab!=='ds'?`, ${uncovered.length} kecamatan belum ada SF`:''),html:`
+  <div class="tabs"><button data-t="petatab:sf" class="${tab==='sf'?'on':''}">Sales Force (SF)</button><button data-t="petatab:ds" class="${tab==='ds'?'on':''}">Direct Sales (DS)</button><button data-t="petatab:all" class="${tab==='all'?'on':''}">SF & DS</button></div>
+  <div class="pgrid"><div class="card mapcard"><div class="mapwrap"><svg id="pmap" role="img" aria-label="Peta wilayah SF dan DS Lombok"></svg>
+    <div class="mapctl"><button data-pz="in" aria-label="Perbesar">+</button><button data-pz="out" aria-label="Perkecil">−</button><button data-pz="fit" aria-label="Tampilkan semua">⤢</button><button data-pz="lbl" class="${pt.labels?'on':''}" aria-label="Tampilkan nama">Aa</button></div></div>
+    <div class="legend"><span><svg class="lg-pin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--ink)"/></svg>SF</span><span><svg class="lg-pin" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="var(--ink)"/></svg>DS</span><span><i style="background:repeating-linear-gradient(45deg,var(--mut) 0 2px,transparent 2px 5px)"></i>Kecamatan belum ada SF</span><span>Warna = kabupaten</span></div></div>
+  <div class="card ppanel">${panel}</div></div>
+  <p class="note">Posisi ikon SF di kecamatan dengan outlet PJP terbanyak (sheet Target Region); cakupan = kecamatan tempat outlet PJP-nya berada. DS belum punya data kecamatan di file scorecard, jadi diletakkan di kabupatennya${ROLE==='admin'?' sampai Admin mengatur cakupannya':''}. ${esc(GEO.src)}.</p>`,
+  after(){drawPeta(show,ppl,covSF,sel,selK)}};
 },
 coaching(){
   const tab=st.tab.coach,isSF=tab==='sf',now=new Date(),ym=now.toISOString().slice(0,7);
@@ -617,7 +768,7 @@ function logCard(){return`<div class="card"><h2>Riwayat perubahan</h2><div class
 const BYN={};
 async function resolveNames(ids){if(!USER||!ids.length)return;try{const ps=await USER.profiles(ids);ids.forEach(i=>BYN[i]=ps[i]?.name||'Admin');document.querySelectorAll('[data-by]').forEach(s=>s.textContent=BYN[s.dataset.by]||'');setUpd()}catch(e){}}
 
-const LBL={fundamental:'Ringkasan · Fundamental','kpi-sf':'Sales Force · KPI SF','harian-sf':'Sales Force · Harian',pjp:'Sales Force · Outlet PJP','kpi-ds':'Direct Sales · KPI DS','harian-ds':'Direct Sales · Harian',peringkat:'Peringkat',coaching:'Lainnya · Coaching SF & DS',data:'Admin · Update data',edit:'Admin · Edit data'};
+const LBL={fundamental:'Ringkasan · Fundamental','kpi-sf':'Sales Force · KPI SF','harian-sf':'Sales Force · Harian',pjp:'Sales Force · Outlet PJP','kpi-ds':'Direct Sales · KPI DS','harian-ds':'Direct Sales · Harian',peringkat:'Peringkat',peta:'Ringkasan · Peta wilayah SF & DS',coaching:'Lainnya · Coaching SF & DS',data:'Admin · Update data',edit:'Admin · Edit data'};
 const ADMIN_VIEWS=['data','edit'];
 function setUpd(){
   let t=`Data iDSR s.d. ${DB.tanggal||'-'} (hari ke-${mtd()})`;
@@ -687,6 +838,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!LB.hidden){LB.hidd
 V.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.phs img[data-foto]')){openLb(e.target);return}});
 V.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('th.sx')){e.preventDefault();onSortClick(e.target)}});
 V.addEventListener('click',e=>{
+  if(!e.target.closest('#pmap')){
+    const pz=e.target.closest('[data-pz]');if(pz){const a=pz.dataset.pz;if(a==='in')petaZoom(.7);else if(a==='out')petaZoom(1.4);else if(a==='fit'){st.peta.vb=boxOf(st.kab);petaZoom(1)}else{st.peta.labels=!st.peta.labels;pz.classList.toggle('on',st.peta.labels);petaZoom(1)}return}
+    if(e.target.closest('[data-pclose]')){st.peta.sel=null;st.peta.kec=null;render();return}
+    const pl=e.target.closest('.ppanel [data-pid]');if(pl){petaPick(pl.dataset.pid);return}
+    const pk=e.target.closest('.ppanel [data-pkec]');if(pk){st.peta.sel=null;st.peta.kec=pk.dataset.pkec;render();return}
+    const gc=e.target.closest('[data-gocoach]');if(gc){e.preventDefault();const[t,n]=gc.dataset.gocoach.split('|');st.tab.coach=t;st.coachSel=n;st.coachScroll=true;location.hash='coaching';return}
+    const ps=e.target.closest('[data-psave],[data-preset]');if(ps&&ROLE==='admin'){const id=st.peta.sel;if(!id)return;const nd=clone(DB);nd.cakupan=nd.cakupan||{};const m=document.getElementById('pMsg');
+      if(ps.dataset.psave!==undefined){const v=[...V.querySelectorAll('.kchk input:checked')].map(i=>i.value);if(!v.length){m.className='err-msg';m.textContent='Pilih minimal 1 kecamatan.';return}nd.cakupan[id]=v}else delete nd.cakupan[id];
+      ps.disabled=true;m.className='note';m.textContent='Menyimpan…';save(nd,'Cakupan wilayah '+id.slice(3)).then(()=>{DB=nd;st.peta.edit=false;render()}).catch(er=>{ps.disabled=false;m.className='err-msg';m.textContent=errMsg(er)});return}
+  }
   const pim=e.target.closest('.phs img[data-foto]');if(pim){openLb(pim);return}
   const h=e.target.closest('th.sx');if(h){onSortClick(h);return}
   const cb=e.target.closest('[data-coach]');if(cb){if(DIRTY)return;st.coachSel=st.coachSel===cb.dataset.coach?null:cb.dataset.coach;st.coachScroll=!!st.coachSel;render();return}

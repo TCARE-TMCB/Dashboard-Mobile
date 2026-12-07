@@ -25,3 +25,7 @@ node build.js
 ## Catatan
 
 Login Admin/Guest dan penyimpanan data bersama memakai fitur artifact claude.ai. Jika `index.html` dibuka di luar claude.ai (misalnya GitHub Pages atau Vercel), halaman tetap jalan dalam mode Guest dengan data bawaan. Untuk login dan data bersama di luar claude.ai diperlukan backend tersendiri.
+
+## Peta wilayah
+
+`tools/lombok_geo.json` berisi batas 54 kecamatan di Lombok (sudah disederhanakan dan diproyeksikan ke koordinat SVG) yang dibuat dengan `tools/build_geo.py` dari data [cahyadsn/wilayah_boundaries](https://github.com/cahyadsn/wilayah_boundaries) (MIT License, Copyright (c) 2024 Cahya DSN), sesuai Kepmendagri 2025.
