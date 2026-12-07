@@ -178,6 +178,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .kd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--kc);margin-right:8px;vertical-align:0;flex:none}
 tr.kr>td:first-child{box-shadow:inset 4px 0 0 var(--kc);padding-left:12px}
 .heat tr.kr>td.nm{box-shadow:inset 4px 0 0 var(--kc);padding-left:10px}
+.bln{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:0 4px 0 10px;background:var(--card)}.bln[hidden]{display:none}.bln .ic{width:16px;height:16px;color:var(--mut)}.bln select{border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 4px;min-height:36px;cursor:pointer}.archbar{border:1px solid var(--line);border-left:4px solid var(--warn,#c80);border-radius:8px;padding:8px 12px;margin:0 0 14px;background:var(--card)}
 #kabbar{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 16px}
 #kabbar[hidden]{display:none}
 #kabbar button{min-height:34px;padding:4px 12px;border-radius:18px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
@@ -271,6 +272,7 @@ body.mini .rolechip button{padding:4px 8px}
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
 <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15.5 10 13.5 12l2 2"/></symbol>
 <symbol id="i-coach" viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v2.5L16 19h-3"/><path d="M6 9h7M6 12h4"/></symbol>
+<symbol id="i-summary" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
 <symbol id="i-keluar" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></symbol>
 </defs></svg>
@@ -292,6 +294,7 @@ body.mini .rolechip button{padding:4px 8px}
   <nav id="nav">
     <div class="grp">Ringkasan</div>
     <a href="#fundamental" data-v="fundamental" title="Fundamental"><svg class="ic" aria-hidden="true"><use href="#i-pilar"/></svg><span class="lb">Fundamental</span></a>
+    <a href="#summary" data-v="summary" title="Summary Digipos"><svg class="ic" aria-hidden="true"><use href="#i-summary"/></svg><span class="lb">Summary</span></a>
     <a href="#peta" data-v="peta" title="Peta wilayah SF & DS"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span class="lb">Peta wilayah</span></a>
     <div class="grp">Sales Force</div>
     <a href="#kpi-sf" data-v="kpi-sf" title="KPI SF"><svg class="ic" aria-hidden="true"><use href="#i-kunci"/></svg><span class="lb">KPI SF</span></a>
@@ -314,6 +317,7 @@ body.mini .rolechip button{padding:4px 8px}
   <div class="top">
     <div><div class="crumb" id="crumb">Fundamental</div><h1 id="title">Memuat data…</h1></div>
     <div class="filters">
+      <label class="bln"><svg class="ic" aria-hidden="true"><use href="#i-kalender"/></svg><select id="fBulan" aria-label="Pilih bulan data"></select></label>
       <input type="search" id="fQ" placeholder="Cari nama" aria-label="Cari nama">
     </div>
   </div>
@@ -405,6 +409,27 @@ const filt=l=>l.filter(r=>(!st.kab||r.kabupaten===st.kab)&&(!st.q||r.nama.toLowe
 const MONTHS={januari:31,februari:28,maret:31,april:30,mei:31,juni:30,juli:31,agustus:31,september:30,oktober:31,november:30,desember:31};
 const daysInMonth=()=>{const m=(DB.tanggal||'').toLowerCase().split(' ')[1];return MONTHS[m]||31};
 const mtd=()=>DB.hari_mtd||30;
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const bulanOf=d=>{if(!d)return'';if(/^\d{4}-\d{2}$/.test(d.bulan||''))return d.bulan;const m=String(d.tanggal||'').toLowerCase().match(/([a-z]+)\s+(\d{4})/);const i=m?BLN.findIndex(b=>b.toLowerCase()===m[1]):-1;return i<0?'':m[2]+'-'+String(i+1).padStart(2,'0')};
+const bulanNama=k=>{const m=/^(\d{4})-(\d{2})$/.exec(k||'');return m?BLN[+m[2]-1]+' '+m[1]:k};
+const ARSIP={},ARSIPLOAD={};let VIEWARCH='';
+const NOMONTH=['coaching','data','edit'];
+const stripBulan=d=>{const o=clone(d);delete o.coaching;delete o.cakupan;delete o.daftar_bulan;return o};
+const daftarBulan=()=>[...new Set([...(Array.isArray(DB.daftar_bulan)?DB.daftar_bulan:[]),bulanOf(DB),bulanOf(SEED)].filter(k=>/^\d{4}-\d{2}$/.test(k)))].sort().reverse();
+async function loadBulan(k){
+  let d=null;
+  if(MODE==='api'){const r=await api('/api/bulan?b='+k);if(r.ok&&r.j&&r.j.data&&r.j.data.sf)d=r.j.data}
+  else if(DBX){try{const g=await DBX.doc('scorecard/bulan/'+k).get();const v=g.exists?g.data():null;if(v&&v.data&&v.data.sf)d=v.data}catch(e){}}
+  if(!d&&k===bulanOf(SEED))d=SEED;
+  return d;
+}
+async function saveBulan(k,data){
+  if(!/^\d{4}-\d{2}$/.test(k))return;
+  const d=stripBulan(data);
+  if(MODE==='api'){const r=await api('/api/bulan',{method:'POST',body:JSON.stringify({bulan:k,data:d})});if(!r.ok)throw new Error(r.status===401?'Sesi Admin habis. Keluar lalu masuk lagi.':(r.j&&r.j.error)||'Gagal menyimpan arsip bulan.');}
+  else{if(!DBX)throw new Error('Penyimpanan bersama tidak tersedia di tampilan ini.');await DBX.doc('scorecard/bulan/'+k).set({data:d,at:new Date().toISOString()})}
+  ARSIP[k]=d;
+}
 const SFK={'Insentif':'insentif'};
 function sorted(l,key,get){const s=st.sort[key];if(!s)return l;return[...l].sort((a,b)=>{const x=get(a,s.k),y=get(b,s.k);return(typeof x==='string'?String(x).localeCompare(y):(x??-1)-(y??-1))*s.d})}
 const th=(key,k,l,n)=>`<th class="${n?'n':''}">${l}</th>`;
@@ -515,6 +540,26 @@ fundamental(){
   <div class="card"><h2>Capaian per kabupaten<small>% target, di bawahnya %RR dan realisasi</small></h2><div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Lombok</th>${DB.kabupaten.map(k=>`<th class="n">${kd(k)}${esc(k.replace('Lombok ','L. '))}</th>`).join('')}</tr></thead><tbody>${mat}</tbody></table></div></div>
   <div class="card"><h2>Kanal Direct Sales<small>Lombok</small></h2><div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Target</th><th class="n">Actual</th><th class="n">% target</th><th class="n">%RR</th><th class="n">MoM</th></tr></thead><tbody>${dsC}</tbody></table></div></div>`,
   after(){cumChart(document.getElementById('c1'),hk[metric],hk[metric+'_target'])}};
+},
+summary(){
+  const S=DB.summary;
+  if(!S||!Array.isArray(S.wilayah)||!S.wilayah.length)return{title:'Summary Digipos belum tersedia',html:`<div class="card empty">Data Summary Digipos belum ada untuk data ${esc(DB.tanggal||'ini')}.${ROLE==='admin'?' Upload ulang file scorecard (yang memuat sheet SUMMARY DIGIPOS) di menu Update data.':' Admin perlu mengunggah ulang file scorecard.'}</div>`};
+  const W=st.kab||'Lombok',idx=W==='Lombok'?0:DB.kabupaten.indexOf(W)+1;
+  const F=S.wilayah.map(f=>({p:f.parameter,...f.data[idx]}));
+  const mom=(a,b)=>b?a/b-1:null;const momS=x=>x==null?'–':(x>=0?'+':'')+P(x);
+  const act=F.filter(f=>f.target);const best=[...act].sort((a,b)=>b.pct-a.pct)[0],worst=[...act].sort((a,b)=>a.pct-b.pct)[0];
+  const title=best?`${best.p} ${P(best.pct)} dari target`+(worst&&worst!==best?`, ${worst.p} baru ${P(worst.pct)}`:''):'Summary Digipos';
+  const mat=S.wilayah.map(f=>`<tr><td><b>${esc(f.parameter)}</b></td>${f.data.map(c=>`<td class="n h-${cls(c.pct)}" data-v="${c.pct??''}" title="${fmt(c.actual)} / ${fmt(c.target)}">${P(c.pct)}<small>RR ${P(c.rr)}</small><small>${fmt(c.actual)}</small></td>`).join('')}</tr>`).join('');
+  const out=F.filter(f=>f.pjp&&(f.oa||f.op)).map(f=>`<tr><td><b>${esc(f.p)}</b></td><td class="n">${fmt(f.pjp)}</td><td class="n">${fmt(f.oa)}</td><td class="n" data-v="${f.oa/f.pjp}">${P(f.oa/f.pjp)}</td><td class="n">${momS(mom(f.oa,f.oa1))}</td><td class="n">${fmt(f.op)}</td><td class="n" data-v="${f.op/f.pjp}">${P(f.op/f.pjp)}</td><td class="n">${momS(mom(f.op,f.op1))}</td></tr>`).join('');
+  const seen={};const gname=g=>{const n=g.items.map(i=>i.nama.toLowerCase());const sub=n.includes('simpati')?'per brand':n.some(x=>/pareto|retail/.test(x))?'per tipe outlet':n.some(x=>/youth|ssgj|fmc/.test(x))?'per segmen':n.some(x=>/^\d+[hd]$/.test(x))?'per masa aktif':'';return g.grup+(sub?' '+sub:'')};
+  const segs=(S.segmen||[]).map(g=>{const nm=gname(g);const rows=g.items.map(i=>`<tr${/^(all|total)/i.test(i.nama)?' class="tot"':''}><td>${esc(i.nama)}</td><td class="n">${fmt(i.target)}</td><td class="n">${fmt(i.actual)}</td><td class="n">${fmt(i.m1)}</td><td class="n h-${cls(i.pct)}" data-v="${i.pct??''}">${P(i.pct)}<small>RR ${P(i.rr)}</small></td><td class="n">${momS(mom(i.actual,i.m1))}</td><td class="n">${fmt(i.oa)}</td><td class="n">${fmt(i.op)}</td></tr>`).join('');
+    return`<div class="card"><h2>${esc(nm)}<small>Lombok</small></h2><div class="scroll"><table><thead><tr><th>Segmen</th><th class="n">Target</th><th class="n">Actual</th><th class="n">Actual M-1</th><th class="n">% target</th><th class="n">MoM</th><th class="n">OA/DSA</th><th class="n">OP/DSP</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}).join('');
+  return{title,html:`
+  <div class="kpis">${F.map(f=>`<div class="kpi k-${cls(f.pct)}"><span>${esc(f.p)}</span><strong>${f.target?P(f.pct):'–'}</strong><em>RR ${P(f.rr)} · MoM ${momS(mom(f.actual,f.m1))}</em><em>${fmt(f.actual)} / ${fmt(f.target)}</em></div>`).join('')}</div>
+  <div class="card"><h2>Capaian per kabupaten<small>Summary Digipos · % target, di bawahnya %RR dan realisasi</small></h2><div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Lombok</th>${DB.kabupaten.map(k=>`<th class="n">${kd(k)}${esc(k.replace('Lombok ','L. '))}</th>`).join('')}</tr></thead><tbody>${mat}</tbody></table></div></div>
+  ${out?`<div class="card"><h2>Outlet aktif & produktif<small>${esc(W)} · dibanding outlet PJP, MoM terhadap bulan lalu</small></h2><div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Outlet PJP</th><th class="n">OA</th><th class="n">% OA</th><th class="n">MoM OA</th><th class="n">OP</th><th class="n">% OP</th><th class="n">MoM OP</th></tr></thead><tbody>${out}</tbody></table></div></div>`:''}
+  ${segs}
+  <p class="note">Sumber: sheet SUMMARY DIGIPOS. Rincian per segmen berlaku untuk seluruh Lombok.</p>`};
 },
 'kpi-sf'(){
   const all=filt(DB.sf);const avg=all.length?all.reduce((a,r)=>a+r.kpi,0)/all.length:0;
@@ -701,7 +746,7 @@ coaching(){
 data(){
   return{title:'Update data dari file scorecard',html:`
   <div class="grid2"><div class="card">
-    <label class="drop" id="drop" tabindex="0"><b>Pilih atau tarik file scorecard (.xlsx)</b><span class="note" style="margin:0">Contoh: SCORECARD_INDIRECT__DIRECT_SALES_LOMBOK_ddmmyyyy_IDSR.xlsx</span><input type="file" id="file" accept=".xlsx,.xlsm,.xls"></label>
+    <label class="drop" id="drop" tabindex="0"><b>Pilih atau tarik file scorecard (.xlsx)</b><span class="note" style="margin:0">Contoh: SCORECARD_INDIRECT__DIRECT_SALES_LOMBOK_ddmmyyyy_IDSR.xlsx. File bulan sebelumnya otomatis disimpan sebagai arsip dan bisa dipilih di menu bulan.</span><input type="file" id="file" accept=".xlsx,.xlsm,.xls"></label>
     <p id="msg" style="margin:12px 0 0">Data aktif: <b>${esc(META?(META.aksi||'perubahan admin'):'data bawaan (file 30 November 2026)')}</b>, per ${esc(DB.tanggal||'-')}.</p>
     <div class="filters" style="margin-top:12px"><button id="reset">Kembalikan ke data bawaan</button></div>
   </div>
@@ -718,9 +763,17 @@ data(){
     const load=f=>{if(!f)return;msg.className='';msg.textContent='Membaca '+f.name+'…';
       if(!window.XLSX){msg.className='err-msg';msg.textContent='Pembaca Excel belum termuat. Periksa koneksi internet lalu coba lagi.';return}
       const rd=new FileReader();rd.onprogress=e=>{if(e.lengthComputable)msg.textContent=`Membaca ${f.name}… ${Math.round(e.loaded/e.total*100)}%`};
-      rd.onload=()=>{setTimeout(async()=>{let o;try{const wb=XLSX.read(new Uint8Array(rd.result),{type:'array'});o=extractScorecard(XLSX,wb);if(DB.coaching&&DB.coaching.length)o.coaching=DB.coaching}catch(e){msg.className='err-msg';msg.textContent='Gagal membaca file: '+e.message;return}
-        msg.textContent='Menyimpan untuk semua pengguna…';
-        try{await save(o,'Upload '+f.name);msg.className='ok-msg';msg.textContent=`Tersimpan: data per ${o.tanggal}, ${o.sf.length} SF, ${o.harian_ds.length} DS. Semua pengguna sudah melihat data ini.`}catch(e){msg.className='err-msg';msg.textContent=errMsg(e)}},20)};
+      rd.onload=()=>{setTimeout(async()=>{let o;try{const wb=XLSX.read(new Uint8Array(rd.result),{type:'array'});o=extractScorecard(XLSX,wb)}catch(e){msg.className='err-msg';msg.textContent='Gagal membaca file: '+e.message;return}
+        const nb=bulanOf(o),cb=bulanOf(DB);
+        try{
+          if(nb&&cb&&nb<cb){msg.textContent=`Menyimpan arsip ${bulanNama(nb)}…`;await saveBulan(nb,o);const nd=clone(DB);nd.daftar_bulan=[...new Set([...(nd.daftar_bulan||[]),nb,cb])].sort();await save(nd,'Arsip '+bulanNama(nb)+' ('+f.name+')');DB=nd;st.bulan=nb;
+            msg.className='ok-msg';msg.textContent=`Tersimpan sebagai arsip ${bulanNama(nb)} (data per ${o.tanggal}). Data bulan terbaru (${bulanNama(cb)}) tidak berubah. Pilih bulan di menu dropdown untuk melihatnya.`;return}
+          msg.textContent='Menyimpan untuk semua pengguna…';
+          if(nb&&cb&&nb>cb&&DB!==SEED){msg.textContent=`Mengarsipkan data ${bulanNama(cb)}…`;await saveBulan(cb,DB)}
+          if(DB.coaching&&DB.coaching.length)o.coaching=DB.coaching;if(DB.cakupan)o.cakupan=DB.cakupan;
+          o.daftar_bulan=[...new Set([...(DB.daftar_bulan||[]),cb,nb].filter(Boolean))].sort();
+          await save(o,'Upload '+f.name);DB=o;st.bulan='';msg.className='ok-msg';msg.textContent=`Tersimpan: data per ${o.tanggal}, ${o.sf.length} SF, ${o.harian_ds.length} DS${o.summary?', termasuk Summary Digipos':''}. Semua pengguna sudah melihat data ini.`
+        }catch(e){msg.className='err-msg';msg.textContent=errMsg(e)}},20)};
       rd.onerror=()=>{msg.className='err-msg';msg.textContent='File tidak bisa dibaca.'};rd.readAsArrayBuffer(f)};
     inp.onchange=()=>load(inp.files[0]);
     drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
@@ -794,17 +847,33 @@ function logCard(){return`<div class="card"><h2>Riwayat perubahan</h2><div class
 const BYN={};
 async function resolveNames(ids){if(!USER||!ids.length)return;try{const ps=await USER.profiles(ids);ids.forEach(i=>BYN[i]=ps[i]?.name||'Admin');document.querySelectorAll('[data-by]').forEach(s=>s.textContent=BYN[s.dataset.by]||'');setUpd()}catch(e){}}
 
-const LBL={fundamental:'Ringkasan · Fundamental','kpi-sf':'Sales Force · KPI SF','harian-sf':'Sales Force · Harian',pjp:'Sales Force · Outlet PJP','kpi-ds':'Direct Sales · KPI DS','harian-ds':'Direct Sales · Harian',peringkat:'Peringkat',peta:'Ringkasan · Peta wilayah SF & DS',coaching:'Lainnya · Coaching SF & DS',data:'Admin · Update data',edit:'Admin · Edit data'};
+const LBL={fundamental:'Ringkasan · Fundamental',summary:'Ringkasan · Summary Digipos','kpi-sf':'Sales Force · KPI SF','harian-sf':'Sales Force · Harian',pjp:'Sales Force · Outlet PJP','kpi-ds':'Direct Sales · KPI DS','harian-ds':'Direct Sales · Harian',peringkat:'Peringkat',peta:'Ringkasan · Peta wilayah SF & DS',coaching:'Lainnya · Coaching SF & DS',data:'Admin · Update data',edit:'Admin · Edit data'};
 const ADMIN_VIEWS=['data','edit'];
 function setUpd(){
   let t=`Data iDSR s.d. ${DB.tanggal||'-'} (hari ke-${mtd()})`;
-  if(META){t+=` · diperbarui ${when(META.at)}`+(META.byName?' oleh '+META.byName:META.by&&BYN[META.by]?' oleh '+BYN[META.by]:'')}else if(LIVE==='ok'||LIVE==='none')t+=' · data bawaan file 30 November 2026';
+  if(VIEWARCH){document.getElementById('upd').textContent=t+' · arsip bulan '+bulanNama(VIEWARCH);return}
+  if(META){t+=` · diperbarui ${when(META.at)}`+(META.byName?' oleh '+META.byName:META.by&&BYN[META.by]?' oleh '+BYN[META.by]:'')}else if(DB===SEED&&(LIVE==='ok'||LIVE==='none'))t+=' · data bawaan file 30 November 2026';
   if(LIVE==='loading')t+=' · memuat data terbaru…';if(LIVE==='slow')t+=' · data terbaru belum bisa dimuat, menampilkan data bawaan';
   document.getElementById('upd').textContent=t;
 }
 function render(){
-  setUpd();let v=VIEWS[st.view]?st.view:'fundamental';if(ADMIN_VIEWS.includes(v)&&ROLE!=='admin')v='fundamental';let out;
+  let v=VIEWS[st.view]?st.view:'fundamental';if(ADMIN_VIEWS.includes(v)&&ROLE!=='admin')v='fundamental';let out;
+  const bl=daftarBulan(),cur=bulanOf(DB);if(st.bulan&&!bl.includes(st.bulan))st.bulan='';
+  const fb=document.getElementById('fBulan');fb.innerHTML=bl.map(k=>`<option value="${k}">${esc(bulanNama(k))}${k===cur?' (terbaru)':''}</option>`).join('');fb.value=st.bulan||cur;
+  fb.parentNode.hidden=NOMONTH.includes(v)||bl.length<2;
+  const arch=st.bulan&&st.bulan!==cur&&!NOMONTH.includes(v)?st.bulan:'';
+  const REAL=DB;let swapped=false;
+  if(arch){
+    if(!ARSIP[arch]){setUpd();document.getElementById('title').textContent='Memuat data '+bulanNama(arch)+'…';V.innerHTML=`<div class="card empty">Memuat data bulan ${esc(bulanNama(arch))}…</div>`;
+      if(!ARSIPLOAD[arch])ARSIPLOAD[arch]=loadBulan(arch).then(d=>{if(d)ARSIP[arch]=d;else{V.innerHTML=`<div class="card empty">Data bulan ${esc(bulanNama(arch))} belum tersimpan. Admin bisa mengunggah file bulan itu di menu Update data.</div>`;delete ARSIPLOAD[arch];return}if(st.bulan===arch)render()});
+      return}
+    DB={...ARSIP[arch],coaching:REAL.coaching,cakupan:REAL.cakupan,daftar_bulan:REAL.daftar_bulan};swapped=true;
+  }
+  VIEWARCH=arch;
+  try{
+  setUpd();
   try{out=VIEWS[v]()}catch(e){out={title:'Data belum lengkap',html:`<div class="card empty">Bagian ini tidak bisa ditampilkan dari data yang dimuat (${esc(e.message)}).</div>`}}
+  if(arch)out.html=`<div class="archbar">Menampilkan data bulan <b>${esc(bulanNama(arch))}</b> (s.d. ${esc(DB.tanggal||'-')}). <a href="#" data-blnnow>Kembali ke bulan terbaru</a></div>`+out.html;
   document.getElementById('title').textContent=out.title;document.getElementById('crumb').textContent=LBL[v]+' · '+(st.kab||'Lombok');
   const kb=document.getElementById('kabbar');kb.hidden=ADMIN_VIEWS.includes(v);
   kb.innerHTML=`<button data-kab="" class="${st.kab?'':'on'}">Semua</button>`+DB.kabupaten.map(k=>`<button data-kab="${esc(k)}" class="${kc(k)} ${st.kab===k?'on':''}" aria-pressed="${st.kab===k}">${kd(k)}${esc(kshort(k))}</button>`).join('');
@@ -812,7 +881,10 @@ function render(){
   setupSort();
   out.after&&out.after();
   hydrateFotos();
+  }finally{if(swapped)DB=REAL}
 }
+document.getElementById('fBulan').addEventListener('change',e=>{const k=e.target.value;st.bulan=k===bulanOf(DB)?'':k;render()});
+V.addEventListener('click',e=>{if(e.target.closest('[data-blnnow]')){e.preventDefault();st.bulan='';render()}});
 function cellVal(td){
   if(!td)return null;
   if(td.dataset.v!==undefined){if(td.dataset.v==='')return null;const n=Number(td.dataset.v);return isNaN(n)?td.dataset.v.toLowerCase():n}
