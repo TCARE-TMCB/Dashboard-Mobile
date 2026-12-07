@@ -178,6 +178,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .kd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--kc);margin-right:8px;vertical-align:0;flex:none}
 tr.kr>td:first-child{box-shadow:inset 4px 0 0 var(--kc);padding-left:12px}
 .heat tr.kr>td.nm{box-shadow:inset 4px 0 0 var(--kc);padding-left:10px}
+#fQ[hidden],#pptBtn[hidden]{display:none}#pptBtn{display:inline-flex;align-items:center;gap:8px;min-height:38px}#pptBtn .ic{width:18px;height:18px}.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pgrid{grid-template-columns:1fr}}.pcard{border:1px solid var(--line);border-top:4px solid var(--pc);border-radius:10px;padding:10px 12px 4px;min-width:0}.pcard h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pcard h3 b{font-size:18px}.pcard .pm{font-size:12.5px;color:var(--mut);margin-top:2px}.pcard svg{display:block;width:100%;height:190px}.lgd{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:2px 0 10px}.lgd i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}.lgd i.sq{width:12px;height:12px;border-radius:3px}.tnote{font-size:13px;color:var(--mut);margin:6px 0 0}.tnote b{color:var(--ink)}
 .bln{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:0 4px 0 10px;background:var(--card)}.bln[hidden]{display:none}.bln .ic{width:16px;height:16px;color:var(--mut)}.bln select{border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 4px;min-height:36px;cursor:pointer}.archbar{border:1px solid var(--line);border-left:4px solid var(--warn,#c80);border-radius:8px;padding:8px 12px;margin:0 0 14px;background:var(--card)}
 #kabbar{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 16px}
 #kabbar[hidden]{display:none}
@@ -272,6 +273,7 @@ body.mini .rolechip button{padding:4px 8px}
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
 <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15.5 10 13.5 12l2 2"/></symbol>
 <symbol id="i-coach" viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v2.5L16 19h-3"/><path d="M6 9h7M6 12h4"/></symbol>
+<symbol id="i-ppt" viewBox="0 0 24 24"><path d="M12 4v10M7.5 9.5 12 14l4.5-4.5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
 <symbol id="i-summary" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
 <symbol id="i-keluar" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></symbol>
@@ -293,7 +295,6 @@ body.mini .rolechip button{padding:4px 8px}
   <div class="brand"><span class="logo" role="img" aria-label="Logo Telkomsel Lombok"></span><div class="bt">Scorecard Lombok<small>Monitoring SF & DS · IDSR</small></div><button class="colbtn" id="colBtn" aria-label="Perkecil sidebar" title="Perkecil sidebar" aria-expanded="true"><svg class="ic" aria-hidden="true"><use href="#i-panel"/></svg></button></div>
   <nav id="nav">
     <div class="grp">Ringkasan</div>
-    <a href="#fundamental" data-v="fundamental" title="Fundamental"><svg class="ic" aria-hidden="true"><use href="#i-pilar"/></svg><span class="lb">Fundamental</span></a>
     <a href="#summary" data-v="summary" title="Summary Digipos"><svg class="ic" aria-hidden="true"><use href="#i-summary"/></svg><span class="lb">Summary</span></a>
     <a href="#peta" data-v="peta" title="Peta wilayah SF & DS"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span class="lb">Peta wilayah</span></a>
     <div class="grp">Sales Force</div>
@@ -319,6 +320,7 @@ body.mini .rolechip button{padding:4px 8px}
     <div class="filters">
       <label class="bln"><svg class="ic" aria-hidden="true"><use href="#i-kalender"/></svg><select id="fBulan" aria-label="Pilih bulan data"></select></label>
       <input type="search" id="fQ" placeholder="Cari nama" aria-label="Cari nama">
+      <button class="pri" id="pptBtn" hidden><svg class="ic" aria-hidden="true"><use href="#i-ppt"/></svg> Download PPT</button>
     </div>
   </div>
   <p class="note" id="upd"></p>
@@ -327,6 +329,7 @@ body.mini .rolechip button{padding:4px 8px}
 </main>
 </div>
 <div id="lb" hidden role="dialog" aria-label="Foto coaching"><button id="lbClose">Tutup</button><img id="lbImg" alt="Foto coaching"></div>
+<script type="text/plain" id="logoPpt">image/png;base64,__LOGOPPT__</script>
 <script type="application/json" id="geo">__GEO__</script>
 <script type="application/json" id="seed">__SEED__</script>
 <script>
@@ -346,7 +349,7 @@ const cls=x=>x==null?'':x>=1?'ok':x>=.8?'warn':'bad';
 const pill=x=>`<span class="pill p-${cls(x)||'mut'}">${P(x)}</span>`;
 const bar=x=>`<div class="bar"><i class="${cls(x)}" style="width:${Math.max(0,Math.min(100,pc(x)||0))}%"></i></div>`;
 const hc=(x,t)=>`<td class="n h-${cls(x)}" title="${t?esc(t):''}">${P(x)}</td>`;
-const st={view:'fundamental',kab:'',q:'',sort:{},tab:{ds:'DS',hsf:'sa',hds:'all',fund:'sa',ed:'sf',coach:'sf'},gs:{},coachSel:null,coachScroll:false,peta:{sel:null,kec:null,vb:null,vbKab:null,labels:true,edit:false},ed:{sf:0,ds:0,fu:0}};
+const st={view:'summary',kab:'',q:'',sort:{},tab:{ds:'DS',hsf:'sa',hds:'all',fund:'sa',ed:'sf',coach:'sf'},gs:{},coachSel:null,coachScroll:false,peta:{sel:null,kec:null,vb:null,vbKab:null,labels:true,edit:false},ed:{sf:0,ds:0,fu:0}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const kc=k=>{const i=DB.kabupaten.indexOf(k);return i<0?'':'k'+(i+1)};
 const kshort=k=>String(k||'').replace(/^Kota /,'');
@@ -412,7 +415,7 @@ const mtd=()=>DB.hari_mtd||30;
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const bulanOf=d=>{if(!d)return'';if(/^\d{4}-\d{2}$/.test(d.bulan||''))return d.bulan;const m=String(d.tanggal||'').toLowerCase().match(/([a-z]+)\s+(\d{4})/);const i=m?BLN.findIndex(b=>b.toLowerCase()===m[1]):-1;return i<0?'':m[2]+'-'+String(i+1).padStart(2,'0')};
 const bulanNama=k=>{const m=/^(\d{4})-(\d{2})$/.exec(k||'');return m?BLN[+m[2]-1]+' '+m[1]:k};
-const ARSIP={},ARSIPLOAD={};let VIEWARCH='';
+const ARSIP={},ARSIPLOAD={};let VIEWARCH='',_REAL=null;const DBREAL=()=>_REAL||DB;
 const NOMONTH=['coaching','data','edit'];
 const stripBulan=d=>{const o=clone(d);delete o.coaching;delete o.cakupan;delete o.daftar_bulan;return o};
 const daftarBulan=()=>[...new Set([...(Array.isArray(DB.daftar_bulan)?DB.daftar_bulan:[]),bulanOf(DB),bulanOf(SEED)].filter(k=>/^\d{4}-\d{2}$/.test(k)))].sort().reverse();
@@ -428,7 +431,7 @@ async function saveBulan(k,data){
   const d=stripBulan(data);
   if(MODE==='api'){const r=await api('/api/bulan',{method:'POST',body:JSON.stringify({bulan:k,data:d})});if(!r.ok)throw new Error(r.status===401?'Sesi Admin habis. Keluar lalu masuk lagi.':(r.j&&r.j.error)||'Gagal menyimpan arsip bulan.');}
   else{if(!DBX)throw new Error('Penyimpanan bersama tidak tersedia di tampilan ini.');await DBX.doc('scorecard/bulan/'+k).set({data:d,at:new Date().toISOString()})}
-  ARSIP[k]=d;
+  ARSIP[k]=d;delete MISS[k];
 }
 const SFK={'Insentif':'insentif'};
 function sorted(l,key,get){const s=st.sort[key];if(!s)return l;return[...l].sort((a,b)=>{const x=get(a,s.k),y=get(b,s.k);return(typeof x==='string'?String(x).localeCompare(y):(x??-1)-(y??-1))*s.d})}
@@ -453,6 +456,179 @@ function cumChart(svg,daily,target,label){
     svg.innerHTML=g+bars+`<polygon points="${x(0)},${y(0)} ${pts} ${x(n-1)},${y(0)}" fill="var(--red)" opacity=".1"/>`+tl+`<polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/><circle cx="${lx}" cy="${y(last)}" r="5" fill="var(--red)"/><text ${lab} y="${y(last)-10}" style="fill:var(--ink);font-weight:700">${fmt(last)}</text>`+ticks;
   };
   if(svg._ro)svg._ro.disconnect();const ro=new ResizeObserver(draw);ro.observe(svg);svg._ro=ro;
+}
+
+// ---- Summary: grafik & ekspor PPT
+const prevBulan=k=>{const m=/^(\d{4})-(\d{2})$/.exec(k||'');if(!m)return'';let y=+m[1],mo=+m[2]-1;if(!mo){mo=12;y--}return y+'-'+String(mo).padStart(2,'0')};
+const MISS={};async function dataBulan(k){if(!k)return null;if(k===bulanOf(DBREAL()))return DBREAL();if(ARSIP[k])return ARSIP[k];if(k in MISS)return MISS[k];MISS[k]=loadBulan(k).then(d=>{if(d){ARSIP[k]=d;delete MISS[k]}return d});return MISS[k]}
+const PCOL=['#e4002b','#2563eb','#0e7490','#7c3aed','#c2410c','#5b7c12','#be185d','#0f766e'];
+const daysOf=k=>{const m=/^(\d{4})-(\d{2})$/.exec(k||'');return m?new Date(+m[1],+m[2],0).getDate():31};
+const lastDay=(a,cap)=>{let n=0;(a||[]).forEach((v,i)=>{if(v)n=i+1});return Math.min(n,cap||31)};
+const cumu=a=>{let c=0;return a.map(v=>c+=v||0)};
+// data tren harian untuk satu parameter (sa/vf) di satu wilayah
+function trendData(d,p,W,key){const h=(d&&d.harian_fp||[]).find(x=>x.wilayah===W);if(!h)return null;const D=daysOf(key);const n=key===bulanOf(d)&&d.hari_mtd?lastDay(h[p],d.hari_mtd):lastDay(h[p],D);return{D,n,cum:cumu(h[p].slice(0,n)),target:h[p+'_target']}}
+function trendChart(svg,cur,prev,labels){
+  const draw=()=>{
+    const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+    const D=Math.max(cur?cur.D:0,prev?prev.D:0,28),m={l:56,r:W<520?50:74,t:18,b:30},w=W-m.l-m.r,h=H-m.t-m.b;
+    const lastC=cur&&cur.n?cur.cum[cur.n-1]:0,lastP=prev&&prev.n?prev.cum[prev.n-1]:0;
+    const max=Math.max(lastC,lastP,cur&&cur.target||0)*1.08||1;
+    const x=i=>m.l+(i/(D-1))*w,y=v=>m.t+h-(v/max)*h;
+    const step=Math.pow(10,Math.floor(Math.log10(max/4)));const tick=[1,2,5,10].map(s=>s*step).find(s=>max/s<=5);
+    let g='';for(let v=0;v<=max;v+=tick)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+    const line=(s,col,wd,dash)=>s&&s.n?`<polyline points="${s.cum.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linejoin="round" stroke-linecap="round"${dash?' stroke-dasharray="6 5"':''}/>`:'';
+    const tl=cur&&cur.target?`<line x1="${x(0)}" y1="${y(cur.target/cur.D)}" x2="${x(cur.D-1)}" y2="${y(cur.target)}" stroke="var(--mut)" stroke-width="1.2" stroke-dasharray="3 4" opacity=".7"/><text x="${x(cur.D-1)}" y="${y(cur.target)-8}" text-anchor="end" style="fill:var(--mut)">Target ${fmt(cur.target)}</text>`:'';
+    const dot=(s,col,bold)=>{if(!s||!s.n)return'';const lx=x(s.n-1),ly=y(s.cum[s.n-1]),right=lx+10+70<W;return`<circle cx="${lx}" cy="${ly}" r="${bold?5:4}" fill="${col}"/><text ${right?`x="${lx+9}"`:`x="${lx-9}" text-anchor="end"`} y="${ly-9}" style="fill:${bold?'var(--ink)':'var(--mut)'};font-weight:${bold?700:600}">${fmt(s.cum[s.n-1])}</text>`};
+    const ticks=[1,5,10,15,20,25,D].filter((d,i,a)=>a.indexOf(d)===i&&(W>=520||d%10===0||d===1||d===D)).map(d=>`<text x="${x(d-1)}" y="${H-8}" text-anchor="middle">${d}</text>`).join('');
+    const area=cur&&cur.n>1?`<polygon points="${x(0)},${y(0)} ${cur.cum.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')} ${x(cur.n-1)},${y(0)}" fill="#e4002b" opacity=".1"/>`:'';
+    svg.innerHTML=g+tl+line(prev,'#9aa0a6',2.5)+area+line(cur,'#e4002b',3.5)+dot(prev,'#9aa0a6')+dot(cur,'#e4002b',1)+ticks;
+    svg.setAttribute('aria-label',labels);
+  };
+  if(svg._ro)svg._ro.disconnect();const ro=new ResizeObserver(draw);ro.observe(svg);svg._ro=ro;
+}
+function barsChart(svg,groups,hl){
+  const draw=()=>{
+    const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+    const m={l:8,r:8,t:22,b:26},w=W-m.l-m.r,h=H-m.t-m.b,n=groups.length;
+    const max=Math.max(...groups.flatMap(g=>[g.prev||0,g.cur||0]),1)*1.12;
+    const gw=w/n,bw=Math.min(28,gw*.32),y=v=>m.t+h-(v/max)*h;
+    const short=v=>v>=1e6?(v/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+'jt':v>=1e4?(v/1e3).toLocaleString('id-ID',{maximumFractionDigits:0})+'rb':fmt(v);
+    let s=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>`;
+    groups.forEach((g,i)=>{const cx=m.l+gw*i+gw/2,dim=hl&&hl!==g.key?' opacity=".3"':'';
+      s+=`<g${dim}><rect x="${cx-bw-2}" y="${y(g.prev||0)}" width="${bw}" height="${y(0)-y(g.prev||0)}" rx="3" fill="#9aa0a6"><title>${esc(g.label)} bulan lalu: ${fmt(g.prev)}</title></rect><rect x="${cx+2}" y="${y(g.cur||0)}" width="${bw}" height="${y(0)-y(g.cur||0)}" rx="3" fill="#e4002b"><title>${esc(g.label)} bulan ini: ${fmt(g.cur)}</title></rect>`+
+        (W/n>70?`<text x="${cx-bw/2-2}" y="${y(g.prev||0)-5}" text-anchor="middle" style="font-size:10.5px;fill:var(--mut)">${short(g.prev||0)}</text>`:'')+
+        `<text x="${cx+bw/2+2}" y="${y(g.cur||0)-5}" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--ink)">${short(g.cur||0)}</text><text x="${cx}" y="${H-8}" text-anchor="middle" style="font-size:11.5px">${esc(g.label)}</text></g>`});
+    svg.innerHTML=s;
+  };
+  if(svg._ro)svg._ro.disconnect();const ro=new ResizeObserver(draw);ro.observe(svg);svg._ro=ro;
+}
+// ---- PPT
+let PPTLIB=null;
+function loadPpt(){if(window.PptxGenJS)return Promise.resolve(window.PptxGenJS);if(PPTLIB)return PPTLIB;
+  const tryLoad=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=()=>window.PptxGenJS?ok(window.PptxGenJS):no(new Error('x'));s.onerror=()=>{s.remove();no(new Error('x'))};document.head.appendChild(s)});
+  PPTLIB=tryLoad('https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js').catch(()=>tryLoad('https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js')).catch(()=>{PPTLIB=null;throw new Error('Pembuat PPT belum termuat. Periksa koneksi internet lalu coba lagi.')});
+  return PPTLIB}
+async function buildPpt(d,key,W,out){
+  const Pptx=await loadPpt();const pp=new Pptx();pp.layout='LAYOUT_WIDE';pp.title='Summary Digipos Lombok '+(d.tanggal||'');pp.author='Scorecard Lombok';
+  const F='Poppins',RED='E4002B',INK='1F2328',MUT='6B7078',GR='9AA0A6',LINE='E3E5E9',SOFT='FDECEF';
+  const LOGO=document.getElementById('logoPpt').textContent.trim();
+  const S=d.summary,idx=W==='Lombok'?0:d.kabupaten.indexOf(W)+1;
+  const pct=x=>x==null?'–':Math.round(x*100)+'%';const num=v=>v==null?'–':Number(v).toLocaleString('id-ID',{maximumFractionDigits:0});
+  const mom=(a,b)=>b?a/b-1:null;const momS=x=>x==null?'–':(x>=0?'▲ +':'▼ ')+Math.round(x*100)+'%';
+  const colOf=x=>x==null?MUT:x>=1?'127A43':x>=.8?'A35D00':'C4001F';
+  const fillOf=x=>x==null?'F6F7F9':x>=1?'E6F4EC':x>=.8?'FDF1E0':'FDE8EC';
+  const sub=`${W} · Data s.d. ${d.tanggal||'-'} (hari ke-${d.hari_mtd||'-'})`;
+  let pg=0;
+  const frame=(title,kicker)=>{const s=pp.addSlide();pg++;s.background={color:'FFFFFF'};
+    s.addShape(pp.ShapeType.ellipse,{x:11.35,y:-1.6,w:3.6,h:3.6,fill:{color:RED,transparency:90},line:{type:'none'}});
+    s.addShape(pp.ShapeType.ellipse,{x:12.3,y:-.6,w:2.2,h:2.2,fill:{color:RED,transparency:82},line:{type:'none'}});
+    s.addShape(pp.ShapeType.rect,{x:0,y:0,w:.16,h:7.5,fill:{color:RED},line:{type:'none'}});
+    s.addText(kicker||'SUMMARY DIGIPOS',{x:.55,y:.32,w:9,h:.3,fontFace:F,fontSize:11,bold:true,color:RED,charSpacing:2});
+    s.addText(title,{x:.55,y:.6,w:10.6,h:.7,fontFace:F,fontSize:26,bold:true,color:INK});
+    s.addImage({data:LOGO,x:12.05,y:.28,w:.95,h:.95});
+    s.addShape(pp.ShapeType.line,{x:.55,y:7.02,w:12.25,h:0,line:{color:LINE,width:1}});
+    s.addText('Scorecard Lombok · '+sub,{x:.55,y:7.06,w:10,h:.3,fontFace:F,fontSize:9,color:MUT});
+    s.addText(String(pg),{x:12.3,y:7.06,w:.5,h:.3,fontFace:F,fontSize:9,color:MUT,align:'right'});
+    return s};
+  // 1. cover
+  {const s=pp.addSlide();pg++;s.background={color:RED};
+    s.addShape(pp.ShapeType.ellipse,{x:7.6,y:-2.2,w:8.4,h:8.4,fill:{color:'FFFFFF',transparency:90},line:{type:'none'}});
+    s.addShape(pp.ShapeType.ellipse,{x:9.2,y:3.3,w:6,h:6,fill:{color:'FFFFFF',transparency:93},line:{type:'none'}});
+    s.addShape(pp.ShapeType.ellipse,{x:-1.4,y:5.6,w:3.2,h:3.2,fill:{color:'FFFFFF',transparency:92},line:{type:'none'}});
+    s.addShape(pp.ShapeType.ellipse,{x:8.95,y:1.45,w:3.9,h:3.9,fill:{color:'FFFFFF'},line:{type:'none'},shadow:{type:'outer',blur:18,offset:4,angle:90,color:'7A0017',opacity:.35}});
+    s.addImage({data:LOGO,x:9.2,y:1.7,w:3.4,h:3.4});
+    s.addText('SCORECARD LOMBOK',{x:.8,y:1.55,w:7.6,h:.4,fontFace:F,fontSize:14,bold:true,color:'FFFFFF',charSpacing:4});
+    s.addText('Summary Digipos',{x:.8,y:2.0,w:7.8,h:1.2,fontFace:F,fontSize:50,bold:true,color:'FFFFFF'});
+    s.addText(`Capaian ${bulanNama(key)}`,{x:.8,y:3.15,w:7.6,h:.6,fontFace:F,fontSize:24,color:'FFFFFF'});
+    s.addShape(pp.ShapeType.roundRect,{x:.8,y:4.15,w:5.6,h:.62,rectRadius:.31,fill:{color:'FFFFFF',transparency:85},line:{color:'FFFFFF',width:1}});
+    s.addText(`${W} · s.d. ${d.tanggal||'-'}`,{x:.8,y:4.15,w:5.6,h:.62,fontFace:F,fontSize:15,bold:true,color:'FFFFFF',align:'center',valign:'middle'});
+    s.addText('Telkomsel · Sales Force & Direct Sales Lombok',{x:.8,y:6.55,w:8,h:.4,fontFace:F,fontSize:12,color:'FFFFFF'});
+  }
+  // 2. ringkasan KPI
+  {const s=frame('Ringkasan capaian','SUMMARY DIGIPOS · '+W.toUpperCase());
+    const F6=S.wilayah.map(f=>({p:f.parameter,...f.data[idx]}));
+    F6.forEach((f,i)=>{const c=i%3,r=Math.floor(i/3),x=.55+c*4.12,y=1.55+r*2.7,col=colOf(f.target?f.pct:null);
+      s.addShape(pp.ShapeType.roundRect,{x,y,w:3.92,h:2.5,rectRadius:.12,fill:{color:'FFFFFF'},line:{color:LINE,width:1},shadow:{type:'outer',blur:10,offset:2,angle:90,color:'000000',opacity:.08}});
+      s.addShape(pp.ShapeType.rect,{x,y:y+.25,w:.09,h:.5,fill:{color:PCOL[i%PCOL.length].slice(1)},line:{type:'none'}});
+      s.addText(f.p,{x:x+.3,y:y+.2,w:3.4,h:.6,fontFace:F,fontSize:15,bold:true,color:INK,valign:'middle'});
+      s.addText(f.target?pct(f.pct):'–',{x:x+.3,y:y+.8,w:2.2,h:.85,fontFace:F,fontSize:40,bold:true,color:col,valign:'middle'});
+      s.addText([{text:'% target',options:{breakLine:true}},{text:'RR '+pct(f.rr)}],{x:x+2.3,y:y+.88,w:1.5,h:.7,fontFace:F,fontSize:11,color:MUT,valign:'middle'});
+      const mm=mom(f.actual,f.m1);
+      s.addText([{text:`${num(f.actual)} / ${num(f.target)}`,options:{color:INK,breakLine:true}},{text:'MoM '+momS(mm),options:{color:mm==null?MUT:mm>=0?'127A43':'C4001F',bold:true}}],{x:x+.3,y:y+1.7,w:3.5,h:.65,fontFace:F,fontSize:12,valign:'middle'});
+    });
+  }
+  // 3. tren harian
+  if(out.trend&&out.trend.some(t=>t.cur||t.prev)){const s=frame('Tren harian ST SA & ST VF','KUMULATIF HARIAN · '+bulanNama(key).toUpperCase()+' VS '+bulanNama(prevBulan(key)).toUpperCase());
+    out.trend.forEach((t,i)=>{const x=.55+i*6.2;
+      s.addText(t.label,{x,y:1.45,w:5.9,h:.45,fontFace:F,fontSize:16,bold:true,color:INK});
+      const D=Math.max(t.cur?t.cur.D:0,t.prev?t.prev.D:0,28),labels=Array.from({length:D},(_,k)=>String(k+1));
+      const ser=[];if(t.prev&&t.prev.n)ser.push({name:bulanNama(prevBulan(key)),labels,values:labels.map((_,k)=>k<t.prev.n?t.prev.cum[k]:null)});
+      if(t.cur&&t.cur.n)ser.push({name:bulanNama(key),labels,values:labels.map((_,k)=>k<t.cur.n?t.cur.cum[k]:null)});
+      if(!ser.length)return;
+      s.addChart(pp.ChartType.line,ser,{x,y:1.9,w:5.95,h:4.3,chartColors:ser.length===2?[GR,RED]:[t.cur&&t.cur.n?RED:GR],lineSize:3,lineDataSymbol:'circle',lineDataSymbolSize:5,showLegend:true,legendPos:'b',legendFontFace:F,legendFontSize:11,catAxisLabelFontFace:F,valAxisLabelFontFace:F,catAxisLabelFontSize:9,valAxisLabelFontSize:9,catAxisLabelColor:MUT,valAxisLabelColor:MUT,valGridLine:{color:LINE,size:.75},catGridLine:{style:'none'},valAxisLabelFormatCode:'#,##0',catAxisLabelFrequency:5,displayBlanksAs:'gap'});
+      const lc=t.cur&&t.cur.n?t.cur.cum[t.cur.n-1]:null,lp=t.prev&&t.cur&&t.cur.n?t.prev.cum[Math.min(t.cur.n,t.prev.n)-1]:null;
+      s.addText([{text:`${bulanNama(key)}: `,options:{color:MUT}},{text:num(lc),options:{bold:true,color:RED}},{text:`   ·   ${bulanNama(prevBulan(key))} (hari yang sama): `,options:{color:MUT}},{text:num(lp),options:{bold:true,color:INK}}],{x,y:6.25,w:5.95,h:.4,fontFace:F,fontSize:10.5});
+    });
+    s.addText('Sumber: DAILY ST FINPAY. Merah = bulan berjalan, abu-abu = bulan lalu.',{x:.55,y:6.62,w:12,h:.3,fontFace:F,fontSize:9,color:MUT,italic:true});
+  }
+  // 4-5. pencapaian per parameter vs bulan lalu
+  const kabs=d.kabupaten;
+  for(let i=0;i<S.wilayah.length;i+=3){const grp=S.wilayah.slice(i,i+3);const s=frame('Pencapaian per parameter vs bulan lalu','ACTUAL PER KABUPATEN · PERIODE YANG SAMA');
+    grp.forEach((f,j)=>{const x=.55+j*4.12;
+      s.addShape(pp.ShapeType.roundRect,{x,y:1.5,w:3.92,h:5.3,rectRadius:.12,fill:{color:'FFFFFF'},line:{color:LINE,width:1}});
+      s.addShape(pp.ShapeType.rect,{x,y:1.72,w:.09,h:.45,fill:{color:PCOL[(i+j)%PCOL.length].slice(1)},line:{type:'none'}});
+      const c=f.data[idx],mm=mom(c.actual,c.m1);
+      s.addText(f.parameter,{x:x+.28,y:1.65,w:3.5,h:.6,fontFace:F,fontSize:16,bold:true,color:INK,valign:'middle'});
+      s.addText([{text:pct(c.target?c.pct:null)+' ',options:{bold:true,color:colOf(c.target?c.pct:null),fontSize:20}},{text:'target · MoM ',options:{color:MUT,fontSize:11}},{text:momS(mm),options:{bold:true,color:mm==null?MUT:mm>=0?'127A43':'C4001F',fontSize:11}}],{x:x+.28,y:2.25,w:3.55,h:.5,fontFace:F,valign:'middle'});
+      const labels=kabs.map(kshort);
+      s.addChart(pp.ChartType.bar,[{name:'Bulan lalu',labels,values:f.data.slice(1).map(z=>z.m1||0)},{name:'Bulan ini',labels,values:f.data.slice(1).map(z=>z.actual||0)}],{x:x+.1,y:2.8,w:3.72,h:3.9,barDir:'col',barGrouping:'clustered',barGapWidthPct:60,chartColors:[GR,RED],showLegend:true,legendPos:'b',legendFontFace:F,legendFontSize:10,catAxisLabelFontFace:F,valAxisLabelFontFace:F,catAxisLabelFontSize:9,valAxisLabelFontSize:8,catAxisLabelColor:INK,valAxisLabelColor:MUT,valGridLine:{color:LINE,size:.5},valAxisLabelFormatCode:'#,##0',showValue:true,dataLabelFontFace:F,dataLabelFontSize:7,dataLabelColor:INK,dataLabelFormatCode:'#,##0',dataLabelPosition:'outEnd'});
+    });
+  }
+  // 6. tabel per kabupaten
+  {const s=frame('Capaian per kabupaten','% TARGET · RUN RATE · ACTUAL');
+    const hdr=['Parameter','Lombok',...kabs].map((t,k)=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:k?RED:'B8001F'},align:k?'center':'left',fontSize:12}}));
+    const rows=S.wilayah.map(f=>[{text:f.parameter,options:{bold:true,color:INK,fontSize:12}},...f.data.map(c=>({text:[{text:pct(c.target?c.pct:null),options:{bold:true,fontSize:15,color:colOf(c.target?c.pct:null),breakLine:true}},{text:`RR ${pct(c.rr)} · ${num(c.actual)}`,options:{fontSize:9,color:MUT}}],options:{align:'center',fill:{color:fillOf(c.target?c.pct:null)}}}))]);
+    s.addTable([hdr,...rows],{x:.55,y:1.55,w:12.25,colW:[2.05,1.7,1.7,1.7,1.7,1.7,1.7],fontFace:F,border:{type:'solid',color:'FFFFFF',pt:2},rowH:[.5,...rows.map(()=>.78)],valign:'middle'});
+  }
+  // 7. outlet
+  {const F6=S.wilayah.map(f=>({p:f.parameter,...f.data[idx]})).filter(f=>f.pjp&&(f.oa||f.op));
+    if(F6.length){const s=frame('Outlet aktif & produktif','DIBANDING OUTLET PJP · '+W.toUpperCase());
+      const hdr=['Parameter','Outlet PJP','OA','% OA','MoM OA','OP','% OP','MoM OP'].map((t,k)=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:RED},align:k?'center':'left'}}));
+      const cell=(t,o={})=>({text:t,options:{align:'center',...o}});
+      const rows=F6.map((f,r)=>{const z=r%2?{fill:{color:'F7F7F9'}}:{};const a=mom(f.oa,f.oa1),b=mom(f.op,f.op1);return[{text:f.p,options:{bold:true,...z}},cell(num(f.pjp),z),cell(num(f.oa),z),cell(pct(f.oa/f.pjp),{bold:true,...z}),cell(momS(a),{color:a==null?MUT:a>=0?'127A43':'C4001F',...z}),cell(num(f.op),z),cell(pct(f.op/f.pjp),{bold:true,...z}),cell(momS(b),{color:b==null?MUT:b>=0?'127A43':'C4001F',...z})]});
+      s.addTable([hdr,...rows],{x:.55,y:1.6,w:12.25,colW:[2.25,1.45,1.35,1.4,1.55,1.35,1.4,1.5],fontFace:F,fontSize:13,color:INK,border:{type:'solid',color:LINE,pt:.75},rowH:.6,valign:'middle'});
+      s.addText('OA = outlet aktif, OP = outlet produktif. MoM dibanding periode yang sama bulan lalu.',{x:.55,y:6.55,w:12,h:.3,fontFace:F,fontSize:9.5,color:MUT,italic:true});
+    }}
+  // 8+. segmen
+  const segTable=(s,g,x,y,w)=>{
+    s.addText(g.nama,{x,y,w,h:.4,fontFace:F,fontSize:14,bold:true,color:INK});
+    const hdr=['Segmen','Target','Actual','M-1','% target','MoM'].map((t,k)=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:RED},align:k?'center':'left',fontSize:10.5}}));
+    const rows=g.items.map(it=>{const tot=/^(all|total)/i.test(it.nama),z=tot?{bold:true,fill:{color:SOFT}}:{},m=mom(it.actual,it.m1);return[{text:it.nama,options:{...z}},{text:num(it.target),options:{align:'right',...z}},{text:num(it.actual),options:{align:'right',...z}},{text:num(it.m1),options:{align:'right',color:MUT,...z}},{text:it.target?pct(it.pct):'–',options:{align:'center',bold:true,color:colOf(it.target?it.pct:null),...z}},{text:momS(m),options:{align:'center',color:m==null?MUT:m>=0?'127A43':'C4001F',...z}}]});
+    s.addTable([hdr,...rows],{x,y:y+.44,w,colW:[w*.3,w*.14,w*.14,w*.13,w*.15,w*.14],fontFace:F,fontSize:10.5,color:INK,border:{type:'solid',color:LINE,pt:.5},rowH:.36,valign:'middle'});
+  };
+  const segH=g=>.44+(g.items.length+1)*.36+.32,CAP=5.35;
+  const pages=[];let cur=null;
+  (out.segs||[]).forEach(g=>{const h=segH(g);
+    if(!cur)cur=[[],[]];
+    let ci=cur.findIndex(c=>c.reduce((a,x)=>a+segH(x),0)+h<=CAP&&(c.length||true));
+    if(ci===1&&!cur[0].length)ci=0;
+    if(ci<0){pages.push(cur);cur=[[],[]];ci=0}
+    if(ci===0&&cur[1].length){pages.push(cur);cur=[[],[]]}
+    cur[ci].push(g)});
+  if(cur)pages.push(cur);
+  pages.forEach(pc=>{const all=pc.flat();const s=frame(all.length===1?all[0].nama:'Rincian segmen','SUMMARY DIGIPOS · LOMBOK');
+    if(all.length===1){segTable(s,all[0],.55,1.45,12.25);return}
+    pc.forEach((col,i)=>{let y=1.45;col.forEach(g=>{segTable(s,g,.55+i*6.25,y,6.0);y+=segH(g)})})});
+  // penutup
+  {const s=pp.addSlide();s.background={color:RED};
+    s.addShape(pp.ShapeType.ellipse,{x:-2,y:-2.5,w:7,h:7,fill:{color:'FFFFFF',transparency:91},line:{type:'none'}});
+    s.addShape(pp.ShapeType.ellipse,{x:9.5,y:3.6,w:6,h:6,fill:{color:'FFFFFF',transparency:92},line:{type:'none'}});
+    s.addShape(pp.ShapeType.ellipse,{x:5.67,y:1.25,w:2,h:2,fill:{color:'FFFFFF'},line:{type:'none'}});
+    s.addImage({data:LOGO,x:5.77,y:1.35,w:1.8,h:1.8});
+    s.addText('Terima kasih',{x:0,y:3.5,w:13.33,h:.9,fontFace:F,fontSize:40,bold:true,color:'FFFFFF',align:'center'});
+    s.addText('Scorecard Lombok · Summary Digipos '+bulanNama(key),{x:0,y:4.4,w:13.33,h:.5,fontFace:F,fontSize:16,color:'FFFFFF',align:'center'});
+  }
+  return pp;
 }
 
 // ---- peta wilayah
@@ -518,6 +694,7 @@ function petaPick(id){const pt=st.peta;pt.kec=null;pt.sel=pt.sel===id?null:id;pt
   else{pt.vb=boxOf(st.kab);pt.vbKab=st.kab||''}
   render()}
 function petaZoom(f){const pt=st.peta,[x,y,w,h]=pt.vb,cx=x+w/2,cy=y+h/2,nw=Math.min(Math.max(w*f,60),GEO.w*1.4),nh=nw*h/w;pt.vb=[cx-nw/2,cy-nh/2,nw,nh];const s=document.getElementById('pmap');s&&s._draw&&s._draw()}
+const segName=g=>{const n=g.items.map(i=>i.nama.toLowerCase());const sub=n.includes('simpati')?'per brand':n.some(x=>/pareto|retail/.test(x))?'per tipe outlet':n.some(x=>/youth|ssgj|fmc/.test(x))?'per segmen':n.some(x=>/^\d+[hd]$/.test(x))?'per masa aktif':'';return g.grup+(sub?' '+sub:'')};
 const VIEWS={
 fundamental(){
   const W=st.kab||'Lombok',idx=W==='Lombok'?0:DB.kabupaten.indexOf(W)+1;
@@ -551,15 +728,28 @@ summary(){
   const title=best?`${best.p} ${P(best.pct)} dari target`+(worst&&worst!==best?`, ${worst.p} baru ${P(worst.pct)}`:''):'Summary Digipos';
   const mat=S.wilayah.map(f=>`<tr><td><b>${esc(f.parameter)}</b></td>${f.data.map(c=>`<td class="n h-${cls(c.pct)}" data-v="${c.pct??''}" title="${fmt(c.actual)} / ${fmt(c.target)}">${P(c.pct)}<small>RR ${P(c.rr)}</small><small>${fmt(c.actual)}</small></td>`).join('')}</tr>`).join('');
   const out=F.filter(f=>f.pjp&&(f.oa||f.op)).map(f=>`<tr><td><b>${esc(f.p)}</b></td><td class="n">${fmt(f.pjp)}</td><td class="n">${fmt(f.oa)}</td><td class="n" data-v="${f.oa/f.pjp}">${P(f.oa/f.pjp)}</td><td class="n">${momS(mom(f.oa,f.oa1))}</td><td class="n">${fmt(f.op)}</td><td class="n" data-v="${f.op/f.pjp}">${P(f.op/f.pjp)}</td><td class="n">${momS(mom(f.op,f.op1))}</td></tr>`).join('');
-  const seen={};const gname=g=>{const n=g.items.map(i=>i.nama.toLowerCase());const sub=n.includes('simpati')?'per brand':n.some(x=>/pareto|retail/.test(x))?'per tipe outlet':n.some(x=>/youth|ssgj|fmc/.test(x))?'per segmen':n.some(x=>/^\d+[hd]$/.test(x))?'per masa aktif':'';return g.grup+(sub?' '+sub:'')};
+  const gname=segName;
   const segs=(S.segmen||[]).map(g=>{const nm=gname(g);const rows=g.items.map(i=>`<tr${/^(all|total)/i.test(i.nama)?' class="tot"':''}><td>${esc(i.nama)}</td><td class="n">${fmt(i.target)}</td><td class="n">${fmt(i.actual)}</td><td class="n">${fmt(i.m1)}</td><td class="n h-${cls(i.pct)}" data-v="${i.pct??''}">${P(i.pct)}<small>RR ${P(i.rr)}</small></td><td class="n">${momS(mom(i.actual,i.m1))}</td><td class="n">${fmt(i.oa)}</td><td class="n">${fmt(i.op)}</td></tr>`).join('');
     return`<div class="card"><h2>${esc(nm)}<small>Lombok</small></h2><div class="scroll"><table><thead><tr><th>Segmen</th><th class="n">Target</th><th class="n">Actual</th><th class="n">Actual M-1</th><th class="n">% target</th><th class="n">MoM</th><th class="n">OA/DSA</th><th class="n">OP/DSP</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}).join('');
+  const key=bulanOf(DB),pk=prevBulan(key),hasFp=(DB.harian_fp||[]).some(h=>h.wilayah===W);
+  const lg=`<div class="lgd"><span><i style="background:#e4002b"></i>${esc(bulanNama(key))}</span><span><i style="background:#9aa0a6"></i>${esc(bulanNama(pk))}</span><span><i style="background:var(--mut);opacity:.6;height:2px"></i>Laju target</span></div>`;
+  const pcards=S.wilayah.map((f,i)=>{const c=f.data[idx],mm=mom(c.actual,c.m1);return`<div class="pcard" style="--pc:${PCOL[i%PCOL.length]}"><h3><span>${esc(f.parameter)}</span><b class="${c.target?'t-'+cls(c.pct):''}" style="color:${c.target?`var(--${cls(c.pct)||'mut'})`:'var(--mut)'}">${c.target?P(c.pct):'–'}</b></h3><div class="pm">MoM <b style="color:${mm==null?'var(--mut)':mm>=0?'var(--ok)':'var(--bad)'}">${momS(mm)}</b> · ${fmt(c.actual)} vs ${fmt(c.m1)} bulan lalu</div><svg id="pb${i}" role="img" aria-label="${esc(f.parameter)} per kabupaten, bulan lalu dan bulan ini"></svg></div>`}).join('');
   return{title,html:`
   <div class="kpis">${F.map(f=>`<div class="kpi k-${cls(f.pct)}"><span>${esc(f.p)}</span><strong>${f.target?P(f.pct):'–'}</strong><em>RR ${P(f.rr)} · MoM ${momS(mom(f.actual,f.m1))}</em><em>${fmt(f.actual)} / ${fmt(f.target)}</em></div>`).join('')}</div>
+  ${hasFp?`<div class="grid2">${[['sa','ST SA'],['vf','ST VF']].map(([p,l])=>`<div class="card"><h2>Tren harian ${l}<small>${esc(W)} · kumulatif, sumber Finpay</small></h2>${lg}<div class="fig"><svg id="tr_${p}" role="img"></svg></div><p class="tnote" id="trn_${p}"></p></div>`).join('')}</div>`:''}
+  <div class="card"><h2>Pencapaian per parameter vs bulan lalu<small>actual per kabupaten, periode yang sama · angka besar = % target ${esc(W)}</small></h2><div class="lgd"><span><i class="sq" style="background:#9aa0a6"></i>Bulan lalu (M-1)</span><span><i class="sq" style="background:#e4002b"></i>Bulan ini</span></div><div class="pgrid">${pcards}</div></div>
   <div class="card"><h2>Capaian per kabupaten<small>Summary Digipos · % target, di bawahnya %RR dan realisasi</small></h2><div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Lombok</th>${DB.kabupaten.map(k=>`<th class="n">${kd(k)}${esc(k.replace('Lombok ','L. '))}</th>`).join('')}</tr></thead><tbody>${mat}</tbody></table></div></div>
   ${out?`<div class="card"><h2>Outlet aktif & produktif<small>${esc(W)} · dibanding outlet PJP, MoM terhadap bulan lalu</small></h2><div class="scroll"><table><thead><tr><th>Parameter</th><th class="n">Outlet PJP</th><th class="n">OA</th><th class="n">% OA</th><th class="n">MoM OA</th><th class="n">OP</th><th class="n">% OP</th><th class="n">MoM OP</th></tr></thead><tbody>${out}</tbody></table></div></div>`:''}
   ${segs}
-  <p class="note">Sumber: sheet SUMMARY DIGIPOS. Rincian per segmen berlaku untuk seluruh Lombok.</p>`};
+  <p class="note">Sumber: sheet SUMMARY DIGIPOS (tren harian dari DAILY ST FINPAY). Rincian per segmen berlaku untuk seluruh Lombok.</p>`,
+  after(){
+    S.wilayah.forEach((f,i)=>{const el=document.getElementById('pb'+i);if(el)barsChart(el,DB.kabupaten.map((k,j)=>({key:k,prev:f.data[j+1].m1,cur:f.data[j+1].actual,label:kshort(k).replace(/^Lombok /,'L. ')})),st.kab)});
+    if(!hasFp)return;const cur={sa:trendData(DB,'sa',W,key),vf:trendData(DB,'vf',W,key)};
+    const paint=pd=>{[['sa','ST SA'],['vf','ST VF']].forEach(([p,l])=>{const el=document.getElementById('tr_'+p);if(!el)return;const pv=pd?trendData(pd,p,W,pk):null;trendChart(el,cur[p],pv,`Tren ${l} ${W}`);
+      const n=document.getElementById('trn_'+p),c=cur[p];if(!n||!c)return;const lc=c.n?c.cum[c.n-1]:0,lp=pv&&c.n?pv.cum[Math.min(c.n,pv.n)-1]:null;
+      n.innerHTML=`${esc(bulanNama(key))} s.d. hari ke-${c.n}: <b>${fmt(lc)}</b>`+(pv?` · ${esc(bulanNama(pk))} hari yang sama: <b>${fmt(lp)}</b>`+(lp?` (${momS(lc/lp-1)})`:''):` · data ${esc(bulanNama(pk))} belum tersedia`)})};
+    paint(null);dataBulan(pk).then(pd=>{if(pd)paint(pd)}).catch(()=>{});
+  }};
 },
 'kpi-sf'(){
   const all=filt(DB.sf);const avg=all.length?all.reduce((a,r)=>a+r.kpi,0)/all.length:0;
@@ -848,7 +1038,7 @@ const BYN={};
 async function resolveNames(ids){if(!USER||!ids.length)return;try{const ps=await USER.profiles(ids);ids.forEach(i=>BYN[i]=ps[i]?.name||'Admin');document.querySelectorAll('[data-by]').forEach(s=>s.textContent=BYN[s.dataset.by]||'');setUpd()}catch(e){}}
 
 const LBL={fundamental:'Ringkasan · Fundamental',summary:'Ringkasan · Summary Digipos','kpi-sf':'Sales Force · KPI SF','harian-sf':'Sales Force · Harian',pjp:'Sales Force · Outlet PJP','kpi-ds':'Direct Sales · KPI DS','harian-ds':'Direct Sales · Harian',peringkat:'Peringkat',peta:'Ringkasan · Peta wilayah SF & DS',coaching:'Lainnya · Coaching SF & DS',data:'Admin · Update data',edit:'Admin · Edit data'};
-const ADMIN_VIEWS=['data','edit'];
+const ADMIN_VIEWS=['data','edit'];const HIDDEN_VIEWS=['fundamental'];
 function setUpd(){
   let t=`Data iDSR s.d. ${DB.tanggal||'-'} (hari ke-${mtd()})`;
   if(VIEWARCH){document.getElementById('upd').textContent=t+' · arsip bulan '+bulanNama(VIEWARCH);return}
@@ -857,12 +1047,12 @@ function setUpd(){
   document.getElementById('upd').textContent=t;
 }
 function render(){
-  let v=VIEWS[st.view]?st.view:'fundamental';if(ADMIN_VIEWS.includes(v)&&ROLE!=='admin')v='fundamental';let out;
+  let v=VIEWS[st.view]&&!HIDDEN_VIEWS.includes(st.view)?st.view:'summary';if(ADMIN_VIEWS.includes(v)&&ROLE!=='admin')v='summary';let out;
   const bl=daftarBulan(),cur=bulanOf(DB);if(st.bulan&&!bl.includes(st.bulan))st.bulan='';
   const fb=document.getElementById('fBulan');fb.innerHTML=bl.map(k=>`<option value="${k}">${esc(bulanNama(k))}${k===cur?' (terbaru)':''}</option>`).join('');fb.value=st.bulan||cur;
-  fb.parentNode.hidden=NOMONTH.includes(v)||bl.length<2;
+  fb.parentNode.hidden=NOMONTH.includes(v)||bl.length<2;fQ.hidden=v==='summary';document.getElementById('pptBtn').hidden=v!=='summary'||!(DBREAL().summary||ARSIP[st.bulan]&&ARSIP[st.bulan].summary);
   const arch=st.bulan&&st.bulan!==cur&&!NOMONTH.includes(v)?st.bulan:'';
-  const REAL=DB;let swapped=false;
+  const REAL=DB;_REAL=DB;let swapped=false;
   if(arch){
     if(!ARSIP[arch]){setUpd();document.getElementById('title').textContent='Memuat data '+bulanNama(arch)+'…';V.innerHTML=`<div class="card empty">Memuat data bulan ${esc(bulanNama(arch))}…</div>`;
       if(!ARSIPLOAD[arch])ARSIPLOAD[arch]=loadBulan(arch).then(d=>{if(d)ARSIP[arch]=d;else{V.innerHTML=`<div class="card empty">Data bulan ${esc(bulanNama(arch))} belum tersimpan. Admin bisa mengunggah file bulan itu di menu Update data.</div>`;delete ARSIPLOAD[arch];return}if(st.bulan===arch)render()});
@@ -881,8 +1071,18 @@ function render(){
   setupSort();
   out.after&&out.after();
   hydrateFotos();
-  }finally{if(swapped)DB=REAL}
+  }finally{if(swapped)DB=REAL;_REAL=null}
 }
+document.getElementById('pptBtn').addEventListener('click',async e=>{const b=e.currentTarget;if(b.disabled)return;const lbl=b.innerHTML;b.disabled=true;b.lastChild.textContent=' Menyiapkan PPT…';
+  try{const real=DB,cur=bulanOf(real),key=st.bulan&&st.bulan!==cur?st.bulan:cur,d=key===cur?real:ARSIP[key];if(!d||!d.summary)throw new Error('Data Summary belum tersedia untuk bulan ini.');
+    const W=st.kab||'Lombok',pk=prevBulan(key),pd=await dataBulan(pk).catch(()=>null);
+    const trend=[['sa','ST SA'],['vf','ST VF']].map(([p,l])=>({label:'Tren harian '+l,cur:trendData(d,p,W,key),prev:pd?trendData(pd,p,W,pk):null}));
+    const segs=(d.summary.segmen||[]).map(g=>({nama:segName(g),items:g.items}));
+    const pp=await buildPpt(d,key,W,{trend,segs});
+    await pp.writeFile({fileName:`Summary_Digipos_${W.replace(/\s+/g,'_')}_${(d.tanggal||key).replace(/\s+/g,'_')}.pptx`});
+    b.lastChild.textContent=' PPT terunduh';setTimeout(()=>{b.innerHTML=lbl;b.disabled=false},2500)}
+  catch(er){b.innerHTML=lbl;b.disabled=false;alertMsg(er.message||'Gagal membuat PPT.')}});
+function alertMsg(t){let m=document.getElementById('pptMsg');if(!m){m=document.createElement('p');m.id='pptMsg';m.className='err-msg';document.getElementById('upd').after(m)}m.textContent=t;setTimeout(()=>m.remove(),6000)}
 document.getElementById('fBulan').addEventListener('change',e=>{const k=e.target.value;st.bulan=k===bulanOf(DB)?'':k;render()});
 V.addEventListener('click',e=>{if(e.target.closest('[data-blnnow]')){e.preventDefault();st.bulan='';render()}});
 function cellVal(td){
@@ -918,7 +1118,7 @@ function onSortClick(th){
   let d;if(s&&s.i===i)d=-s.d;else{const v=[...t.tBodies[0].rows].map(r=>cellVal(r.cells[i])).find(x=>x!=null);d=typeof v==='number'?-1:1}
   st.gs[key]={i,d};sortTable(t,i,d);
 }
-function route(){DIRTY=false;st.view=(location.hash||'#fundamental').slice(1);if(ADMIN_VIEWS.includes(st.view)&&ROLE!=='admin'){location.hash='fundamental';return}render();window.scrollTo(0,0)}
+function route(){DIRTY=false;st.view=(location.hash||'#summary').slice(1);if(HIDDEN_VIEWS.includes(st.view)||!VIEWS[st.view]){location.hash='summary';return}if(ADMIN_VIEWS.includes(st.view)&&ROLE!=='admin'){location.hash='summary';return}render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 document.getElementById('kabbar').addEventListener('click',e=>{const b=e.target.closest('[data-kab]');if(!b||DIRTY)return;st.kab=b.dataset.kab;try{localStorage.setItem('mon-idsr-f',JSON.stringify({kab:st.kab}))}catch(e){}render()});
 fQ.oninput=()=>{st.q=fQ.value.trim().toLowerCase();if(!DIRTY)render()};
@@ -1015,7 +1215,7 @@ document.getElementById('admForm').onsubmit=async e=>{e.preventDefault();
   }finally{goA.disabled=false;goA.textContent='Masuk sebagai Admin'}};
 document.getElementById('logout').onclick=async()=>{try{sessionStorage.removeItem('mon-role')}catch(e){}
   if(MODE==='api'&&ROLE==='admin'){api('/api/logout',{method:'POST'});CANADMIN=false}
-  ROLE=null;document.body.classList.remove('is-admin');LG.hidden=false;if(ADMIN_VIEWS.includes(st.view))location.hash='fundamental'};
+  ROLE=null;document.body.classList.remove('is-admin');LG.hidden=false;if(ADMIN_VIEWS.includes(st.view))location.hash='summary'};
 let remembered=null;try{remembered=sessionStorage.getItem('mon-role')}catch(e){}
 if(remembered==='guest')enter('guest');else render();
 

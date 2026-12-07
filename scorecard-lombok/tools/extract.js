@@ -86,6 +86,20 @@
       }
     } catch (e) { /* sheet tidak ada: Summary dilewati */ }
 
+    // ---- harian Finpay/Digipos (opsional): ST SA & ST VF per kabupaten
+    try {
+      const fp = sh('DAILY ST FINPAY');
+      const ser = (r, c0) => { const a = []; for (let d = 0; d < 31; d++) a.push(num(at(fp, r, c0 + d)) || 0); return a; };
+      out.harian_fp = [];
+      for (let r = 0; r < Math.min(fp.length, 14); r++) {
+        const nm = str(at(fp, r, 'D'));
+        const w = /^total lombok$/i.test(nm) ? 'Lombok' : kabOf(nm);
+        if (!w || out.harian_fp.some(x => x.wilayah === w)) continue;
+        out.harian_fp.push({ wilayah: w, sa: ser(r, col('K')), sa_target: num(at(fp, r, 'AQ')), vf: ser(r, col('BF')), vf_target: num(at(fp, r, 'CL')) });
+      }
+      if (!out.harian_fp.length) delete out.harian_fp;
+    } catch (e) { /* lewati */ }
+
     // ---- KPI SF
     const k = sh('KPI SF');
     out.sf = [];
