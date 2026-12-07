@@ -28,6 +28,12 @@
       out.tanggal = m ? `${m[1]} ${m[2][0].toUpperCase()}${m[2].slice(1).toLowerCase()} ${m[3]}` : t;
       out.hari_mtd = num(at(f, 0, 'E'));
     } catch (e) { out.tanggal = ''; }
+    {
+      const BL = ['januari','februari','maret','april','mei','juni','juli','agustus','september','oktober','november','desember'];
+      const m = String(out.tanggal || '').toLowerCase().match(/([a-z]+)\s+(\d{4})/);
+      const i = m ? BL.indexOf(m[1]) : -1;
+      if (i >= 0) out.bulan = m[2] + '-' + String(i + 1).padStart(2, '0');
+    }
 
     // ---- fundamental (SUMMARY IDSR)
     const s = sh('SUMMARY IDSR');
@@ -51,6 +57,34 @@
       for (let k = 0; k < 3; k++) data.push({ segmen: str(at(s, pRow + 1, c + k)).replace(/\s+/g, ' '), target: num(at(s, R.target, c + k)), actual: num(at(s, R.actual, c + k)), m1: num(at(s, R.m1, c + k)), pct: r2(num(at(s, R.pct, c + k))), dsa: num(at(s, R.oa, c + k)) });
       out.fundamental_ds.push({ parameter: lbl, data });
     });
+
+    // ---- Summary Digipos (opsional)
+    try {
+      const z = sh('SUMMARY DIGIPOS');
+      const pz = z.findIndex((r, i) => i < 40 && str(r && r[col('E')]) === 'Parameter');
+      if (pz >= 0) {
+        const rz = lbl => z.findIndex((r, i) => i > pz && i < pz + 30 && str(r && r[col('E')]).toLowerCase() === lbl.toLowerCase());
+        const Z = { target: rz('Target'), actual: rz('Actual'), m1: rz('Actual (M-1)'), pct: rz('% Target'), rr: rz('Run Rate'), pjp: rz('Outlet PJP/DS'), oa: rz('OA/DSA'), op: rz('OP/DSP'), oa1: rz('OA/DSA (M-1)'), op1: rz('OP/DSP (M-1)') };
+        const cell = c => { const g = x => Z[x] < 0 ? null : num(at(z, Z[x], c)); return { target: g('target'), actual: g('actual'), m1: g('m1'), pct: r2(g('pct')), rr: r2(g('rr')), pjp: g('pjp'), oa: g('oa'), op: g('op'), oa1: g('oa1'), op1: g('op1') }; };
+        const sum = { wilayah: [], segmen: [] };
+        ['G', 'N', 'U', 'AB', 'AI', 'AP'].forEach(c0 => {
+          const c = col(c0), nama = str(at(z, pz, c));
+          if (!nama) return;
+          const data = [];
+          for (let k = 0; k < 6; k++) data.push({ wilayah: k === 0 ? 'Lombok' : KABS[k - 1], ...cell(c + k) });
+          sum.wilayah.push({ parameter: nama, data });
+        });
+        const width = Math.max(...z.slice(pz, pz + 2).map(r => (r || []).length));
+        let grp = null;
+        for (let c = col('AW'); c < width; c++) {
+          const h = str(at(z, pz, c)), nm = str(at(z, pz + 1, c)).replace(/\s+/g, ' ');
+          if (!nm) { grp = null; continue; }
+          if (h || !grp) { grp = { grup: h || (sum.segmen.length ? sum.segmen[sum.segmen.length - 1].grup : ''), items: [] }; sum.segmen.push(grp); }
+          grp.items.push({ nama: nm, ...cell(c) });
+        }
+        if (sum.wilayah.length) out.summary = sum;
+      }
+    } catch (e) { /* sheet tidak ada: Summary dilewati */ }
 
     // ---- KPI SF
     const k = sh('KPI SF');
