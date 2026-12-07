@@ -707,6 +707,11 @@ data(){
   </div>
   <div class="card"><h2>Sheet yang dibaca</h2><ul class="src"><li><b>SUMMARY IDSR</b>: fundamental per kabupaten, OA/OP, kanal DS</li><li><b>KPI SF</b>: KPI final, result/proses, insentif SF</li><li><b>KPI DS</b>: 8 parameter berbobot DS dan TL DS</li><li><b>DAILY ST IDSR</b>: ST SA/VF harian per kabupaten dan per SF</li><li><b>DAILY ALL DS</b>: SA harian per DS (bagian iDSR)</li><li><b>TARGET REGION</b>: outlet PJP per SF per hari</li><li><b>5S 5R</b>: tanggal data</li></ul>
   <p class="note">Setelah disimpan, semua orang yang membuka dashboard langsung melihat data baru ini.</p></div></div>
+  <div class="card"><h2>Pindahkan data coaching<small>antara dashboard claude.ai dan Vercel</small></h2>
+    <p class="note" style="margin-top:0">Data di claude.ai dan di Vercel tersimpan terpisah. Untuk memindahkan catatan coaching, foto, dan cakupan wilayah: klik <b>Salin cadangan</b> di dashboard asal, lalu di dashboard tujuan tempelkan ke kotak di bawah dan klik <b>Impor</b>. Catatan yang sudah ada tidak digandakan.</p>
+    <div class="filters"><button id="bkCopy">Salin cadangan (${(DB.coaching||[]).length} catatan)</button><button class="pri" id="bkImport">Impor</button><span id="bkMsg" class="note" style="margin:0"></span></div>
+    <textarea id="bkText" spellcheck="false" placeholder="Tempel cadangan di sini" style="width:100%;min-height:110px;margin-top:10px;font:13px ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></textarea>
+  </div>
   ${logCard()}`,
   after(){
     const inp=document.getElementById('file'),drop=document.getElementById('drop'),msg=document.getElementById('msg');
@@ -720,6 +725,27 @@ data(){
     inp.onchange=()=>load(inp.files[0]);
     drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
     drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');load(e.dataTransfer.files[0])};
+    const bm=document.getElementById('bkMsg'),bt=document.getElementById('bkText');
+    const bmsg=(t,e)=>{bm.className=e?'err-msg':'note';bm.textContent=t};
+    document.getElementById('bkCopy').onclick=async()=>{
+      bmsg('Menyiapkan cadangan…');const fotos={};const notes=DB.coaching||[];
+      try{for(const n of notes)for(const id of (n.foto||[]).filter(fotoOk)){let u=await fotoUrl(id);if(u&&!u.startsWith('data:')){const r=await fetch(u,{credentials:'same-origin'});const b=await r.blob();u=await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(b)})}if(u)fotos[id]=u}}catch(e){}
+      const txt=JSON.stringify({format:'scorecard-lombok-cadangan',versi:1,dibuat:new Date().toISOString(),coaching:notes,cakupan:DB.cakupan||{},fotos});
+      bt.value=txt;
+      try{await navigator.clipboard.writeText(txt);bmsg(`Tersalin: ${notes.length} catatan, ${Object.keys(fotos).length} foto. Tempelkan di dashboard tujuan.`)}catch(e){bt.select();bmsg('Isi cadangan ada di kotak di bawah. Pilih semua lalu salin manual (Ctrl+C).')}
+    };
+    document.getElementById('bkImport').onclick=async()=>{
+      let d;try{d=JSON.parse(bt.value.trim())}catch(e){bmsg('Isi kotak bukan cadangan yang valid.',1);return}
+      if(!d||d.format!=='scorecard-lombok-cadangan'||!Array.isArray(d.coaching)){bmsg('Format cadangan tidak dikenali.',1);return}
+      const ok=n=>n&&typeof n==='object'&&typeof n.id==='string'&&/^[a-z0-9]{4,40}$/.test(n.id)&&(n.tipe==='sf'||n.tipe==='ds')&&typeof n.nama==='string'&&typeof n.tgl==='string';
+      const have=new Set((DB.coaching||[]).map(n=>n.id));const baru=d.coaching.filter(ok).filter(n=>!have.has(n.id));
+      const fotos=d.fotos&&typeof d.fotos==='object'?d.fotos:{};let nf=0;
+      try{for(const n of baru){const keep=[];for(const id of (Array.isArray(n.foto)?n.foto:[]).filter(fotoOk)){const src=fotos[id];if(typeof src==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src)){bmsg(`Mengunggah foto ${++nf}…`);await fotoSave(id,src);keep.push(id)}}n.foto=keep}}catch(e){bmsg(errMsg(e),1);return}
+      const nd=clone(DB);nd.coaching=[...(nd.coaching||[]),...baru.map(n=>({id:n.id,tipe:n.tipe,nama:String(n.nama).slice(0,120),kabupaten:String(n.kabupaten||'').slice(0,60),tgl:String(n.tgl).slice(0,10),followup:String(n.followup||'').slice(0,10),temuan:String(n.temuan||'').slice(0,2000),komitmen:String(n.komitmen||'').slice(0,2000),status:['Rencana','Follow-up','Selesai'].includes(n.status)?n.status:'Rencana',foto:n.foto||[],at:String(n.at||'')}))];
+      const ck=d.cakupan&&typeof d.cakupan==='object'?d.cakupan:{};let nc=0;nd.cakupan=nd.cakupan||{};Object.entries(ck).forEach(([k,v])=>{if(/^(sf|ds):/.test(k)&&Array.isArray(v)&&!nd.cakupan[k]){nd.cakupan[k]=v.map(String).slice(0,60);nc++}});
+      if(!baru.length&&!nc){bmsg('Tidak ada data baru: semua catatan di cadangan sudah ada di sini.');return}
+      try{bmsg('Menyimpan…');await save(nd,`Impor cadangan: ${baru.length} catatan coaching`);DB=nd;render();const m=document.getElementById('bkMsg');if(m){m.className='ok-msg';m.textContent=`Berhasil mengimpor ${baru.length} catatan coaching, ${nf} foto, ${nc} cakupan wilayah.`}}catch(e){bmsg(errMsg(e),1)}
+    };
     const rb=document.getElementById('reset');let armed=false;
     rb.onclick=async()=>{if(!armed){armed=true;rb.textContent='Klik sekali lagi untuk konfirmasi';rb.classList.add('pri');return}
       try{rb.disabled=true;await resetData();msg.className='ok-msg';msg.textContent='Data dikembalikan ke bawaan.'}catch(e){msg.className='err-msg';msg.textContent=errMsg(e)}rb.disabled=false;armed=false;rb.textContent='Kembalikan ke data bawaan';rb.classList.remove('pri')};
