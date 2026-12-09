@@ -43,3 +43,19 @@ Mengganti password Admin: hitung hash baru, misalnya dengan
 lalu ganti nilai `ADMIN_PASSWORD_HASH` di **Settings → Environment Variables** dan lakukan **Redeploy**.
 
 Jika dashboard dibuka sebagai artifact di claude.ai, login Admin memakai akses Editor claude.ai dan datanya disimpan di claude.ai, terpisah dari data di Vercel.
+
+## Bot Telegram foto branding outlet
+
+SF mengirim foto branding outlet lewat bot Telegram. Foto dan datanya tersimpan privat di Vercel Blob (`branding/...`) dan tampil di menu **Foto branding**.
+
+Kategori: Full Branding, Lite Branding, Poster, Sticker Perdana, A-Board, Layar Toko, Shopsign, Tent Card, Sticker Etalase, Dummy Perdana, Dummy Voucher Fisik.
+
+Alur SF di bot: `/start` → pilih kabupaten → pilih nama (menunggu persetujuan Admin) → `/upload` → kategori → ID outlet Digipos → nama outlet → foto (1–5) → catatan (boleh dilewati).
+
+Pemasangan:
+1. Buat bot di Telegram lewat **@BotFather** (`/newbot`) dan salin tokennya.
+2. Vercel → project `dashboard-mobile` → Settings → Environment Variables → tambah `TELEGRAM_BOT_TOKEN` (Production) berisi token tadi → Redeploy.
+3. Login Admin di dashboard → menu **Foto branding** → **Aktifkan bot**.
+4. Bagikan link `t.me/<username_bot>` ke SF, lalu setujui pendaftaran mereka di menu yang sama.
+
+Webhook: `api/telegram.js` (diverifikasi dengan secret token turunan `SESSION_SECRET`). Data dashboard: `api/branding.js`.
