@@ -179,6 +179,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 tr.kr>td:first-child{box-shadow:inset 4px 0 0 var(--kc);padding-left:12px}
 .heat tr.kr>td.nm{box-shadow:inset 4px 0 0 var(--kc);padding-left:10px}
 #fQ[hidden],#pptBtn[hidden]{display:none}#pptBtn{display:inline-flex;align-items:center;gap:8px;min-height:38px}#pptBtn .ic{width:18px;height:18px}.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pgrid{grid-template-columns:1fr}}.pcard{border:1px solid var(--line);border-top:4px solid var(--pc);border-radius:10px;padding:10px 12px 4px;min-width:0}.pcard h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pcard h3 b{font-size:18px}.pcard .pm{font-size:12.5px;color:var(--mut);margin-top:2px}.pcard svg{display:block;width:100%;height:190px}.lgd{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:2px 0 10px}.lgd i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}.lgd i.sq{width:12px;height:12px;border-radius:3px}.tnote{font-size:13px;color:var(--mut);margin:6px 0 0}.tnote b{color:var(--ink)}
+.brk button{min-height:34px;padding:4px 12px;font-size:13.5px;border-radius:999px}.brk button small{color:var(--mut);margin-left:4px}.brk button.on{background:#e4002b;border-color:#e4002b;color:#fff}.brk button.on small{color:#fff;opacity:.85}.kchip{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,#e4002b 12%,var(--bg));color:#c4001f;margin-bottom:3px}.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:#e4002b;color:#fff;vertical-align:middle}.t-ok{color:var(--ok)}.t-bad{color:var(--bad)}.brdet .phs img{width:180px;height:180px;object-fit:cover;border-radius:8px;cursor:zoom-in}
 .bln{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:0 4px 0 10px;background:var(--card)}.bln[hidden]{display:none}.bln .ic{width:16px;height:16px;color:var(--mut)}.bln select{border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 4px;min-height:36px;cursor:pointer}.archbar{border:1px solid var(--line);border-left:4px solid var(--warn,#c80);border-radius:8px;padding:8px 12px;margin:0 0 14px;background:var(--card)}
 #kabbar{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 16px}
 #kabbar[hidden]{display:none}
@@ -274,6 +275,7 @@ body.mini .rolechip button{padding:4px 8px}
 <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15.5 10 13.5 12l2 2"/></symbol>
 <symbol id="i-coach" viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v2.5L16 19h-3"/><path d="M6 9h7M6 12h4"/></symbol>
 <symbol id="i-ppt" viewBox="0 0 24 24"><path d="M12 4v10M7.5 9.5 12 14l4.5-4.5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="i-kamera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
 <symbol id="i-summary" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
 <symbol id="i-keluar" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></symbol>
@@ -307,6 +309,7 @@ body.mini .rolechip button{padding:4px 8px}
     <div class="grp">Lainnya</div>
     <a href="#peringkat" data-v="peringkat" title="Peringkat"><svg class="ic" aria-hidden="true"><use href="#i-podium"/></svg><span class="lb">Peringkat</span></a>
     <a href="#coaching" data-v="coaching" title="Coaching SF & DS"><svg class="ic" aria-hidden="true"><use href="#i-coach"/></svg><span class="lb">Coaching SF & DS</span></a>
+    <a href="#branding" data-v="branding" title="Foto branding outlet"><svg class="ic" aria-hidden="true"><use href="#i-kamera"/></svg><span class="lb">Foto branding</span></a>
     <div class="grp adm">Admin</div>
     <a href="#data" data-v="data" class="adm" title="Update data"><svg class="ic" aria-hidden="true"><use href="#i-unggah"/></svg><span class="lb">Update data</span></a>
     <a href="#edit" data-v="edit" class="adm" title="Edit data"><svg class="ic" aria-hidden="true"><use href="#i-pensil"/></svg><span class="lb">Edit data</span></a>
@@ -814,6 +817,84 @@ async function buildPpt(d,key,W,out){
   return pp;
 }
 
+// ---- foto branding outlet (bot Telegram)
+const BR={};
+const brImg=p=>'/api/branding?foto='+encodeURIComponent(p);
+const brWaktu=at=>{try{return new Date(at).toLocaleString('id-ID',{timeZone:'Asia/Makassar',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' WITA'}catch(e){return at}};
+function loadBranding(key,force){
+  if(BR[key]&&BR[key].loading)return;if(BR[key]&&!force&&!BR[key].err)return;
+  BR[key]={...(BR[key]||{}),loading:true};
+  api('/api/branding?bulan='+key).then(r=>{BR[key]=r.ok&&r.j?{data:r.j}:{err:(r.j&&r.j.error)||(r.status?'Gagal memuat ('+r.status+').':'Tidak bisa terhubung ke server.')};if(st.view==='branding')render()});
+}
+function brandingView(){
+  const title='Foto branding outlet';
+  if(MODE!=='api')return{title,html:`<div class="card empty">Foto branding dikirim SF lewat bot Telegram dan hanya tersimpan di web Vercel.<br><br>Buka <b>dashboard-mobile-tmcb2.vercel.app</b> lalu pilih menu Foto branding.</div>`};
+  const key=bulanOf(DB),c=BR[key];
+  if(!c||(!c.data&&!c.err)){loadBranding(key);return{title,html:'<div class="card empty">Memuat foto branding…</div>'}}
+  if(c.err)return{title,html:`<div class="card empty">${esc(c.err)}<br><br><button class="pri" data-brreload>Coba lagi</button></div>`};
+  const D=c.data,KAT=D.kategori||[],kl=id=>(KAT.find(k=>k.id===id)||{}).label||id;
+  const q=st.q,kat=st.brKat||'';
+  const inKab=r=>!st.kab||r.kabupaten===st.kab;
+  const base=D.records.filter(inKab).filter(r=>!q||[r.sf,r.outletNama,r.outletId,r.catatan].some(x=>String(x||'').toLowerCase().includes(q)));
+  const list=base.filter(r=>!kat||r.kategori===kat);
+  const nFoto=list.reduce((a,r)=>a+(r.foto||[]).length,0),outlets=new Set(list.map(r=>r.outletId));
+  const sfAll=DB.sf.filter(s=>!st.kab||s.kabupaten===st.kab),sfKirim=new Set(list.map(r=>r.sf));
+  const chips=`<div class="filters brk" role="group" aria-label="Filter kategori"><button class="${kat?'':'on'}" data-bk="">Semua <small>${base.length}</small></button>${KAT.map(k=>{const n=base.filter(r=>r.kategori===k.id).length;return`<button class="${kat===k.id?'on':''}" data-bk="${k.id}">${esc(k.label)} <small>${n}</small></button>`}).join('')}</div>`;
+  // rekap kategori x kabupaten (jumlah outlet unik)
+  const kabs=st.kab?[st.kab]:DB.kabupaten;
+  const uniq=(arr)=>new Set(arr.map(r=>r.outletId)).size;
+  const rk=KAT.map(k=>{const rs=base.filter(r=>r.kategori===k.id);return`<tr${kat===k.id?' class="tot"':''}><td><b>${esc(k.label)}</b></td><td class="n" data-v="${uniq(rs)}"><b>${fmt(uniq(rs))}</b></td>${kabs.map(kb=>{const n=uniq(rs.filter(r=>r.kabupaten===kb));return`<td class="n" data-v="${n}">${n?fmt(n):'<span class="note">–</span>'}</td>`}).join('')}</tr>`}).join('');
+  // rekap per SF
+  const rs=sfAll.map(s=>{const m=list.filter(r=>r.sf===s.nama);return{s,n:m.length,o:uniq(m),f:m.reduce((a,r)=>a+(r.foto||[]).length,0),last:m[0]&&m[0].at}}).sort((a,b)=>b.n-a.n||a.s.nama.localeCompare(b.s.nama));
+  const rsf=rs.map(x=>`<tr class="${kc(x.s.kabupaten)}"><td>${kd(x.s.kabupaten)}${esc(x.s.nama)}</td><td>${esc(kshort(x.s.kabupaten))}</td><td class="n" data-v="${x.n}">${x.n?fmt(x.n):'<span class="t-bad">0</span>'}</td><td class="n" data-v="${x.o}">${fmt(x.o)}</td><td class="n" data-v="${x.f}">${fmt(x.f)}</td><td data-v="${x.last||''}">${x.last?esc(brWaktu(x.last)):'<span class="note">belum kirim</span>'}</td></tr>`).join('');
+  // galeri
+  const N=st.brN||48,sel=list.find(r=>r.id===st.brSel);
+  const cards=list.slice(0,N).map(r=>{const fs=r.foto||[];return`<button class="ccard ${kc(r.kabupaten)}${sel&&sel.id===r.id?' on':''}" data-brsel="${esc(r.id)}" aria-label="Detail foto ${esc(r.outletNama)}"><div class="cph">${fs[0]?`<img src="${brImg(fs[0])}" loading="lazy" alt="${esc(kl(r.kategori))} ${esc(r.outletNama)}">`:''}${fs.length>1?`<span class="cnt">+${fs.length-1}</span>`:''}</div><div class="cbody"><div><span class="kchip">${esc(kl(r.kategori))}</span></div><div><b>${esc(r.outletNama)}</b> <span class="note">${esc(r.outletId)}</span></div><div class="cmeta">${esc(r.sf)} ${kt(r.kabupaten)}</div><div class="cmeta">${esc(brWaktu(r.at))}</div>${r.catatan?`<p>${esc(r.catatan)}</p>`:''}</div></button>`}).join('');
+  const detail=sel?`<div class="card brdet" id="brDet"><h2>${esc(kl(sel.kategori))} · ${esc(sel.outletNama)}<small>ID outlet ${esc(sel.outletId)} · ${esc(sel.sf)} (${esc(sel.kabupaten)}) · ${esc(brWaktu(sel.at))}</small></h2>${sel.catatan?`<p><b>Catatan:</b> ${esc(sel.catatan)}</p>`:''}<div class="phs">${(sel.foto||[]).map((p,i)=>`<img src="${brImg(p)}" data-bf tabindex="0" alt="Foto ${i+1} ${esc(kl(sel.kategori))} ${esc(sel.outletNama)}">`).join('')}</div><div class="filters" style="margin-top:10px"><button data-brsel="">Tutup</button>${ROLE==='admin'?`<button data-brdel="${esc(sel.id)}">Hapus kiriman ini</button>`:''}<span class="note" id="brMsg" style="margin:0"></span></div></div>`:'';
+  // admin
+  let adm='',alertTop='';
+  if(ROLE==='admin'){
+    const bot=D.bot,regs=D.sf||[];
+    const bst=!bot?'<p class="note">Status bot hanya terlihat setelah login Admin di web ini.</p>':!bot.token?`<p class="err-msg" style="margin:0">Token bot belum diatur. Tambahkan <b>TELEGRAM_BOT_TOKEN</b> di Vercel (Settings → Environment Variables), lalu Redeploy.</p>`:bot.error?`<p class="err-msg" style="margin:0">${esc(bot.error)}</p>`:`<p style="margin:0">Bot: <b>@${esc(bot.username)}</b> · Webhook: ${bot.webhook?'<b class="t-ok">aktif</b>':'<b class="t-bad">belum aktif</b>'}${bot.lastError?` · <span class="t-bad">${esc(bot.lastError)}</span>`:''}</p><p class="note" style="margin:6px 0 0">Bagikan link ini ke SF: <b>t.me/${esc(bot.username)}</b></p>`;
+    const pend=regs.filter(r=>r.status==='pending'),other=regs.filter(r=>r.status!=='pending');
+    const regRow=r=>`<tr><td>${kd(r.kabupaten)}<b>${esc(r.sf)}</b><div class="note" style="margin:0">${esc(r.nama)}${r.username?' · @'+esc(r.username):''}</div></td><td>${esc(kshort(r.kabupaten))}</td><td>${r.status==='approved'?'<span class="t-ok">Disetujui</span>':r.status==='rejected'?'<span class="t-bad">Ditolak</span>':'<b>Menunggu</b>'}</td><td>${esc(brWaktu(r.at))}</td><td><div class="nact">${r.status!=='approved'?`<button class="mini-btn" data-brreg="setujui" data-id="${esc(r.tgId)}">Setujui</button>`:''}${r.status==='pending'?`<button class="mini-btn" data-brreg="tolak" data-id="${esc(r.tgId)}">Tolak</button>`:''}${r.status!=='pending'?`<button class="mini-btn" data-brreg="hapus-sf" data-id="${esc(r.tgId)}">Hapus</button>`:''}</div></td></tr>`;
+    alertTop=pend.length||(bot&&bot.token&&!bot.error&&!bot.webhook)||(bot&&!bot.token)?`<div class="archbar">${pend.length?`<b>${pend.length} SF</b> menunggu persetujuan pendaftaran bot. `:''}${bot&&!bot.token?'Token bot Telegram belum diatur. ':bot&&bot.token&&!bot.error&&!bot.webhook?'Bot belum aktif. ':''}<a href="#" data-brgo>Lihat bagian Admin</a></div>`:'';
+    adm=`<div id="brAdm"><div class="card"><h2>Bot Telegram<small>khusus Admin</small></h2>${bst}${bot&&bot.token&&!bot.error?`<div class="filters" style="margin-top:10px"><button class="${bot.webhook?'':'pri'}" data-brhook>${bot.webhook?'Perbarui webhook':'Aktifkan bot'}</button><span class="note" id="brHookMsg" style="margin:0"></span></div>`:''}</div>
+      <div class="card"><h2>Pendaftaran SF${pend.length?` <span class="badge">${pend.length} menunggu</span>`:''}<small>SF daftar lewat bot, Admin menyetujui di sini</small></h2>${regs.length?`<div class="scroll"><table><thead><tr><th>SF / akun Telegram</th><th>Kab.</th><th>Status</th><th>Daftar</th><th></th></tr></thead><tbody>${[...pend,...other].map(regRow).join('')}</tbody></table></div>`:'<p class="note">Belum ada SF yang mendaftar.</p>'}<p class="note" id="brRegMsg"></p></div></div>`;
+  }
+  return{title:list.length?`${fmt(list.length)} kiriman foto branding, ${fmt(outlets.size)} outlet`:title,html:`${alertTop}
+  <div class="kpis"><div class="kpi"><span>Kiriman</span><strong>${fmt(list.length)}</strong><em>${esc(bulanNama(key))}</em></div><div class="kpi"><span>Foto</span><strong>${fmt(nFoto)}</strong><em>total file foto</em></div><div class="kpi"><span>Outlet</span><strong>${fmt(outlets.size)}</strong><em>outlet berbeda</em></div><div class="kpi k-${cls(sfAll.length?sfKirim.size/sfAll.length:null)}"><span>SF mengirim</span><strong>${fmt(sfKirim.size)}<small>/${fmt(sfAll.length)}</small></strong><em>${st.kab?esc(st.kab):'semua kabupaten'}</em></div></div>
+  ${chips}
+  <div class="card"><h2>Rekap per kategori<small>jumlah outlet berbeda</small></h2><div class="scroll"><table><thead><tr><th>Kategori</th><th class="n">Total</th>${kabs.map(k=>`<th class="n">${kd(k)}${esc(kshort(k).replace(/^Lombok /,'L. '))}</th>`).join('')}</tr></thead><tbody>${rk}</tbody></table></div></div>
+  ${detail}
+  <div class="card"><h2>Galeri<small>${kat?esc(kl(kat))+' · ':''}terbaru di atas · klik untuk melihat semua foto</small></h2>${list.length?`<div class="cgrid">${cards}</div>${list.length>N?`<div class="filters" style="margin-top:12px"><button data-brmore>Tampilkan lebih banyak (${fmt(list.length-N)} lagi)</button></div>`:''}`:`<div class="empty">Belum ada foto branding${kat?' kategori '+esc(kl(kat)):''} untuk ${esc(bulanNama(key))}${st.kab?' di '+esc(st.kab):''}.</div>`}</div>
+  <div class="card"><h2>Rekap per SF<small>${kat?esc(kl(kat)):'semua kategori'}</small></h2><div class="scroll"><table><thead><tr><th>SF</th><th>Kab.</th><th class="n">Kiriman</th><th class="n">Outlet</th><th class="n">Foto</th><th>Terakhir</th></tr></thead><tbody>${rsf}</tbody></table></div></div>
+  ${adm}
+  <p class="note">Foto dikirim SF lewat bot Telegram. Data diperbarui saat halaman dibuka. <a href="#" data-brreload>Muat ulang</a></p>`,
+  after(){if(st.brScroll){st.brScroll=false;const d=document.getElementById('brDet');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})}}};
+}
+V.addEventListener('click',async e=>{
+  const t=e.target;
+  if(t.closest('[data-brreload]')){e.preventDefault();loadBranding(st.bulan&&st.bulan!==bulanOf(DB)?st.bulan:bulanOf(DB),true);render();return}
+  if(t.closest('[data-brgo]')){e.preventDefault();const a=document.getElementById('brAdm');if(a)a.scrollIntoView({behavior:'smooth'});return}
+  const bk=t.closest('[data-bk]');if(bk){st.brKat=bk.dataset.bk;st.brSel=null;st.brN=48;render();return}
+  const bs=t.closest('[data-brsel]');if(bs){st.brSel=bs.dataset.brsel||null;st.brScroll=!!st.brSel;render();return}
+  if(t.closest('[data-brmore]')){st.brN=(st.brN||48)+48;render();return}
+  const bf=t.closest('.phs img[data-bf]');if(bf){openLb(bf);return}
+  const key=()=>st.bulan&&st.bulan!==bulanOf(DB)?st.bulan:bulanOf(DB);
+  const bd=t.closest('[data-brdel]');if(bd){const m=document.getElementById('brMsg');
+    if(!bd.dataset.armed){bd.dataset.armed='1';bd.textContent='Yakin hapus? Klik lagi';return}
+    bd.disabled=true;const r=await api('/api/branding',{method:'POST',body:JSON.stringify({aksi:'hapus',bulan:key(),id:bd.dataset.brdel})});
+    if(r.ok){const c=BR[key()];if(c&&c.data)c.data.records=c.data.records.filter(x=>x.id!==bd.dataset.brdel);st.brSel=null;render()}else{bd.disabled=false;if(m){m.className='err-msg';m.textContent=(r.j&&r.j.error)||'Gagal menghapus.'}}return}
+  const rg=t.closest('[data-brreg]');if(rg){const m=document.getElementById('brRegMsg');rg.disabled=true;
+    const r=await api('/api/branding',{method:'POST',body:JSON.stringify({aksi:rg.dataset.brreg,tgId:rg.dataset.id})});
+    if(r.ok){const c=BR[key()];if(c&&c.data)c.data.sf=r.j.sf;render()}else{rg.disabled=false;if(m){m.className='err-msg';m.textContent=(r.j&&r.j.error)||'Gagal.'}}return}
+  const hk=t.closest('[data-brhook]');if(hk){const m=document.getElementById('brHookMsg');hk.disabled=true;if(m){m.className='note';m.textContent='Menghubungkan…'}
+    const r=await api('/api/branding',{method:'POST',body:JSON.stringify({aksi:'webhook'})});
+    if(r.ok){const c=BR[key()];if(c&&c.data)c.data.bot=r.j.bot;render()}else{hk.disabled=false;if(m){m.className='err-msg';m.textContent=(r.j&&r.j.error)||'Gagal mengaktifkan bot.'}}return}
+});
+V.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.phs img[data-bf]'))openLb(e.target)});
+
 // ---- peta wilayah
 const GEO=JSON.parse(document.getElementById('geo').textContent);
 const PERSON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="#fff"/><path d="M4.5 20.5c.6-4 3.7-6.6 7.5-6.6s6.9 2.6 7.5 6.6z" fill="#fff"/></svg>';
@@ -879,6 +960,7 @@ function petaPick(id){const pt=st.peta;pt.kec=null;pt.sel=pt.sel===id?null:id;pt
 function petaZoom(f){const pt=st.peta,[x,y,w,h]=pt.vb,cx=x+w/2,cy=y+h/2,nw=Math.min(Math.max(w*f,60),GEO.w*1.4),nh=nw*h/w;pt.vb=[cx-nw/2,cy-nh/2,nw,nh];const s=document.getElementById('pmap');s&&s._draw&&s._draw()}
 const segName=g=>{const n=g.items.map(i=>i.nama.toLowerCase());const sub=n.includes('simpati')?'per brand':n.some(x=>/pareto|retail/.test(x))?'per tipe outlet':n.some(x=>/youth|ssgj|fmc/.test(x))?'per segmen':n.some(x=>/^\d+[hd]$/.test(x))?'per masa aktif':'';return g.grup+(sub?' '+sub:'')};
 const VIEWS={
+branding(){return brandingView()},
 fundamental(){
   const W=st.kab||'Lombok',idx=W==='Lombok'?0:DB.kabupaten.indexOf(W)+1;
   const F=DB.fundamental.map(f=>({p:f.parameter,...f.data[idx]}));
@@ -1220,7 +1302,7 @@ function logCard(){return`<div class="card"><h2>Riwayat perubahan</h2><div class
 const BYN={};
 async function resolveNames(ids){if(!USER||!ids.length)return;try{const ps=await USER.profiles(ids);ids.forEach(i=>BYN[i]=ps[i]?.name||'Admin');document.querySelectorAll('[data-by]').forEach(s=>s.textContent=BYN[s.dataset.by]||'');setUpd()}catch(e){}}
 
-const LBL={fundamental:'Ringkasan · Fundamental',summary:'Ringkasan · Summary Digipos','kpi-sf':'Sales Force · KPI SF','harian-sf':'Sales Force · Harian',pjp:'Sales Force · Outlet PJP','kpi-ds':'Direct Sales · KPI DS','harian-ds':'Direct Sales · Harian',peringkat:'Peringkat',peta:'Ringkasan · Peta wilayah SF & DS',coaching:'Lainnya · Coaching SF & DS',data:'Admin · Update data',edit:'Admin · Edit data'};
+const LBL={fundamental:'Ringkasan · Fundamental',summary:'Ringkasan · Summary Digipos','kpi-sf':'Sales Force · KPI SF','harian-sf':'Sales Force · Harian',pjp:'Sales Force · Outlet PJP','kpi-ds':'Direct Sales · KPI DS','harian-ds':'Direct Sales · Harian',peringkat:'Peringkat',peta:'Ringkasan · Peta wilayah SF & DS',coaching:'Lainnya · Coaching SF & DS',branding:'Lainnya · Foto branding outlet',data:'Admin · Update data',edit:'Admin · Edit data'};
 const ADMIN_VIEWS=['data','edit'];const HIDDEN_VIEWS=['fundamental'];
 function setUpd(){
   let t=`Data iDSR s.d. ${DB.tanggal||'-'} (hari ke-${mtd()})`;
@@ -1233,7 +1315,7 @@ function render(){
   let v=VIEWS[st.view]&&!HIDDEN_VIEWS.includes(st.view)?st.view:'summary';if(ADMIN_VIEWS.includes(v)&&ROLE!=='admin')v='summary';let out;
   const bl=daftarBulan(),cur=bulanOf(DB);if(st.bulan&&!bl.includes(st.bulan))st.bulan='';
   const fb=document.getElementById('fBulan');fb.innerHTML=bl.map(k=>`<option value="${k}">${esc(bulanNama(k))}${k===cur?' (terbaru)':''}</option>`).join('');fb.value=st.bulan||cur;
-  fb.parentNode.hidden=NOMONTH.includes(v)||bl.length<2;fQ.hidden=v==='summary';document.getElementById('pptBtn').hidden=v!=='summary'||!(DBREAL().summary||ARSIP[st.bulan]&&ARSIP[st.bulan].summary);
+  fb.parentNode.hidden=NOMONTH.includes(v)||bl.length<2;fQ.hidden=v==='summary';fQ.placeholder=v==='branding'?'Cari SF / outlet':'Cari nama';document.getElementById('pptBtn').hidden=v!=='summary'||!(DBREAL().summary||ARSIP[st.bulan]&&ARSIP[st.bulan].summary);
   const arch=st.bulan&&st.bulan!==cur&&!NOMONTH.includes(v)?st.bulan:'';
   const REAL=DB;_REAL=DB;let swapped=false;
   if(arch){
