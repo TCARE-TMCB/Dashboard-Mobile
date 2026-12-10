@@ -179,7 +179,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 tr.kr>td:first-child{box-shadow:inset 4px 0 0 var(--kc);padding-left:12px}
 .heat tr.kr>td.nm{box-shadow:inset 4px 0 0 var(--kc);padding-left:10px}
 #fQ[hidden],#pptBtn[hidden]{display:none}#pptBtn{display:inline-flex;align-items:center;gap:8px;min-height:38px}#pptBtn .ic{width:18px;height:18px}.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pgrid{grid-template-columns:1fr}}.pcard{border:1px solid var(--line);border-top:4px solid var(--pc);border-radius:10px;padding:10px 12px 4px;min-width:0}.pcard h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pcard h3 b{font-size:18px}.pcard .pm{font-size:12.5px;color:var(--mut);margin-top:2px}.pcard svg{display:block;width:100%;height:190px}.lgd{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:2px 0 10px}.lgd i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}.lgd i.sq{width:12px;height:12px;border-radius:3px}.tnote{font-size:13px;color:var(--mut);margin:6px 0 0}.tnote b{color:var(--ink)}
-.brk button{min-height:34px;padding:4px 12px;font-size:13.5px;border-radius:999px}.brk button small{color:var(--mut);margin-left:4px}.brk button.on{background:#e4002b;border-color:#e4002b;color:#fff}.brk button.on small{color:#fff;opacity:.85}.kchip{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,#e4002b 12%,var(--bg));color:#c4001f;margin-bottom:3px}.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:#e4002b;color:#fff;vertical-align:middle}.t-ok{color:var(--ok)}.t-bad{color:var(--bad)}.brdet .phs img{width:180px;height:180px;object-fit:cover;border-radius:8px;cursor:zoom-in}
+#brXls{display:inline-flex;align-items:center;gap:8px}#brXls .ic{width:18px;height:18px}.brk button{min-height:34px;padding:4px 12px;font-size:13.5px;border-radius:999px}.brk button small{color:var(--mut);margin-left:4px}.brk button.on{background:#e4002b;border-color:#e4002b;color:#fff}.brk button.on small{color:#fff;opacity:.85}.kchip{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,#e4002b 12%,var(--bg));color:#c4001f;margin-bottom:3px}.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:#e4002b;color:#fff;vertical-align:middle}.t-ok{color:var(--ok)}.t-bad{color:var(--bad)}.brdet .phs img{width:180px;height:180px;object-fit:cover;border-radius:8px;cursor:zoom-in}
 .bln{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:0 4px 0 10px;background:var(--card)}.bln[hidden]{display:none}.bln .ic{width:16px;height:16px;color:var(--mut)}.bln select{border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 4px;min-height:36px;cursor:pointer}.archbar{border:1px solid var(--line);border-left:4px solid var(--warn,#c80);border-radius:8px;padding:8px 12px;margin:0 0 14px;background:var(--card)}
 #kabbar{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 16px}
 #kabbar[hidden]{display:none}
@@ -622,6 +622,71 @@ async function buildPpt(d,key,W,out){
   return pp;
 }
 
+// ---- ekspor Excel foto branding (ExcelJS, foto ikut ditanam)
+let BRLAST=null,XLLIB=null;
+function loadExcel(){if(window.ExcelJS)return Promise.resolve(window.ExcelJS);if(XLLIB)return XLLIB;
+  const tryLoad=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=()=>window.ExcelJS?ok(window.ExcelJS):no(new Error('x'));s.onerror=()=>{s.remove();no(new Error('x'))};document.head.appendChild(s)});
+  XLLIB=tryLoad('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js').catch(()=>tryLoad('https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js')).catch(()=>{XLLIB=null;throw new Error('Pembuat Excel belum termuat. Periksa koneksi internet lalu coba lagi.')});
+  return XLLIB}
+// unduh foto lalu perkecil jadi thumbnail JPEG; hasil {b64,w,h} atau null
+async function thumbOf(path,max){
+  try{const r=await fetch(brImg(path),{credentials:'same-origin'});if(!r.ok)return null;const bl=await r.blob();
+    const bmp=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(bl)});
+    const k=Math.min(1,max/Math.max(bmp.naturalWidth,bmp.naturalHeight)),w=Math.max(1,Math.round(bmp.naturalWidth*k)),h=Math.max(1,Math.round(bmp.naturalHeight*k));
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bmp,0,0,w,h);URL.revokeObjectURL(bmp.src);
+    return{b64:c.toDataURL('image/jpeg',.78).split(',')[1],w,h}}catch(e){return null}}
+async function exportBrandingXlsx(progress){
+  const L=BRLAST;if(!L||!L.list.length)throw new Error('Tidak ada foto untuk diekspor dengan filter ini.');
+  const Ex=await loadExcel();const wb=new Ex.Workbook();wb.creator='Scorecard Lombok';wb.created=new Date();
+  const RED='FFE4002B',HEAD={type:'pattern',pattern:'solid',fgColor:{argb:RED}},WHITE={bold:true,color:{argb:'FFFFFFFF'}},THIN={style:'thin',color:{argb:'FFDDDFE3'}},BORDER={top:THIN,left:THIN,bottom:THIN,right:THIN};
+  const filt=[L.kab||'Semua kabupaten',L.kat?L.kl(L.kat):'Semua kategori',L.q?`cari "${L.q}"`:''].filter(Boolean).join(' · ');
+  const title=(ws,t,ncol)=>{ws.mergeCells(1,1,1,ncol);const c=ws.getCell(1,1);c.value=t;c.font={bold:true,size:14,color:{argb:RED}};ws.mergeCells(2,1,2,ncol);const d=ws.getCell(2,1);d.value=`${bulanNama(L.key)} · ${filt} · diunduh ${new Date().toLocaleString('id-ID',{timeZone:'Asia/Makassar'})} WITA`;d.font={italic:true,color:{argb:'FF6B7078'}};ws.getRow(1).height=22};
+  const header=(ws,row,names)=>{const r=ws.getRow(row);names.forEach((n,i)=>{const c=r.getCell(i+1);c.value=n;c.fill=HEAD;c.font=WHITE;c.alignment={vertical:'middle',horizontal:'center',wrapText:true};c.border=BORDER});r.height=30};
+  // ---- sheet 1: data foto
+  const list=L.list,maxF=Math.min(5,Math.max(1,...list.map(r=>(r.foto||[]).length)));
+  const ws=wb.addWorksheet('Data Foto',{views:[{state:'frozen',ySplit:3,xSplit:0}]});
+  const cols=['No','Tanggal','Jam (WITA)','SF','Kabupaten','Kategori','ID Outlet','Nama Outlet','Catatan','Jumlah Foto',...Array.from({length:maxF},(_,i)=>'Foto '+(i+1)),...Array.from({length:maxF},(_,i)=>'Link Foto '+(i+1))];
+  title(ws,'Foto Branding Outlet · Scorecard Lombok',cols.length);header(ws,3,cols);
+  ws.columns=[6,12,10,24,15,20,15,26,30,9,...Array(maxF).fill(19),...Array(maxF).fill(11)].map(w=>({width:w}));
+  const PW=128,PH=96,fc=10;
+  const origin=location.origin;
+  for(let i=0;i<list.length;i++){const r=list[i],d=new Date(r.at);
+    const tgl=d.toLocaleDateString('id-ID',{timeZone:'Asia/Makassar',day:'2-digit',month:'2-digit',year:'numeric'}),jam=d.toLocaleTimeString('id-ID',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit'});
+    const row=ws.getRow(4+i);
+    [i+1,tgl,jam,r.sf,r.kabupaten,L.kl(r.kategori),r.outletId,r.outletNama,r.catatan||'',(r.foto||[]).length].forEach((v,j)=>{const c=row.getCell(j+1);c.value=v;c.border=BORDER;c.alignment={vertical:'middle',wrapText:j===8||j===7,horizontal:j===0||j===9?'center':'left'}});
+    row.getCell(7).numFmt='@';
+    (r.foto||[]).slice(0,maxF).forEach((p,k)=>{const c=row.getCell(fc+maxF+k+1);c.value={text:'Buka foto '+(k+1),hyperlink:origin+brImg(p)};c.font={color:{argb:'FF2563EB'},underline:true};c.border=BORDER;c.alignment={vertical:'middle'}});
+    for(let k=0;k<maxF;k++){row.getCell(fc+k+1).border=BORDER}
+    row.height=PH*.75+8;
+  }
+  // foto: unduh paralel (6 sekaligus) lalu tanam
+  const jobs=[];list.forEach((r,i)=>(r.foto||[]).slice(0,maxF).forEach((p,k)=>jobs.push({i,k,p})));
+  let done=0;const thumbs=new Array(jobs.length);
+  for(let a=0;a<jobs.length;a+=6){await Promise.all(jobs.slice(a,a+6).map(async(j,x)=>{thumbs[a+x]=await thumbOf(j.p,360);done++;progress&&progress(`Menyiapkan foto ${done}/${jobs.length}…`)}))}
+  jobs.forEach((j,x)=>{const t=thumbs[x];if(!t)return;const k=Math.min(PW/t.w,PH/t.h),w=Math.round(t.w*k),h=Math.round(t.h*k);
+    const id=wb.addImage({base64:t.b64,extension:'jpeg'});
+    ws.addImage(id,{tl:{col:fc+j.k+.06,row:3+j.i+.06},ext:{width:w,height:h},editAs:'oneCell'})});
+  ws.autoFilter={from:{row:3,column:1},to:{row:3+list.length,column:fc}};
+  [ws].forEach(w=>{w.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.3,right:.3,top:.4,bottom:.4,header:.2,footer:.2}};w.pageSetup.printTitlesRow='3:3'});
+  // ---- sheet 2: rekap kategori
+  const kabs=L.kabs,uniq=a=>new Set(a.map(r=>r.outletId)).size;
+  const w2=wb.addWorksheet('Rekap Kategori');title(w2,'Rekap per Kategori (jumlah outlet berbeda)',3+kabs.length);
+  header(w2,3,['Kategori','Kiriman','Outlet',...kabs]);w2.columns=[22,10,10,...kabs.map(()=>15)].map(w=>({width:w}));
+  L.KAT.forEach((k,i)=>{const rs=list.filter(r=>r.kategori===k.id),row=w2.getRow(4+i);[k.label,rs.length,uniq(rs),...kabs.map(kb=>uniq(rs.filter(r=>r.kabupaten===kb)))].forEach((v,j)=>{const c=row.getCell(j+1);c.value=v;c.border=BORDER;if(j)c.alignment={horizontal:'center'}})});
+  const tr=w2.getRow(4+L.KAT.length);['Total',list.length,uniq(list),...kabs.map(kb=>uniq(list.filter(r=>r.kabupaten===kb)))].forEach((v,j)=>{const c=tr.getCell(j+1);c.value=v;c.font={bold:true};c.border=BORDER;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFDECEF'}};if(j)c.alignment={horizontal:'center'}});
+  // ---- sheet 3: rekap SF
+  const w3=wb.addWorksheet('Rekap SF',{views:[{state:'frozen',ySplit:3}]});title(w3,'Rekap per SF',6+L.KAT.length);
+  header(w3,3,['SF','Kabupaten','Kiriman','Outlet','Foto','Terakhir kirim (WITA)',...L.KAT.map(k=>k.label)]);w3.columns=[26,15,9,9,9,20,...L.KAT.map(()=>11)].map(w=>({width:w}));
+  L.sfAll.map(s=>{const m=list.filter(r=>r.sf===s.nama);return{s,m}}).sort((a,b)=>b.m.length-a.m.length||a.s.nama.localeCompare(b.s.nama)).forEach((x,i)=>{const row=w3.getRow(4+i),m=x.m;
+    [x.s.nama,x.s.kabupaten,m.length,uniq(m),m.reduce((a,r)=>a+(r.foto||[]).length,0),m[0]?new Date(m[0].at).toLocaleString('id-ID',{timeZone:'Asia/Makassar',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'belum kirim',...L.KAT.map(k=>m.filter(r=>r.kategori===k.id).length||'')].forEach((v,j)=>{const c=row.getCell(j+1);c.value=v;c.border=BORDER;if(j>=2)c.alignment={horizontal:'center'};if(j===2&&!m.length)c.font={color:{argb:'FFC4001F'},bold:true}})});
+  progress&&progress('Menyusun file Excel…');
+  const buf=await wb.xlsx.writeBuffer();
+  const name=`Foto_Branding_Lombok_${bulanNama(L.key).replace(/\s+/g,'_')}${L.kab?'_'+L.kab.replace(/\s+/g,'_'):''}${L.kat?'_'+L.kl(L.kat).replace(/\s+/g,'_'):''}.xlsx`;
+  const url=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  return{name,n:list.length,foto:thumbs.filter(Boolean).length,gagal:thumbs.filter(t=>!t).length};
+}
+
 // ---- foto branding outlet (bot Telegram)
 const BR={};
 const brImg=p=>'/api/branding?foto='+encodeURIComponent(p);
@@ -652,6 +717,7 @@ function brandingView(){
   // rekap per SF
   const rs=sfAll.map(s=>{const m=list.filter(r=>r.sf===s.nama);return{s,n:m.length,o:uniq(m),f:m.reduce((a,r)=>a+(r.foto||[]).length,0),last:m[0]&&m[0].at}}).sort((a,b)=>b.n-a.n||a.s.nama.localeCompare(b.s.nama));
   const rsf=rs.map(x=>`<tr class="${kc(x.s.kabupaten)}"><td>${kd(x.s.kabupaten)}${esc(x.s.nama)}</td><td>${esc(kshort(x.s.kabupaten))}</td><td class="n" data-v="${x.n}">${x.n?fmt(x.n):'<span class="t-bad">0</span>'}</td><td class="n" data-v="${x.o}">${fmt(x.o)}</td><td class="n" data-v="${x.f}">${fmt(x.f)}</td><td data-v="${x.last||''}">${x.last?esc(brWaktu(x.last)):'<span class="note">belum kirim</span>'}</td></tr>`).join('');
+  BRLAST={list,key,kat,kab:st.kab,q,KAT,kl,kabs,sfAll};
   // galeri
   const N=st.brN||48,sel=list.find(r=>r.id===st.brSel);
   const cards=list.slice(0,N).map(r=>{const fs=r.foto||[];return`<button class="ccard ${kc(r.kabupaten)}${sel&&sel.id===r.id?' on':''}" data-brsel="${esc(r.id)}" aria-label="Detail foto ${esc(r.outletNama)}"><div class="cph">${fs[0]?`<img src="${brImg(fs[0])}" loading="lazy" alt="${esc(kl(r.kategori))} ${esc(r.outletNama)}">`:''}${fs.length>1?`<span class="cnt">+${fs.length-1}</span>`:''}</div><div class="cbody"><div><span class="kchip">${esc(kl(r.kategori))}</span></div><div><b>${esc(r.outletNama)}</b> <span class="note">${esc(r.outletId)}</span></div><div class="cmeta">${esc(r.sf)} ${kt(r.kabupaten)}</div><div class="cmeta">${esc(brWaktu(r.at))}</div>${r.catatan?`<p>${esc(r.catatan)}</p>`:''}</div></button>`}).join('');
@@ -669,6 +735,7 @@ function brandingView(){
   }
   return{title:list.length?`${fmt(list.length)} kiriman foto branding, ${fmt(outlets.size)} outlet`:title,html:`${alertTop}
   <div class="kpis"><div class="kpi"><span>Kiriman</span><strong>${fmt(list.length)}</strong><em>${esc(bulanNama(key))}</em></div><div class="kpi"><span>Foto</span><strong>${fmt(nFoto)}</strong><em>total file foto</em></div><div class="kpi"><span>Outlet</span><strong>${fmt(outlets.size)}</strong><em>outlet berbeda</em></div><div class="kpi k-${cls(sfAll.length?sfKirim.size/sfAll.length:null)}"><span>SF mengirim</span><strong>${fmt(sfKirim.size)}<small>/${fmt(sfAll.length)}</small></strong><em>${st.kab?esc(st.kab):'semua kabupaten'}</em></div></div>
+  <div class="filters"><button class="pri" id="brXls" data-brxls${list.length?'':' disabled'}><svg class="ic" aria-hidden="true"><use href="#i-ppt"/></svg> Download Excel</button><span class="note" id="brXlsMsg" style="margin:0">${list.length?`${fmt(list.length)} kiriman${kat||st.kab||q?' sesuai filter':''}, foto ikut dimasukkan`:''}</span></div>
   ${chips}
   <div class="card"><h2>Rekap per kategori<small>jumlah outlet berbeda</small></h2><div class="scroll"><table><thead><tr><th>Kategori</th><th class="n">Total</th>${kabs.map(k=>`<th class="n">${kd(k)}${esc(kshort(k).replace(/^Lombok /,'L. '))}</th>`).join('')}</tr></thead><tbody>${rk}</tbody></table></div></div>
   ${detail}
@@ -682,6 +749,8 @@ V.addEventListener('click',async e=>{
   const t=e.target;
   if(t.closest('[data-brreload]')){e.preventDefault();loadBranding(st.bulan&&st.bulan!==bulanOf(DB)?st.bulan:bulanOf(DB),true);render();return}
   if(t.closest('[data-brgo]')){e.preventDefault();const a=document.getElementById('brAdm');if(a)a.scrollIntoView({behavior:'smooth'});return}
+  const xb=t.closest('[data-brxls]');if(xb){if(xb.disabled)return;const m=document.getElementById('brXlsMsg'),lbl=xb.innerHTML;xb.disabled=true;const say=(x,c)=>{if(m){m.className=c||'note';m.textContent=x}};say('Memuat pembuat Excel…');
+    try{const r=await exportBrandingXlsx(say);say(`Terunduh: ${r.name} (${r.n} kiriman, ${r.foto} foto${r.gagal?`, ${r.gagal} foto gagal dimuat`:''})`,'ok-msg')}catch(er){say(er.message||'Gagal membuat Excel.','err-msg')}xb.innerHTML=lbl;xb.disabled=false;return}
   const bk=t.closest('[data-bk]');if(bk){st.brKat=bk.dataset.bk;st.brSel=null;st.brN=48;render();return}
   const bs=t.closest('[data-brsel]');if(bs){st.brSel=bs.dataset.brsel||null;st.brScroll=!!st.brSel;render();return}
   if(t.closest('[data-brmore]')){st.brN=(st.brN||48)+48;render();return}
